@@ -1,11 +1,10 @@
 import { useRouter } from "expo-router";
 import { VideoView, useVideoPlayer } from "expo-video";
 import { useEffect } from "react";
-import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 export default function IntroScreen() {
   const router = useRouter();
-  const { width, height } = useWindowDimensions();
 
   const player = useVideoPlayer(
     require("../../assets/video/creative-pocket.mp4"),
@@ -26,7 +25,7 @@ export default function IntroScreen() {
   }, [player, router]);
 
   return (
-    <View style={[styles.container, { width, height }]}>
+    <View style={styles.container}>
       <VideoView
         player={player}
         style={styles.video}
@@ -39,11 +38,15 @@ export default function IntroScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#000000",
+    flex: 1,
+    backgroundColor: "#30007D",
     overflow: "hidden",
   },
   video: {
-    width: "100%",
-    height: "100%",
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
   },
 });

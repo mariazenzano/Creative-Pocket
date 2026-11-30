@@ -14,7 +14,8 @@ export default function RootLayout() {
 
     const persistNotification = (notification: Notifications.Notification) => {
       void addDeviceNotifications([toNotificationItem(notification)]).catch(
-        (error) => console.warn("No se pudo guardar la notificación recibida.", error),
+        (error) =>
+          console.warn("No se pudo guardar la notificación recibida.", error),
       );
     };
 
@@ -41,7 +42,6 @@ export default function RootLayout() {
       <Stack.Screen name="Login" />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="profile" />
     </Stack>
   );
 }
