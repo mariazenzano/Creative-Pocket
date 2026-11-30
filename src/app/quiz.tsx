@@ -1,12 +1,12 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useEffect, useState } from "react";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import Animated, {
   FadeInDown,
   FadeInRight,
   FadeOutLeft,
 } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import QuizAnswerOption from "../components/quiz/QuizAnswerOption";
 import QuizFeedback from "../components/quiz/QuizFeedback";
@@ -19,6 +19,13 @@ import { colors } from "../constants/colors";
 
 export default function QuizScreen() {
   const router = useRouter();
+
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Cuestionario | Creative Pocket";
+    }
+  }, []);
+
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -50,7 +57,10 @@ export default function QuizScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.screen} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView
+      style={styles.screen}
+      edges={["top", "left", "right", "bottom"]}
+    >
       <QuizHeader
         title={isComplete ? "Cursos" : question.title}
         onBack={() => router.back()}
@@ -78,7 +88,10 @@ export default function QuizScreen() {
             >
               <QuizQuestionArt type={question.art} />
 
-              <Animated.Text entering={FadeInDown.delay(80).duration(300)} style={styles.prompt}>
+              <Animated.Text
+                entering={FadeInDown.delay(80).duration(300)}
+                style={styles.prompt}
+              >
                 {question.prompt}
               </Animated.Text>
 
@@ -91,7 +104,10 @@ export default function QuizScreen() {
               >
                 {question.answers.map((answer, index) => {
                   const showCorrect = hasAnswered && answer.isCorrect;
-                  const showIncorrect = hasAnswered && selectedAnswer === index && !answer.isCorrect;
+                  const showIncorrect =
+                    hasAnswered &&
+                    selectedAnswer === index &&
+                    !answer.isCorrect;
 
                   return (
                     <QuizAnswerOption
@@ -131,6 +147,7 @@ export default function QuizScreen() {
           </ScrollView>
 
           <QuizProgress current={questionIndex} total={quizQuestions.length} />
+
           {hasAnswered && (
             <QuizFeedback
               key={`feedback-${questionIndex}`}
