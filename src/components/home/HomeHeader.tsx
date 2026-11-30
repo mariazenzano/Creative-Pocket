@@ -3,6 +3,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { theme } from "@/constants/theme";
 import { getXPProgress } from "../../storage/xpProgress";
 
 type HomeHeaderProps = {
@@ -47,7 +48,11 @@ export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
           accessibilityRole="button"
           accessibilityLabel="Abrir perfil"
         >
-          <Ionicons name="person-outline" size={22} color="#FFFFFF" />
+          <Ionicons
+            name="person-outline"
+            size={theme.sizes.iconSmall}
+            color={theme.colors.text}
+          />
         </Pressable>
       </View>
 
@@ -63,7 +68,11 @@ export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
         accessibilityRole="button"
         accessibilityLabel="Ver notificaciones"
       >
-        <Ionicons name="notifications-outline" size={22} color="#FFFFFF" />
+        <Ionicons
+          name="notifications-outline"
+          size={theme.sizes.iconSmall}
+          color={theme.colors.text}
+        />
       </Pressable>
     </View>
   );
@@ -73,52 +82,49 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 25,
+    gap: theme.spacing.lg,
     width: "100%",
   },
 
   searchContainer: {
     flex: 1,
     minWidth: 0,
-    height: 46,
-    borderRadius: 14,
+    height: theme.sizes.avatar,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 12,
-    gap: 8,
   },
 
   xpContainer: {
-    height: 42,
+    height: theme.sizes.touchTarget,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    paddingHorizontal: 9,
-    borderRadius: 14,
-    backgroundColor: "#292929",
+    gap: theme.spacing.xs,
+    paddingHorizontal: theme.spacing.sm,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.colors.border,
   },
 
   xpText: {
-    color: "#FFFFFF",
-    fontSize: 12,
+    color: theme.colors.text,
+    fontSize: theme.text.small,
     fontWeight: "bold",
   },
 
   iconButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 50,
-    backgroundColor: "#292929",
+    width: theme.sizes.avatar,
+    height: theme.sizes.avatar,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
 
   profileButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 50,
-    backgroundColor: "#6200EE",
+    width: theme.sizes.avatar,
+    height: theme.sizes.avatar,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
   },
