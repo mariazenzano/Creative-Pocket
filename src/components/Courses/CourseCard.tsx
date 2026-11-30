@@ -101,11 +101,11 @@ export default function CourseCard({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.colors.card,
-    borderRadius: theme.radius.lg,
-    borderWidth: 1,
+    borderRadius: theme.radius.max1,
+    borderWidth: 5,
     borderColor: theme.colors.border,
     padding: theme.spacing.md,
-    marginBottom: theme.spacing.md,
+    marginBottom: theme.spacing.xl,
   },
 
   header: {
