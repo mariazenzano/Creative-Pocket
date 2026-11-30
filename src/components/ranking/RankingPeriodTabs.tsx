@@ -63,6 +63,10 @@ const styles = StyleSheet.create({
   },
   selectedTab: { backgroundColor: palette.primary[200] },
   pressed: { opacity: 0.88, transform: [{ scale: 0.97 }] },
-  label: { color: colors.textMuted, fontSize: theme.text.small, fontWeight: "700" },
+  label: {
+    color: colors.textMuted,
+    fontSize: theme.text.small,
+    fontWeight: "700",
+  },
   selectedLabel: { color: colors.text },
 });
