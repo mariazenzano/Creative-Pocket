@@ -1,75 +1,121 @@
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { Alert, StyleSheet } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useCallback, useEffect, useState } from "react";
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import NotifyReminderCard from "@/components/NotifyReminderCard";
 import ClearNotificationsButton from "@/components/notification/ClearNotificationsButton";
 import NotificationsEmptyState from "@/components/notification/NotificationsEmptyState";
 import NotificationsHeader from "@/components/notification/NotificationsHeader";
 import NotificationsList from "@/components/notification/NotificationsList";
+import NotificationSettingsModal from "@/components/notification/NotificationSettingsModal";
 import type { NotificationItem } from "@/components/notification/types";
+import { theme } from "@/constants/theme";
 import {
   loadNotifications,
   saveNotifications,
+  subscribeToNotifications,
+  syncPresentedNotifications,
 } from "@/notifications/notificationStore";
 
 export default function Notifications() {
   const router = useRouter();
   const [notifications, setNotifications] =
     useState<NotificationItem[] | null>(null);
+  const [settingsVisible, setSettingsVisible] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
+    const unsubscribe = subscribeToNotifications((items) => {
+      if (isMounted) setNotifications(items);
+    });
 
     loadNotifications()
       .then((savedNotifications) => {
-        if (isMounted) {
-          setNotifications(savedNotifications);
-        }
+        if (isMounted) setNotifications(savedNotifications);
       })
       .catch(() => {
         if (isMounted) {
           setNotifications([]);
-          Alert.alert(
-            "Error",
-            "No se pudieron cargar las notificaciones guardadas.",
-          );
+          Alert.alert("Error", "No se pudieron cargar las notificaciones guardadas.");
         }
       });
 
     return () => {
       isMounted = false;
+      unsubscribe();
     };
   }, []);
 
-  useEffect(() => {
-    if (notifications === null) return;
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+      syncPresentedNotifications()
+        .then((items) => {
+          if (isActive) setNotifications(items);
+        })
+        .catch(() => {
+          // Keep saved notifications if the device tray cannot be read.
+        });
 
-    saveNotifications(notifications).catch(() => {
+      return () => {
+        isActive = false;
+      };
+    }, []),
+  );
+
+  const persist = (items: NotificationItem[]) => {
+    void saveNotifications(items).catch(() => {
       Alert.alert("Error", "No se pudieron guardar los cambios.");
     });
-  }, [notifications]);
+  };
 
   const deleteNotification = (id: string) => {
-    setNotifications((current) =>
-      current?.filter((notification) => notification.id !== id) ?? null,
-    );
+    setNotifications((current) => {
+      if (current === null) return null;
+      const next = current.filter((notification) => notification.id !== id);
+      persist(next);
+      return next;
+    });
+  };
+
+  const clearNotifications = () => {
+    setNotifications([]);
+    persist([]);
   };
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
       <NotificationsHeader onBack={() => router.back()} />
-      <NotifyReminderCard />
+      <View style={styles.actionsRow}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Abrir configuracion de avisos"
+          onPress={() => setSettingsVisible(true)}
+          style={({ pressed }) => [styles.settingsButton, pressed && styles.pressed]}
+        >
+          <Ionicons
+            name="settings-outline"
+            size={16}
+            color={theme.colors.primarySoft}
+          />
+          <Text style={styles.settingsTitle}>Configurar avisos</Text>
+        </Pressable>
+        {notifications && notifications.length > 0 && (
+          <ClearNotificationsButton onPress={clearNotifications} />
+        )}
+      </View>
+
+      <NotificationSettingsModal
+        visible={settingsVisible}
+        onClose={() => setSettingsVisible(false)}
+      />
 
       {notifications === null ? null : notifications.length > 0 ? (
-        <>
-          <ClearNotificationsButton onPress={() => setNotifications([])} />
-          <NotificationsList
-            notifications={notifications}
-            onDelete={deleteNotification}
-          />
-        </>
+        <NotificationsList
+          notifications={notifications}
+          onDelete={deleteNotification}
+        />
       ) : (
         <NotificationsEmptyState />
       )}
@@ -81,6 +127,33 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     paddingHorizontal: 20,
-    backgroundColor: "#000000",
+    backgroundColor: theme.colors.background,
+  },
+  actionsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: theme.spacing.sm,
+    marginBottom: theme.spacing.md,
+  },
+  settingsButton: {
+    minHeight: 36,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.md,
+    backgroundColor: theme.colors.card,
+  },
+  settingsTitle: {
+    color: theme.colors.text,
+    fontSize: theme.text.small,
+    fontWeight: "700",
+  },
+  pressed: {
+    opacity: 0.75,
   },
 });
