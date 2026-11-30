@@ -1,13 +1,13 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
 
+import Heading from "../common/Heading";
+
 type WeeklyMinutesProps = {
   minutes: number;
 };
 
-export default function WeeklyMinutes({
-  minutes,
-}: WeeklyMinutesProps) {
+export default function WeeklyMinutes({ minutes }: WeeklyMinutesProps) {
   return (
     <View style={styles.container}>
       <View style={styles.iconContainer}>
@@ -15,7 +15,9 @@ export default function WeeklyMinutes({
       </View>
 
       <View style={styles.information}>
-        <Text style={styles.title}>Tu tiempo de aprendizaje</Text>
+        <Heading level={2} style={styles.title}>
+          Tu tiempo de aprendizaje
+        </Heading>
         <Text style={styles.subtitle}>Minutos acumulados esta semana</Text>
       </View>
 
@@ -56,7 +58,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#BDBDBD",
-    fontSize: 10,
+    fontSize: 12,
   },
 
   minutes: {

@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from "expo-router";
+import Head from "expo-router/head";
 import { useCallback, useState } from "react";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -13,6 +14,7 @@ import { loadUser } from "@/storage/user";
 import { activityContents } from "@/data/activityContent";
 import { mapNodes } from "@/data/mapNodes";
 
+import Heading from "@/components/common/Heading";
 import DailyChallenges, {
   type Challenge,
 } from "@/components/home/DailyChallenges";
@@ -32,7 +34,8 @@ export default function Index() {
   const [userName, setUserName] = useState("creativo");
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
   const [weeklyMinutes, setWeeklyMinutes] = useState(0);
-  // Load user information and progress whenever Home receives focus
+
+  // Carga el usuario y el progreso cada vez que Inicio recibe el foco
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
@@ -54,7 +57,7 @@ export default function Index() {
             setWeeklyMinutes(minutes);
           }
         } catch (error) {
-          console.error("Error loading Home data:", error);
+          console.warn("Error loading Home data:", error);
         }
       };
 
@@ -66,7 +69,7 @@ export default function Index() {
     }, []),
   );
 
-  // Actividades que estan habilitadas y las filtra
+  // Actividades habilitadas
   const availableNodes = mapNodes.filter((node) => {
     const hasContent = activityContents.some(
       (activity) => activity.nodeId === node.id,
@@ -81,7 +84,7 @@ export default function Index() {
     return hasContent && (isUnlocked || isCompleted);
   });
 
-  // convierte las lecciones de el mapa que estan activas en las cards
+  // Convierte las lecciones activas del mapa en tarjetas
   const lessons: Lesson[] = availableNodes.map((node) => {
     const activity = activityContents.find((item) => item.nodeId === node.id);
 
@@ -106,7 +109,7 @@ export default function Index() {
     };
   });
 
-  // cards de retos diarios
+  // Tarjetas de retos diarios
   const challenges: Challenge[] = availableNodes
     .filter(
       (node) => node.type !== "lesson" && !completedNodeIds.includes(node.id),
@@ -126,7 +129,6 @@ export default function Index() {
       };
     });
 
-  // te redirige a las lecciones
   const handleContinueLesson = (id: string) => {
     router.push({
       pathname: "/actividad/[nodeId]",
@@ -139,47 +141,57 @@ export default function Index() {
   };
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <Text accessibilityRole="header" style={styles.srOnly}>
-        Inicio de Creative Pocket
-      </Text>
-      <BackgroundGlow />
+    <>
+      <Head>
+        <title>Inicio | Creative Pocket</title>
+        <meta
+          name="description"
+          content="Continúa tus lecciones de diseño, UI y UX, revisa tu racha semanal y completa tus retos diarios en Creative Pocket."
+        />
+      </Head>
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.delay(0).duration(350)}>
-          <HomeHeader
-            onNotificationsPress={() => router.push("/Notifications")}
-          />
-        </Animated.View>
+      <SafeAreaView style={styles.screen}>
+        <Heading level={1} style={styles.srOnly}>
+          Inicio de Creative Pocket
+        </Heading>
+        <BackgroundGlow />
 
-        <Animated.View entering={FadeInDown.delay(100).duration(350)}>
-          <GreetingSection name={userName} />
-        </Animated.View>
+        <ScrollView contentContainerStyle={styles.content}>
+          <Animated.View entering={FadeInDown.delay(0).duration(350)}>
+            <HomeHeader
+              onNotificationsPress={() => router.push("/Notifications")}
+            />
+          </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(200).duration(350)}>
-          <LessonCarousel lessons={lessons} onContinue={handleContinueLesson} />
-        </Animated.View>
+          <Animated.View entering={FadeInDown.delay(100).duration(350)}>
+            <GreetingSection name={userName} />
+          </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(300).duration(350)}>
-          <StreakCalendar
-            completedGoals={completedNodeIds.length}
-            totalGoals={mapNodes.length}
-            streakDays={0}
-          />
-        </Animated.View>
+          <Animated.View entering={FadeInDown.delay(200).duration(350)}>
+            <LessonCarousel lessons={lessons} onContinue={handleContinueLesson} />
+          </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(400).duration(350)}>
-          <WeeklyMinutes minutes={weeklyMinutes} />
-        </Animated.View>
+          <Animated.View entering={FadeInDown.delay(300).duration(350)}>
+            <StreakCalendar
+              completedGoals={completedNodeIds.length}
+              totalGoals={mapNodes.length}
+              streakDays={0}
+            />
+          </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(500).duration(350)}>
-          <DailyChallenges
-            challenges={challenges}
-            onStartChallenge={handleStartChallenge}
-          />
-        </Animated.View>
-      </ScrollView>
-    </SafeAreaView>
+          <Animated.View entering={FadeInDown.delay(400).duration(350)}>
+            <WeeklyMinutes minutes={weeklyMinutes} />
+          </Animated.View>
+
+          <Animated.View entering={FadeInDown.delay(500).duration(350)}>
+            <DailyChallenges
+              challenges={challenges}
+              onStartChallenge={handleStartChallenge}
+            />
+          </Animated.View>
+        </ScrollView>
+      </SafeAreaView>
+    </>
   );
 }
 

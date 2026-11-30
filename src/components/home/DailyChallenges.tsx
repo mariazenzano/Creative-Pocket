@@ -1,6 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import Heading from "../common/Heading";
+
 export type Challenge = {
   id: string;
   title: string;
@@ -19,35 +21,33 @@ export default function DailyChallenges({
 }: DailyChallengesProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Tus retos diarios</Text>
+      <Heading level={2} style={styles.heading}>
+        Tus retos diarios
+      </Heading>
 
       {challenges.map((challenge) => (
         <View key={challenge.id} style={styles.card}>
           <View style={styles.information}>
-            <Text style={styles.title}>{challenge.title}</Text>
+            <Heading level={3} style={styles.title}>
+              {challenge.title}
+            </Heading>
 
-            <Text style={styles.description}>
-              {challenge.description}
-            </Text>
+            <Text style={styles.description}>{challenge.description}</Text>
 
             <View style={styles.points}>
               <Ionicons name="star" size={15} color="#FFCA3A" />
-              <Text style={styles.pointsText}>
-                +{challenge.points} puntos
-              </Text>
+              <Text style={styles.pointsText}>+{challenge.points} puntos</Text>
             </View>
           </View>
 
           <Pressable
-            style={styles.button}
+            accessibilityRole="button"
+            accessibilityLabel={`Iniciar reto: ${challenge.title}`}
+            style={({ pressed }) => [styles.button, pressed && styles.pressed]}
             onPress={() => onStartChallenge(challenge.id)}
           >
             <Text style={styles.buttonText}>Iniciar reto</Text>
-            <Ionicons
-              name="arrow-forward"
-              size={15}
-              color="#FFFFFF"
-            />
+            <Ionicons name="arrow-forward" size={15} color="#FFFFFF" />
           </Pressable>
         </View>
       ))}
@@ -106,16 +106,21 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: "#6200EE",
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    minHeight: 48,
     borderRadius: 10,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 5,
+  },
+
+  pressed: {
+    opacity: 0.8,
   },
 
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "bold",
   },
 });
