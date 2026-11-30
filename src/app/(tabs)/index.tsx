@@ -6,7 +6,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import Animated, { FadeInDown } from "react-native-reanimated";
 
-import { palette } from "@/constants/colors";
+import { colors } from "@/constants/colors";
+import { theme } from "@/constants/theme";
 import { getWeeklyLearningMinutes } from "@/storage/learningTime";
 import { getCompletedNodeIds } from "@/storage/mapProgress";
 import { loadUser } from "@/storage/user";
@@ -35,7 +36,6 @@ export default function Index() {
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
   const [weeklyMinutes, setWeeklyMinutes] = useState(0);
 
-  // Carga el usuario y el progreso cada vez que Inicio recibe el foco
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
@@ -69,7 +69,6 @@ export default function Index() {
     }, []),
   );
 
-  // Actividades habilitadas
   const availableNodes = mapNodes.filter((node) => {
     const hasContent = activityContents.some(
       (activity) => activity.nodeId === node.id,
@@ -84,7 +83,6 @@ export default function Index() {
     return hasContent && (isUnlocked || isCompleted);
   });
 
-  // Convierte las lecciones activas del mapa en tarjetas
   const lessons: Lesson[] = availableNodes.map((node) => {
     const activity = activityContents.find((item) => item.nodeId === node.id);
 
@@ -109,7 +107,6 @@ export default function Index() {
     };
   });
 
-  // Tarjetas de retos diarios
   const challenges: Challenge[] = availableNodes
     .filter(
       (node) => node.type !== "lesson" && !completedNodeIds.includes(node.id),
@@ -154,6 +151,7 @@ export default function Index() {
         <Heading level={1} style={styles.srOnly}>
           Inicio de Creative Pocket
         </Heading>
+
         <BackgroundGlow />
 
         <ScrollView contentContainerStyle={styles.content}>
@@ -168,7 +166,10 @@ export default function Index() {
           </Animated.View>
 
           <Animated.View entering={FadeInDown.delay(200).duration(350)}>
-            <LessonCarousel lessons={lessons} onContinue={handleContinueLesson} />
+            <LessonCarousel
+              lessons={lessons}
+              onContinue={handleContinueLesson}
+            />
           </Animated.View>
 
           <Animated.View entering={FadeInDown.delay(300).duration(350)}>
@@ -198,12 +199,12 @@ export default function Index() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: palette.neutral[800],
+    backgroundColor: colors.background,
   },
 
   content: {
     paddingHorizontal: 20,
-    paddingVertical: 15,
+    paddingTop: theme.spacing.xl,
     gap: 25,
     paddingBottom: 35,
   },

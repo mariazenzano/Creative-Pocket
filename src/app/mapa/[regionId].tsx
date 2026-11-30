@@ -29,7 +29,7 @@ import RegionMap from "../../components/Map/RegionMap";
 export default function RegionScreen() {
   const router = useRouter();
 
-  // Obtenemos el identificador 
+  // Obtenemos el identificador
   const { regionId } = useLocalSearchParams<{ regionId: string }>();
 
   // Buscamos la región correspondiente
@@ -83,7 +83,7 @@ export default function RegionScreen() {
     );
   }
 
-  // Filtramos las actividades 
+  // Filtramos las actividades
   const regionNodes = mapNodes.filter((node) => node.regionId === region.id);
 
   //identificadores de sus actividades
@@ -113,7 +113,7 @@ export default function RegionScreen() {
     }
   };
 
-  // Cerramos el modal y navegamos 
+  // Cerramos el modal y navegamos
   const handleStartActivity = (nodeId: string) => {
     setSelectedNode(null);
 
@@ -122,7 +122,6 @@ export default function RegionScreen() {
 
   return (
     <View style={styles.screen}>
-      
       <View style={styles.header}>
         <Pressable style={styles.backButton} onPress={() => router.back()}>
           <Ionicons name="arrow-back" size={24} color={theme.colors.text} />
@@ -131,7 +130,6 @@ export default function RegionScreen() {
         <Text style={styles.headerTitle}>Explorar región</Text>
       </View>
 
-      
       <ScrollView showsVerticalScrollIndicator={false}>
         <RegionMap
           region={region}
@@ -149,7 +147,6 @@ export default function RegionScreen() {
         )}
       </ScrollView>
 
-     
       <ChallengeCard
         node={selectedNode}
         status={selectedNodeStatus}
@@ -162,6 +159,7 @@ export default function RegionScreen() {
 
 const styles = StyleSheet.create({
   screen: {
+    paddingTop: theme.spacing.xl,
     flex: 1,
     backgroundColor: theme.colors.background,
   },

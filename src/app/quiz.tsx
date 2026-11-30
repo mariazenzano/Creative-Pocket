@@ -1,3 +1,4 @@
+import { theme } from "@/constants/theme";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
@@ -7,7 +8,6 @@ import Animated, {
   FadeOutLeft,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import QuizAnswerOption from "../components/quiz/QuizAnswerOption";
 import QuizFeedback from "../components/quiz/QuizFeedback";
 import QuizHeader from "../components/quiz/QuizHeader";
@@ -161,7 +161,11 @@ export default function QuizScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+    paddingTop: theme.spacing.xl,
+  },
   scroll: { flex: 1 },
   content: {
     flexGrow: 1,

@@ -43,6 +43,7 @@ export default function CourseTabs({
 
 const styles = StyleSheet.create({
   container: {
+    
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",

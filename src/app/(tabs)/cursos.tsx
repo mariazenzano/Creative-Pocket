@@ -148,6 +148,7 @@ export default function Cursos() {
 
 const styles = StyleSheet.create({
   screen: {
+    paddingTop: theme.spacing.xl,
     flex: 1,
     backgroundColor: theme.colors.background,
   },

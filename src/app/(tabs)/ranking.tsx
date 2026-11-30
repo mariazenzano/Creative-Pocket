@@ -215,6 +215,7 @@ export default function Ranking() {
 
 const styles = StyleSheet.create({
   safeArea: {
+    paddingTop: theme.spacing.xl,
     flex: 1,
     backgroundColor: colors.background,
   },

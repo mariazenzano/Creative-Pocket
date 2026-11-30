@@ -152,6 +152,7 @@ export default function MapNode({ node, status, onPress }: MapNodeProps) {
 
 const styles = StyleSheet.create({
   container: {
+    paddingTop: theme.spacing.xl,
     width: 125,
     alignItems: "center",
   },

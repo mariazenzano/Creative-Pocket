@@ -2,7 +2,11 @@ import { StyleSheet } from "react-native";
 import { theme } from "../../constants/theme";
 
 export const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.colors.background },
+  screen: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+    paddingTop: theme.spacing.xl,
+  },
   content: {
     padding: theme.spacing.lg,
     paddingBottom: theme.spacing.xl,

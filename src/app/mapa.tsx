@@ -79,6 +79,7 @@ export default function MapScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    paddingTop: theme.spacing.xl,
     backgroundColor: theme.colors.background,
   },
 

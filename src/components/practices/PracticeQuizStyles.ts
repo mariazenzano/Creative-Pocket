@@ -5,6 +5,8 @@ import { theme } from "../../constants/theme";
 
 export const styles = StyleSheet.create({
   screen: {
+    paddingTop: theme.spacing.xl,
+
     flex: 1,
     backgroundColor: colors.background,
   },
@@ -144,7 +146,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: theme.radius.md,
-    padding: theme.spacing.md,
+    padding: theme.spacing.xl,
     gap: theme.spacing.sm,
   },
   feedbackTitle: {
@@ -161,6 +163,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.primary[100],
     borderRadius: theme.radius.md,
     padding: theme.spacing.md,
+    marginBottom: theme.spacing.xxl,
     alignItems: "center",
     justifyContent: "center",
     minHeight: theme.spacing.xxl + theme.spacing.sm,

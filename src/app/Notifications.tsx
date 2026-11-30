@@ -154,6 +154,7 @@ export default function Notifications() {
 
 const styles = StyleSheet.create({
   screen: {
+    paddingTop: theme.spacing.xl,
     flex: 1,
     paddingHorizontal: 20,
     backgroundColor: theme.colors.background,
