@@ -1,14 +1,21 @@
-import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import ClearNotificationsButton from "@/components/notification/ClearNotificationsButton";
 import NotificationsEmptyState from "@/components/notification/NotificationsEmptyState";
+import NotificationSettingsModal from "@/components/notification/NotificationSettingsModal";
 import NotificationsHeader from "@/components/notification/NotificationsHeader";
 import NotificationsList from "@/components/notification/NotificationsList";
-import NotificationSettingsModal from "@/components/notification/NotificationSettingsModal";
 import type { NotificationItem } from "@/components/notification/types";
 import { theme } from "@/constants/theme";
 import {
@@ -20,12 +27,22 @@ import {
 
 export default function Notifications() {
   const router = useRouter();
-  const [notifications, setNotifications] =
-    useState<NotificationItem[] | null>(null);
+
+  // Título específico para la versión web
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Notificaciones | Creative Pocket";
+    }
+  }, []);
+
+  const [notifications, setNotifications] = useState<NotificationItem[] | null>(
+    null,
+  );
   const [settingsVisible, setSettingsVisible] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
+
     const unsubscribe = subscribeToNotifications((items) => {
       if (isMounted) setNotifications(items);
     });
@@ -37,7 +54,10 @@ export default function Notifications() {
       .catch(() => {
         if (isMounted) {
           setNotifications([]);
-          Alert.alert("Error", "No se pudieron cargar las notificaciones guardadas.");
+          Alert.alert(
+            "Error",
+            "No se pudieron cargar las notificaciones guardadas.",
+          );
         }
       });
 
@@ -50,6 +70,7 @@ export default function Notifications() {
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
+
       syncPresentedNotifications()
         .then((items) => {
           if (isActive) setNotifications(items);
@@ -73,7 +94,9 @@ export default function Notifications() {
   const deleteNotification = (id: string) => {
     setNotifications((current) => {
       if (current === null) return null;
+
       const next = current.filter((notification) => notification.id !== id);
+
       persist(next);
       return next;
     });
@@ -87,20 +110,26 @@ export default function Notifications() {
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
       <NotificationsHeader onBack={() => router.back()} />
+
       <View style={styles.actionsRow}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Abrir configuracion de avisos"
           onPress={() => setSettingsVisible(true)}
-          style={({ pressed }) => [styles.settingsButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.settingsButton,
+            pressed && styles.pressed,
+          ]}
         >
           <Ionicons
             name="settings-outline"
             size={16}
             color={theme.colors.primarySoft}
           />
+
           <Text style={styles.settingsTitle}>Configurar avisos</Text>
         </Pressable>
+
         {notifications && notifications.length > 0 && (
           <ClearNotificationsButton onPress={clearNotifications} />
         )}

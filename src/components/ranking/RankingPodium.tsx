@@ -1,9 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
-import Animated, {
-  FadeInDown,
-  ZoomIn,
-} from "react-native-reanimated";
+import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 
 import { colors, palette } from "@/constants/colors";
 import { theme } from "@/constants/theme";
@@ -67,7 +64,9 @@ export default function RankingPodium({ participants }: Props) {
               )}
             </View>
             <Text style={styles.name} numberOfLines={1}>
-              {participant.isCurrentUser ? "Tú" : participant.name.split(" ")[0]}
+              {participant.isCurrentUser
+                ? "Tú"
+                : participant.name.split(" ")[0]}
             </Text>
             <Text style={[styles.points, { color }]}>
               {participant.points.toLocaleString("es-BO")} XP
@@ -116,7 +115,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  initials: { color: colors.text, fontWeight: "800", fontSize: theme.text.small },
+  initials: {
+    color: colors.text,
+    fontWeight: "800",
+    fontSize: theme.text.small,
+  },
   crown: {
     position: "absolute",
     top: -theme.spacing.xs,

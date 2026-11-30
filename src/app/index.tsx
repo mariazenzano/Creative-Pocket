@@ -5,7 +5,7 @@ export default function Index() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/Login" as any);
+    router.replace("/(tabs)" as any);
   }, [router]);
 
   return null;

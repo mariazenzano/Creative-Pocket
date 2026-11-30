@@ -1,3 +1,4 @@
+
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
@@ -7,12 +8,21 @@ type Props = { current: number; total: number };
 
 export default function QuizProgress({ current, total }: Props) {
   return (
-    <View accessibilityLabel={`Pregunta ${current + 1} de ${total}`} style={styles.container}>
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={`Pregunta ${current + 1} de ${total}`}
+      style={styles.container}
+    >
       {Array.from({ length: total }, (_, index) => (
         <Animated.View
           key={index}
           entering={FadeInDown.delay(index * 45).duration(250)}
-          style={[styles.dot, index <= current ? styles.active : styles.inactive]}
+          accessible={false}
+          style={[
+            styles.dot,
+            index <= current ? styles.active : styles.inactive,
+          ]}
         />
       ))}
     </View>

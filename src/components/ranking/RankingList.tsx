@@ -39,20 +39,36 @@ export default function RankingList({ participants, currentUserId }: Props) {
               style={[styles.row, isCurrentUser && styles.currentRow]}
               accessibilityLabel={`${position} lugar, ${participant.name}, ${participant.points} XP${isCurrentUser ? ", tu posición" : ""}`}
             >
-              <Text style={[styles.position, isCurrentUser && styles.currentText]}>
+              <Text
+                style={[styles.position, isCurrentUser && styles.currentText]}
+              >
                 {position.toString().padStart(2, "0")}
               </Text>
-              <View style={[styles.avatar, isCurrentUser && styles.currentAvatar]}>
-                <Text style={styles.initials}>{initials(participant.name)}</Text>
+              <View
+                style={[styles.avatar, isCurrentUser && styles.currentAvatar]}
+              >
+                <Text style={styles.initials}>
+                  {initials(participant.name)}
+                </Text>
               </View>
               <View style={styles.person}>
-                <Text style={[styles.name, isCurrentUser && styles.currentText]} numberOfLines={1}>
-                  {isCurrentUser ? `${participant.name} · Tú` : participant.name}
+                <Text
+                  style={[styles.name, isCurrentUser && styles.currentText]}
+                  numberOfLines={1}
+                >
+                  {isCurrentUser
+                    ? `${participant.name} · Tú`
+                    : participant.name}
                 </Text>
-                <Text style={styles.tag}>{isCurrentUser ? "Tu posición" : "Creador"}</Text>
+                <Text style={styles.tag}>
+                  {isCurrentUser ? "Tu posición" : "Creador"}
+                </Text>
               </View>
-              <Text style={[styles.points, isCurrentUser && styles.currentText]}>
-                {participant.points.toLocaleString("es-BO")} <Text style={styles.xp}>XP</Text>
+              <Text
+                style={[styles.points, isCurrentUser && styles.currentText]}
+              >
+                {participant.points.toLocaleString("es-BO")}{" "}
+                <Text style={styles.xp}>XP</Text>
               </Text>
             </Animated.View>
           );
@@ -73,7 +89,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  title: { color: colors.text, fontSize: theme.text.heading, fontWeight: "800" },
+  title: {
+    color: colors.text,
+    fontSize: theme.text.heading,
+    fontWeight: "800",
+  },
   count: { color: colors.textMuted, fontSize: theme.text.caption },
   rows: { gap: theme.spacing.sm },
   row: {
@@ -107,9 +127,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   currentAvatar: { backgroundColor: palette.primary[300] },
-  initials: { color: colors.text, fontSize: theme.text.caption, fontWeight: "800" },
+  initials: {
+    color: colors.text,
+    fontSize: theme.text.caption,
+    fontWeight: "800",
+  },
   person: { flex: 1, gap: theme.spacing.xs },
-  name: { color: palette.neutral[200], fontSize: theme.text.small, fontWeight: "700" },
+  name: {
+    color: palette.neutral[200],
+    fontSize: theme.text.small,
+    fontWeight: "700",
+  },
   tag: { color: colors.textMuted, fontSize: theme.text.caption },
   currentText: { color: palette.primary[100] },
   points: { color: colors.text, fontSize: theme.text.small, fontWeight: "800" },

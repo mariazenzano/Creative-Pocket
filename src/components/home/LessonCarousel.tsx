@@ -1,4 +1,6 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
+
+import Heading from "../common/Heading";
 import LessonCard, { Lesson } from "./LessonCard";
 
 type LessonCarouselProps = {
@@ -12,7 +14,9 @@ export default function LessonCarousel({
 }: LessonCarouselProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Continúa aprendiendo</Text>
+      <Heading level={2} style={styles.heading}>
+        Continúa aprendiendo
+      </Heading>
 
       <FlatList
         data={lessons}
@@ -21,10 +25,7 @@ export default function LessonCarousel({
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
-          <LessonCard
-            lesson={item}
-            onContinue={onContinue}
-          />
+          <LessonCard lesson={item} onContinue={onContinue} />
         )}
       />
     </View>

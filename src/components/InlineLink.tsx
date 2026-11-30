@@ -7,7 +7,12 @@ export default function InlineLink({ text, linkLabel, onPress }: Props) {
   return (
     <View style={styles.row}>
       <Text style={styles.text}>{text}</Text>
-      <Pressable onPress={onPress}>
+      <Pressable
+        accessibilityRole="button"
+        hitSlop={12}
+        onPress={onPress}
+        style={styles.pressable}
+      >
         <Text style={styles.link}>{linkLabel}</Text>
       </Pressable>
     </View>
@@ -20,6 +25,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     gap: theme.spacing.md,
+  },
+  pressable: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
   },
   text: { fontSize: theme.text.body, color: theme.colors.textMuted },
   link: {

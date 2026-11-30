@@ -5,6 +5,9 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from "react-native-reanimated";
+
+import Heading from "../common/Heading";
+
 export type Lesson = {
   id: string;
   title: string;
@@ -24,26 +27,30 @@ export default function LessonCard({ lesson, onContinue }: LessonCardProps) {
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: withSpring(isPressed ? 0.96 : 1) }],
   }));
+
   return (
     <Animated.View
       style={[styles.card, animatedStyle]}
-      onTouchStart={() => {
-        setIsPressed(true);
-      }}
-      onTouchEnd={() => {
-        setIsPressed(false);
-      }}
+      onTouchStart={() => setIsPressed(true)}
+      onTouchEnd={() => setIsPressed(false)}
       onTouchCancel={() => setIsPressed(false)}
     >
       <View style={styles.content}>
         <View style={styles.information}>
-          <Text style={styles.title}>{lesson.title}</Text>
+          <Heading level={3} style={styles.title}>
+            {lesson.title}
+          </Heading>
 
           <Text style={styles.questions}>{lesson.questions} preguntas</Text>
         </View>
 
         <View style={styles.progressContainer}>
-          <View style={styles.progressBackground}>
+          <View
+            accessibilityRole="progressbar"
+            accessibilityLabel={`Progreso de ${lesson.title}`}
+            accessibilityValue={{ min: 0, max: 100, now: lesson.progress }}
+            style={styles.progressBackground}
+          >
             <View
               style={[styles.progressFill, { width: `${lesson.progress}%` }]}
             />
@@ -52,14 +59,17 @@ export default function LessonCard({ lesson, onContinue }: LessonCardProps) {
           <Text style={styles.progressText}>{lesson.progress}%</Text>
         </View>
 
-        <Pressable style={styles.button} onPress={() => onContinue(lesson.id)}>
-          <Animated.View style={[styles.button, animatedStyle]}>
-            <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
-          </Animated.View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Continuar ${lesson.title}`}
+          style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+          onPress={() => onContinue(lesson.id)}
+        >
+          <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
         </Pressable>
       </View>
 
-      <View style={styles.imageContainer}>
+      <View style={styles.imageContainer} aria-hidden>
         <Text style={styles.imagePlaceholder}>{lesson.image}</Text>
       </View>
     </Animated.View>
@@ -80,6 +90,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: "space-between",
+    gap: 8,
   },
 
   information: {
@@ -98,7 +109,7 @@ const styles = StyleSheet.create({
   },
 
   progressContainer: {
-    gap: 1,
+    gap: 2,
   },
 
   progressBackground: {
@@ -117,24 +128,20 @@ const styles = StyleSheet.create({
 
   progressText: {
     color: "#BDBDBD",
-    fontSize: 11,
+    fontSize: 12,
   },
 
   button: {
-    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 2,
     backgroundColor: "#6200EE",
     borderRadius: 100,
-    width: 60,
-    height: 30,
+    width: 64,
+    height: 48,
   },
 
-  buttonText: {
-    color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "bold",
+  pressed: {
+    opacity: 0.8,
   },
 
   imageContainer: {

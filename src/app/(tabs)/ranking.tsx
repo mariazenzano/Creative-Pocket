@@ -1,8 +1,8 @@
 import { useFocusEffect } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import RankingHeader from "@/components/ranking/RankingHeader";
 import RankingList from "@/components/ranking/RankingList";
@@ -10,10 +10,10 @@ import RankingPeriodTabs from "@/components/ranking/RankingPeriodTabs";
 import RankingPodium from "@/components/ranking/RankingPodium";
 import { colors, palette } from "@/constants/colors";
 import { theme } from "@/constants/theme";
+import { practiceContents } from "@/data/practiceContent";
 import { getPracticeProgress } from "@/storage/practiceProgress";
 import { loadUser } from "@/storage/user";
 import { getXPProgress } from "@/storage/xpProgress";
-import { practiceContents } from "@/data/practiceContent";
 
 import { getRankingParticipants } from "@/components/ranking/rankingData";
 import type { RankingPeriod } from "@/components/ranking/types";
@@ -50,10 +50,19 @@ function getPeriodStart(period: RankingPeriod, now: Date): Date | null {
 }
 
 export default function Ranking() {
+  // Título específico para la versión web
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Ranking | Creative Pocket";
+    }
+  }, []);
+
   const [period, setPeriod] = useState<RankingPeriod>("week");
   const [userName, setUserName] = useState("Tú");
   const [totalXP, setTotalXP] = useState(0);
-  const [practicePoints, setPracticePoints] = useState<Record<"week" | "month", number>>({
+  const [practicePoints, setPracticePoints] = useState<
+    Record<"week" | "month", number>
+  >({
     week: 0,
     month: 0,
   });
@@ -76,17 +85,25 @@ export default function Ranking() {
           setTotalXP(xpProgress.totalXP);
 
           const now = new Date();
+
           const sumPeriodPoints = (selectedPeriod: "week" | "month") => {
             const start = getPeriodStart(selectedPeriod, now);
+
             return practiceProgress.records.reduce((sum, record) => {
               const lastAttempt = new Date(record.lastAttemptAt);
-              if (Number.isNaN(lastAttempt.getTime()) || !start || lastAttempt < start) {
+
+              if (
+                Number.isNaN(lastAttempt.getTime()) ||
+                !start ||
+                lastAttempt < start
+              ) {
                 return sum;
               }
 
               const practice = practiceContents.find(
                 (item) => item.id === record.practiceId,
               );
+
               const earnedXP = practice
                 ? practice.baseXP +
                   record.bestScore * practice.bonusXPPerCorrectAnswer
@@ -114,11 +131,15 @@ export default function Ranking() {
   );
 
   const userPoints = period === "allTime" ? totalXP : practicePoints[period];
+
   const participants = useMemo(
     () => getRankingParticipants(period, userName, userPoints),
     [period, userName, userPoints],
   );
-  const userPosition = participants.findIndex((participant) => participant.isCurrentUser) + 1;
+
+  const userPosition =
+    participants.findIndex((participant) => participant.isCurrentUser) + 1;
+
   const copy = periodCopy[period];
 
   return (
@@ -140,13 +161,24 @@ export default function Ranking() {
             <View style={styles.positionIcon}>
               <Text style={styles.positionNumber}>#{userPosition}</Text>
             </View>
+
             <View style={styles.positionCopy}>
-              <Text style={styles.positionLabel}>TU POSICIÓN · {copy.title.toUpperCase()}</Text>
-              <Text style={styles.positionName} numberOfLines={1}>{userName}</Text>
+              <Text style={styles.positionLabel}>
+                TU POSICIÓN · {copy.title.toUpperCase()}
+              </Text>
+
+              <Text style={styles.positionName} numberOfLines={1}>
+                {userName}
+              </Text>
+
               <Text style={styles.positionCaption}>{copy.caption}</Text>
             </View>
+
             <View style={styles.scorePill}>
-              <Text style={styles.scoreValue}>{userPoints.toLocaleString("es-BO")}</Text>
+              <Text style={styles.scoreValue}>
+                {userPoints.toLocaleString("es-BO")}
+              </Text>
+
               <Text style={styles.scoreLabel}>XP</Text>
             </View>
           </View>
@@ -159,23 +191,22 @@ export default function Ranking() {
                 <Text style={styles.podiumTitle}>Los mejores</Text>
                 <Text style={styles.podiumSubtitle}>{copy.title}</Text>
               </View>
+
               <Text style={styles.demoLabel}>DEMO</Text>
             </View>
+
             <RankingPodium participants={participants.slice(0, 3)} />
           </View>
         </Animated.View>
 
-        <RankingList
-          participants={participants}
-          currentUserId="current-user"
-        />
+        <RankingList participants={participants} currentUserId="current-user" />
 
         <Animated.Text
           entering={FadeIn.delay(180).duration(300)}
           style={styles.disclaimer}
         >
-          Las posiciones de otros participantes son datos de muestra. Tu progreso
-          se calcula con la información guardada en este dispositivo.
+          Las posiciones de otros participantes son datos de muestra. Tu
+          progreso se calcula con la información guardada en este dispositivo.
         </Animated.Text>
       </ScrollView>
     </SafeAreaView>
@@ -183,7 +214,10 @@ export default function Ranking() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: colors.background },
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   content: {
     paddingHorizontal: theme.spacing.lg,
     paddingTop: theme.spacing.xs,
@@ -208,19 +242,44 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: palette.primary[500],
   },
-  positionNumber: { color: colors.text, fontSize: theme.text.heading, fontWeight: "900" },
-  positionCopy: { flex: 1, gap: theme.spacing.xs },
+  positionNumber: {
+    color: colors.text,
+    fontSize: theme.text.heading,
+    fontWeight: "900",
+  },
+  positionCopy: {
+    flex: 1,
+    gap: theme.spacing.xs,
+  },
   positionLabel: {
     color: palette.primary[100],
     fontSize: theme.text.caption,
     fontWeight: "800",
     letterSpacing: 0.7,
   },
-  positionName: { color: colors.text, fontSize: theme.text.body, fontWeight: "800" },
-  positionCaption: { color: colors.textMuted, fontSize: theme.text.caption },
-  scorePill: { alignItems: "flex-end", gap: theme.spacing.xs },
-  scoreValue: { color: colors.text, fontSize: theme.text.heading, fontWeight: "900" },
-  scoreLabel: { color: colors.textMuted, fontSize: theme.text.caption, fontWeight: "700" },
+  positionName: {
+    color: colors.text,
+    fontSize: theme.text.body,
+    fontWeight: "800",
+  },
+  positionCaption: {
+    color: colors.textMuted,
+    fontSize: theme.text.caption,
+  },
+  scorePill: {
+    alignItems: "flex-end",
+    gap: theme.spacing.xs,
+  },
+  scoreValue: {
+    color: colors.text,
+    fontSize: theme.text.heading,
+    fontWeight: "900",
+  },
+  scoreLabel: {
+    color: colors.textMuted,
+    fontSize: theme.text.caption,
+    fontWeight: "700",
+  },
   podiumCard: {
     paddingHorizontal: theme.spacing.md,
     paddingTop: theme.spacing.md,
@@ -235,8 +294,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: theme.spacing.xs,
   },
-  podiumTitle: { color: colors.text, fontSize: theme.text.heading, fontWeight: "800" },
-  podiumSubtitle: { color: colors.textMuted, fontSize: theme.text.caption, marginTop: theme.spacing.xs },
+  podiumTitle: {
+    color: colors.text,
+    fontSize: theme.text.heading,
+    fontWeight: "800",
+  },
+  podiumSubtitle: {
+    color: colors.textMuted,
+    fontSize: theme.text.caption,
+    marginTop: theme.spacing.xs,
+  },
   demoLabel: {
     color: palette.primary[100],
     fontSize: theme.text.caption,

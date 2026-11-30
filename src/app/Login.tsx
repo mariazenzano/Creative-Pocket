@@ -1,7 +1,8 @@
 import { palette } from "@/constants/colors";
 import { useRouter } from "expo-router";
+import Head from "expo-router/head";
 import { useState } from "react";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import FormField from "../components/FormField";
 import InlineLink from "../components/InlineLink";
@@ -23,10 +24,10 @@ export default function Login() {
   const [isRegistering, setIsRegistering] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [successMessage, setSuccessMessage] = useState("");
 
   const router = useRouter();
 
-  // Validate username
   const getUsernameError = (value: string) => {
     if (!value.trim()) return "Este campo es obligatorio.";
     if (value.trim().length < 4) {
@@ -34,23 +35,17 @@ export default function Login() {
     }
     return "";
   };
+
   const getPasswordError = (value: string) => {
     if (!value) return "Este campo es obligatorio.";
-    if (value.length < 5) {
-      return "Usa al menos 5 caracteres.";
-    }
-    if (!/[A-Z]/.test(value)) {
-      return "Incluye al menos una letra mayúscula.";
-    }
-    if (!/[0-9]/.test(value)) {
-      return "Incluye al menos un número.";
-    }
+    if (value.length < 5) return "Usa al menos 5 caracteres.";
+    if (!/[A-Z]/.test(value)) return "Incluye al menos una letra mayúscula.";
+    if (!/[0-9]/.test(value)) return "Incluye al menos un número.";
     return "";
   };
 
   const handleUsernameChange = (value: string) => {
     setUsername(value);
-
     setErrors((prev) => ({
       ...prev,
       username: value ? getUsernameError(value) : undefined,
@@ -59,7 +54,6 @@ export default function Login() {
 
   const handlePasswordChange = (value: string) => {
     setPassword(value);
-
     setErrors((prev) => ({
       ...prev,
       password: value ? getPasswordError(value) : undefined,
@@ -72,7 +66,6 @@ export default function Login() {
 
   const handleConfirmPasswordChange = (value: string) => {
     setConfirmPassword(value);
-
     setErrors((prev) => ({
       ...prev,
       confirmPassword:
@@ -80,6 +73,14 @@ export default function Login() {
           ? "Las contraseñas no coinciden."
           : undefined,
     }));
+  };
+
+  const toggleMode = () => {
+    setIsRegistering((current) => !current);
+    setPassword("");
+    setConfirmPassword("");
+    setErrors({});
+    setSuccessMessage("");
   };
 
   const handleRegister = async () => {
@@ -100,26 +101,24 @@ export default function Login() {
     }
 
     try {
-      await saveUser({
-        name: username.trim(),
-      });
+      await saveUser({ name: username.trim() });
+
+      const message =
+        "Tu cuenta se guardó correctamente. Ahora puedes iniciar sesión.";
 
       setIsRegistering(false);
       setPassword("");
       setConfirmPassword("");
       setErrors({});
-
-      Alert.alert(
-        "¡Cuenta creada!",
-        "Tu cuenta se guardó correctamente. Ahora puedes iniciar sesión.",
-      );
+      setSuccessMessage(message);
+      Alert.alert("¡Cuenta creada!", message);
     } catch (error) {
+      setErrors({ username: "No pudimos guardar tus datos." });
       Alert.alert("Error", "No pudimos guardar tus datos.");
-      console.error("Error saving user:", error);
+      console.warn("Error saving user:", error);
     }
   };
 
-  // Login an existing user
   const handleLogin = async () => {
     const newErrors: FieldErrors = {
       username: getUsernameError(username),
@@ -127,6 +126,7 @@ export default function Login() {
     };
 
     setErrors(newErrors);
+    setSuccessMessage("");
 
     if (newErrors.username || newErrors.password) {
       return;
@@ -136,98 +136,105 @@ export default function Login() {
       const user = await loadUser();
 
       if (!user) {
-        setErrors({
-          username: "Primero debes crear una cuenta.",
-        });
+        setErrors({ username: "Primero debes crear una cuenta." });
         return;
       }
 
       if (user.name.trim().toLowerCase() !== username.trim().toLowerCase()) {
-        setErrors({
-          username: "El usuario no es correcto.",
-        });
+        setErrors({ username: "El usuario no es correcto." });
         return;
       }
 
       router.replace("/(tabs)");
     } catch (error) {
+      setErrors({ username: "No pudimos recuperar tus datos." });
       Alert.alert("Error", "No pudimos recuperar tus datos.");
-      console.error("Login error:", error);
+      console.warn("Login error:", error);
     }
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-    >
-      <LoginHeader />
-
-      <View style={styles.form}>
-        <FormField
-          label={isRegistering ? "Nombre" : "Usuario"}
-          placeholder={isRegistering ? "Tu nombre" : "Nombre de usuario"}
-          value={username}
-          onChangeText={handleUsernameChange}
-          error={errors.username}
-        />
-
-        <FormField
-          label="Contraseña"
-          placeholder="Contraseña"
-          value={password}
-          onChangeText={handlePasswordChange}
-          isPassword
-          error={errors.password}
-        />
-
-        {isRegistering && (
-          <FormField
-            label="Confirmar contraseña"
-            placeholder="Repite tu contraseña"
-            value={confirmPassword}
-            onChangeText={handleConfirmPasswordChange}
-            isPassword
-            error={errors.confirmPassword}
-          />
-        )}
-      </View>
-
-      <InlineLink
-        text={isRegistering ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?"}
-        linkLabel={isRegistering ? "Inicia sesión" : "Regístrate"}
-        onPress={() => {
-          setIsRegistering(!isRegistering);
-          setPassword("");
-          setConfirmPassword("");
-          setErrors({});
-        }}
-      />
-
-      <PrimaryButton
-        label={isRegistering ? "Crear cuenta" : "Iniciar sesión"}
-        onPress={() => {
-          if (isRegistering) {
-            handleRegister();
-          } else {
-            handleLogin();
+    <>
+      <Head>
+        <title>
+          {isRegistering
+            ? "Crear cuenta | Creative Pocket"
+            : "Iniciar sesión | Creative Pocket"}
+        </title>
+        <meta
+          name="description"
+          content={
+            isRegistering
+              ? "Crea tu cuenta en Creative Pocket y aprende fundamentos de diseño, UI y UX con cursos y prácticas."
+              : "Inicia sesión en Creative Pocket para continuar aprendiendo fundamentos de diseño, UI y UX."
           }
-        }}
-      />
+        />
+      </Head>
 
-      {!isRegistering && (
-        <>
-          <View style={styles.social}>
-            <SocialButton
-              label="Login with Google"
-              icon="logo-google"
-              onPress={() => {}}
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <LoginHeader isRegistering={isRegistering} />
+
+        {successMessage ? (
+          <Text style={styles.success} accessibilityRole="alert">
+            {successMessage}
+          </Text>
+        ) : null}
+
+        <View style={styles.form}>
+          <FormField
+            label={isRegistering ? "Nombre" : "Usuario"}
+            placeholder={isRegistering ? "Tu nombre" : "Nombre de usuario"}
+            value={username}
+            onChangeText={handleUsernameChange}
+            error={errors.username}
+            autoComplete="username"
+          />
+
+          <FormField
+            label="Contraseña"
+            placeholder="Contraseña"
+            value={password}
+            onChangeText={handlePasswordChange}
+            isPassword
+            error={errors.password}
+            autoComplete={isRegistering ? "new-password" : "current-password"}
+          />
+
+          {isRegistering && (
+            <FormField
+              label="Confirmar contraseña"
+              placeholder="Repite tu contraseña"
+              value={confirmPassword}
+              onChangeText={handleConfirmPasswordChange}
+              isPassword
+              error={errors.confirmPassword}
+              autoComplete="new-password"
             />
+          )}
+        </View>
+
+        <InlineLink
+          text={isRegistering ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?"}
+          linkLabel={isRegistering ? "Inicia sesión" : "Regístrate"}
+          onPress={toggleMode}
+        />
+
+        <PrimaryButton
+          label={isRegistering ? "Crear cuenta" : "Iniciar sesión"}
+          onPress={isRegistering ? handleRegister : handleLogin}
+        />
+
+        {!isRegistering && (
+          <View style={styles.social}>
+            <SocialButton label="Login with Google" onPress={() => {}} />
           </View>
-        </>
-      )}
-    </ScrollView>
+        )}
+      </ScrollView>
+    </>
   );
 }
 
@@ -240,18 +247,15 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.sm,
     backgroundColor: palette.neutral[800],
   },
-
   form: {
     gap: theme.spacing.lg,
   },
-
   social: {
     gap: theme.spacing.md,
   },
-
-  or: {
+  success: {
     textAlign: "center",
     fontSize: theme.text.body,
-    color: theme.colors.text,
+    color: "#7BE0A0",
   },
 });

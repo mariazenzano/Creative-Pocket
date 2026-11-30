@@ -191,7 +191,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   completeButton: {
-    backgroundColor: theme.colors.primary,
+    backgroundColor: "#5B35CC",
     padding: theme.spacing.md,
     borderRadius: theme.radius.lg,
     alignItems: "center",

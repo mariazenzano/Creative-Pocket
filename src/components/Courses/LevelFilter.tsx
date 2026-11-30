@@ -1,12 +1,7 @@
-
-import { StyleSheet, Text, Pressable, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { theme } from "../../constants/theme";
 
-export type CourseLevel =
-  | "all"
-  | "easy"
-  | "intermediate"
-  | "advanced";
+export type CourseLevel = "all" | "easy" | "intermediate" | "advanced";
 
 type LevelFilterProps = {
   activeLevel: CourseLevel;
@@ -32,17 +27,11 @@ export default function LevelFilter({
         return (
           <Pressable
             key={level.id}
-            style={[
-              styles.filter,
-              isActive && styles.activeFilter,
-            ]}
+            style={[styles.filter, isActive && styles.activeFilter]}
             onPress={() => onLevelChange(level.id)}
           >
             <Text
-              style={[
-                styles.filterText,
-                isActive && styles.activeFilterText,
-              ]}
+              style={[styles.filterText, isActive && styles.activeFilterText]}
             >
               {level.label}
             </Text>

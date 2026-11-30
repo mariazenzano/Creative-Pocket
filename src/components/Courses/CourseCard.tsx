@@ -75,6 +75,7 @@ export default function CourseCard({
         <Pressable
           style={styles.continueButton}
           onPress={onContinue}
+          accessibilityRole="button"
         >
           <Text style={styles.continueText}>Continuar</Text>
           <Ionicons

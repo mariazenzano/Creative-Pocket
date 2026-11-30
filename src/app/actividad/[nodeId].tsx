@@ -1,6 +1,7 @@
+
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
-import { Alert, Animated } from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Animated, Platform } from "react-native";
 
 import { activityContents } from "../../data/activityContent";
 import { mapNodes } from "../../data/mapNodes";
@@ -53,6 +54,12 @@ function ActivityContent({ nodeId }: { nodeId: string }) {
   const [trophyScale] = useState(() => new Animated.Value(0.7));
 
   const activity = mapNodes.find((node) => node.id === nodeId);
+
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Actividad | Creative Pocket";
+    }
+  }, []);
 
   if (!activity) {
     return <ActivityErrorView onBack={() => router.back()} />;

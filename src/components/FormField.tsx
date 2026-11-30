@@ -1,4 +1,3 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { theme } from "../constants/theme";
@@ -10,6 +9,7 @@ type Props = {
   onChangeText: (text: string) => void;
   isPassword?: boolean;
   error?: string;
+  autoComplete?: "username" | "current-password" | "new-password" | "off";
 };
 
 export default function FormField({
@@ -19,6 +19,7 @@ export default function FormField({
   onChangeText,
   isPassword,
   error,
+  autoComplete,
 }: Props) {
   const [hidden, setHidden] = useState(true);
 
@@ -35,20 +36,32 @@ export default function FormField({
           onChangeText={onChangeText}
           secureTextEntry={isPassword && hidden}
           autoCapitalize="none"
+          accessibilityLabel={label}
+          autoComplete={autoComplete}
+          aria-invalid={error ? true : undefined}
         />
 
         {isPassword && (
-          <Pressable onPress={() => setHidden(!hidden)}>
-            <Ionicons
-              name={hidden ? "eye" : "eye-off"}
-              size={theme.text.title}
-              color={theme.colors.textMuted}
-            />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={hidden ? "Mostrar contraseña" : "Ocultar contraseña"}
+            hitSlop={12}
+            onPress={() => setHidden(!hidden)}
+            style={styles.visibilityButton}
+          >
+            <View style={styles.eye}>
+              <View style={styles.pupil} />
+              {!hidden && <View style={styles.eyeSlash} />}
+            </View>
           </Pressable>
         )}
       </View>
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? (
+        <Text style={styles.error} accessibilityRole="alert">
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -73,6 +86,34 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.md,
     fontSize: theme.text.heading,
     color: theme.colors.text,
+  },
+  visibilityButton: {
+    minWidth: theme.sizes.touchTarget,
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  eye: {
+    width: 20,
+    height: 13,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1.5,
+    borderColor: theme.colors.textMuted,
+    borderRadius: 10,
+  },
+  pupil: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: theme.colors.textMuted,
+  },
+  eyeSlash: {
+    position: "absolute",
+    width: 23,
+    height: 1.5,
+    backgroundColor: theme.colors.textMuted,
+    transform: [{ rotate: "-35deg" }],
   },
   error: {
     fontSize: 12,
