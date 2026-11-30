@@ -49,3 +49,6 @@ src/
 npx expo lint
 npx tsc --noEmit
 ```
+## Documentación
+
+[Memoria técnica](docs/memoria-tecnica.md)
