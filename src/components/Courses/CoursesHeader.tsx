@@ -24,11 +24,12 @@ export default function CoursesHeader({
 
       {/* Barra de búsqueda */}
       <View style={styles.searchContainer}>
-        <Ionicons name="search-outline" size={20} color="#888888" />
+        <Ionicons name="search-outline" size={20} color="#A4A4A4" />
 
         <TextInput
           placeholder="Buscar cursos o lecciones..."
-          placeholderTextColor="#888888"
+          accessibilityLabel="Buscar cursos o lecciones"
+          placeholderTextColor="#A4A4A4"
           style={styles.input}
           value={searchQuery}
           onChangeText={onSearchChange}
@@ -37,8 +38,12 @@ export default function CoursesHeader({
         />
 
         {searchQuery.length > 0 && (
-          <Pressable onPress={() => onSearchChange("")}>
-            <Ionicons name="close-circle" size={18} color="#888888" />
+          <Pressable
+            onPress={() => onSearchChange("")}
+            accessibilityRole="button"
+            accessibilityLabel="Borrar búsqueda"
+          >
+            <Ionicons name="close-circle" size={18} color="#A4A4A4" />
           </Pressable>
         )}
       </View>

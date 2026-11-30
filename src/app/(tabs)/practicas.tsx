@@ -80,6 +80,7 @@ export default function Practicas() {
           <Text style={styles.title}>Prácticas</Text>
           <Image
             source={require("../../../assets/images/Group 86.png")}
+            alt=""
             style={styles.mascot}
             resizeMode="contain"
           />

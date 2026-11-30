@@ -1,7 +1,6 @@
-
 import { useRouter, type Href } from "expo-router";
-import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 
 import { theme } from "../../constants/theme";
 
@@ -27,9 +26,7 @@ const regionLevels: Record<string, Exclude<CourseLevel, "all">> = {
 
 // Creamos los cursos a partir de las regiones reales
 const mapCourses: Course[] = regions.map((region): Course => {
-  const regionNodes = mapNodes.filter(
-    (node) => node.regionId === region.id,
-  );
+  const regionNodes = mapNodes.filter((node) => node.regionId === region.id);
 
   return {
     id: region.id,
@@ -62,14 +59,19 @@ const courses: Course[] = [...mapCourses, tutorialCourse];
 export default function Cursos() {
   const router = useRouter();
 
+  // Título específico de la página para la versión web
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Cursos | Creative Pocket";
+    }
+  }, []);
+
   const [activeTab, setActiveTab] = useState<CourseTab>("my-courses");
   const [recentCourseIds, setRecentCourseIds] = useState<string[]>([]);
   const [activeLevel, setActiveLevel] = useState<CourseLevel>("all");
 
-  // Texto escrito en la barra de búsqueda
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Registrar curso reciente y abrir su destino
   const handleContinue = (courseId: string) => {
     setRecentCourseIds((previousIds) => [
       courseId,
@@ -84,15 +86,12 @@ export default function Cursos() {
     router.push(`/mapa/${courseId}` as Href);
   };
 
-  // Filtrar cursos según pestaña y búsqueda
   const visibleCourses = courses.filter((course) => {
     const query = searchQuery.trim().toLowerCase();
 
-    // Comprobar pestaña activa
     const matchesTab =
       activeTab !== "recent" || recentCourseIds.includes(course.id);
 
-    // Buscar en información del curso
     const matchesCourse = [
       course.title,
       course.branch,
@@ -103,19 +102,13 @@ export default function Cursos() {
       .toLowerCase()
       .includes(query);
 
-    // Buscar también dentro de las actividades del mapa
     const matchesLesson = mapNodes.some((node) => {
       if (node.regionId !== course.id) return false;
 
-      return `${node.title} ${node.description}`
-        .toLowerCase()
-        .includes(query);
+      return `${node.title} ${node.description}`.toLowerCase().includes(query);
     });
 
-    return (
-      matchesTab &&
-      (query === "" || matchesCourse || matchesLesson)
-    );
+    return matchesTab && (query === "" || matchesCourse || matchesLesson);
   });
 
   return (
@@ -141,10 +134,7 @@ export default function Cursos() {
           }}
         />
 
-        <LevelFilter
-          activeLevel={activeLevel}
-          onLevelChange={setActiveLevel}
-        />
+        <LevelFilter activeLevel={activeLevel} onLevelChange={setActiveLevel} />
 
         <CourseList
           courses={visibleCourses}
