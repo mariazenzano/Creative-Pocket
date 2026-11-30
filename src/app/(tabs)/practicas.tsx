@@ -1,7 +1,14 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import {
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 
 import { areas } from "../../components/practices/practiceData";
 import { styles } from "../../components/practices/practiceStyles";
@@ -11,6 +18,14 @@ import type { PracticeRecord } from "../../types/practice";
 
 export default function Practicas() {
   const router = useRouter();
+
+  // Título específico de la página para la versión web
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      document.title = "Prácticas | Creative Pocket";
+    }
+  }, []);
+
   const [practiceRecords, setPracticeRecords] = useState<PracticeRecord[]>([]);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
 
@@ -30,6 +45,7 @@ export default function Practicas() {
       };
 
       loadPracticeStats();
+
       return () => {
         isActive = false;
       };
@@ -51,6 +67,7 @@ export default function Practicas() {
   };
 
   const totalCompleted = practiceRecords.length;
+
   const totalAttempts = practiceRecords.reduce(
     (total, record) => total + record.attempts,
     0,
@@ -58,9 +75,11 @@ export default function Practicas() {
 
   const bestPercentage = practiceRecords.reduce((best, record) => {
     if (record.totalQuestions === 0) return best;
+
     const percentage = Math.round(
       (record.bestScore / record.totalQuestions) * 100,
     );
+
     return Math.max(best, percentage);
   }, 0);
 
@@ -78,6 +97,7 @@ export default function Practicas() {
       <View style={styles.heading}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>Prácticas</Text>
+
           <Image
             source={require("../../../assets/images/Group 86.png")}
             alt=""
@@ -85,6 +105,7 @@ export default function Practicas() {
             resizeMode="contain"
           />
         </View>
+
         <Text style={styles.subtitle}>
           Pon a prueba tus ideas. Experimenta y aprende creando.
         </Text>
@@ -93,6 +114,7 @@ export default function Practicas() {
       <View style={styles.section}>
         <View style={styles.sectionHeading}>
           <Text style={styles.sectionTitle}>Reto destacado</Text>
+
           <Ionicons
             name="flame-outline"
             size={22}
@@ -105,6 +127,7 @@ export default function Practicas() {
             <View style={styles.challengeTag}>
               <Text style={styles.challengeTagText}>RETO ESPECIAL</Text>
             </View>
+
             <Ionicons
               name="trophy-outline"
               size={30}
@@ -113,6 +136,7 @@ export default function Practicas() {
           </View>
 
           <Text style={styles.challengeTitle}>Composición en equilibrio</Text>
+
           <Text style={styles.challengeDescription}>
             Pon a prueba tu criterio visual organizando elementos para conseguir
             una composición equilibrada.
@@ -127,6 +151,7 @@ export default function Practicas() {
               />
               <Text style={styles.detailText}>15 min</Text>
             </View>
+
             <View style={styles.detailItem}>
               <Ionicons
                 name="star-outline"
@@ -142,6 +167,7 @@ export default function Practicas() {
             onPress={handleChallengePress}
           >
             <Text style={styles.challengeButtonText}>Comenzar reto</Text>
+
             <Ionicons
               name="arrow-forward"
               size={18}
@@ -165,6 +191,7 @@ export default function Practicas() {
                   size={23}
                   color={theme.colors.secondary}
                 />
+
                 <Text style={styles.statValue}>{totalCompleted}</Text>
                 <Text style={styles.statLabel}>Retos completados</Text>
               </View>
@@ -175,6 +202,7 @@ export default function Practicas() {
                   size={23}
                   color={theme.colors.primary}
                 />
+
                 <Text style={styles.statValue}>{totalAttempts}</Text>
                 <Text style={styles.statLabel}>Intentos realizados</Text>
               </View>
@@ -185,6 +213,7 @@ export default function Practicas() {
                   size={23}
                   color={theme.colors.secondary}
                 />
+
                 <Text style={styles.statValue}>{bestPercentage}%</Text>
                 <Text style={styles.statLabel}>Mejor puntuación</Text>
               </View>
@@ -197,10 +226,12 @@ export default function Practicas() {
                   size={20}
                   color={theme.colors.primary}
                 />
+
                 <View style={styles.latestPracticeInfo}>
                   <Text style={styles.latestPracticeLabel}>
                     Última práctica
                   </Text>
+
                   <Text style={styles.latestPracticeTitle}>
                     {latestPractice.practiceId}
                   </Text>
@@ -213,6 +244,7 @@ export default function Practicas() {
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Explora por áreas</Text>
+
         <Text style={styles.sectionDescription}>
           Elige una disciplina y descubre sus prácticas disponibles.
         </Text>
@@ -230,11 +262,14 @@ export default function Practicas() {
               <View style={styles.areaIconContainer}>
                 <Ionicons name={area.icon} size={27} color={area.color} />
               </View>
+
               <Text style={styles.areaTitle}>{area.title}</Text>
+
               <Text style={styles.areaDescription}>{area.description}</Text>
 
               <View style={styles.areaFooter}>
                 <Text style={styles.exploreText}>Explorar</Text>
+
                 <Ionicons name="arrow-forward" size={16} color={area.color} />
               </View>
             </Pressable>
