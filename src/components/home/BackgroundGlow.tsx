@@ -1,6 +1,7 @@
+import { StyleSheet, View } from "react-native";
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 
-import { StyleSheet, View } from "react-native";
+import { colors } from "@/constants/colors";
 
 export default function BackgroundGlow() {
   return (
@@ -10,13 +11,17 @@ export default function BackgroundGlow() {
           <RadialGradient
             id="glow"
             cx="0"
-            cy="0"
+            cy="-60"
             r="380"
             gradientUnits="userSpaceOnUse"
           >
-            <Stop offset="0%" stopColor="#7e3bdc" stopOpacity={0.55} />
-            <Stop offset="45%" stopColor="#c240d6" stopOpacity={0.2} />
-            <Stop offset="100%" stopColor="#bd49d4" stopOpacity={0} />
+            <Stop
+              offset="0%"
+              stopColor={colors.primarySoft}
+              stopOpacity={0.55}
+            />
+            <Stop offset="45%" stopColor={colors.primary} stopOpacity={0.2} />
+            <Stop offset="100%" stopColor={colors.primary} stopOpacity={0} />
           </RadialGradient>
         </Defs>
 

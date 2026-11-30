@@ -2,7 +2,7 @@
   "expo": {
     "name": "creative-pocket",
     "slug": "creative-pocket",
-    "version": "1.0.5",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "creativepocket",
@@ -11,7 +11,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
-      "versionCode": 5,
+      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#30007D",
         "foregroundImage": "./assets/images/adaptive-icon.png"

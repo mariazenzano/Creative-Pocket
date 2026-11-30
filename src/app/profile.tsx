@@ -12,7 +12,10 @@ import ProgressSection from "../components/profile/ProgressSection";
 import { theme } from "../constants/theme";
 import { mapNodes } from "../data/mapNodes";
 import { getTotalLearningMinutes } from "../storage/learningTime";
-import { getCompletedNodeIds, getDailyCompletedNodeCount } from "../storage/mapProgress";
+import {
+  getCompletedNodeIds,
+  getDailyCompletedNodeCount,
+} from "../storage/mapProgress";
 import { loadUser } from "../storage/user";
 import { getXPProgress } from "../storage/xpProgress";
 
@@ -141,6 +144,7 @@ export default function PerfilScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
+    paddingTop: theme.spacing.xs,
     backgroundColor: theme.colors.background,
   },
   scrollView: {

@@ -73,6 +73,7 @@ export default function CoursesHeader({
 
 const styles = StyleSheet.create({
   container: {
+    
     flexDirection: "row",
     alignItems: "center",
     gap: 8,

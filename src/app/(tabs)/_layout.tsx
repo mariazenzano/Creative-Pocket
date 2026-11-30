@@ -1,16 +1,28 @@
+
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
+
+import { colors } from "@/constants/colors";
+import { theme } from "@/constants/theme";
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#BAABFF",
-        tabBarInactiveTintColor: "#8E849D",
+
+        // Shared spacing and background for all tab screens
+        sceneStyle: {
+          backgroundColor: colors.background,
+        },
+
+        // Tab bar colors
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textMuted,
+
         tabBarStyle: {
-          backgroundColor: "#000000",
-          borderTopColor: "#211B2B",
+          backgroundColor: colors.background,
+          borderTopColor: colors.border,
         },
       }}
     >
@@ -23,6 +35,7 @@ export default function TabsLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="cursos"
         options={{
@@ -32,6 +45,7 @@ export default function TabsLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="practicas"
         options={{
@@ -41,6 +55,7 @@ export default function TabsLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="ranking"
         options={{
