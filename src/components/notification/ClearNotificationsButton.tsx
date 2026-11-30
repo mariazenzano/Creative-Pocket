@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     gap: 7,
     paddingHorizontal: 14,
     borderRadius: 8,
-    backgroundColor: "#8A2455",
+    backgroundColor: "#6200EE",
   },
 
   label: {

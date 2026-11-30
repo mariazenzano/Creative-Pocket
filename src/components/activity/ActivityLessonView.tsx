@@ -1,11 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import {
-  Animated,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Animated, Pressable, ScrollView, Text, View } from "react-native";
 
 import { theme } from "../../constants/theme";
 import type { ActivityStep } from "../../types/activity";
@@ -59,11 +53,18 @@ export function ActivityLessonView({
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.topBar}>
-          <Pressable style={styles.backButton} onPress={onBack}>
+          <Pressable
+            style={styles.backButton}
+            onPress={onBack}
+            accessibilityRole="button"
+            accessibilityLabel="Volver"
+            accessibilityHint="Regresa a la pantalla anterior"
+          >
             <Ionicons
               name="arrow-back"
               size={24}
               color={theme.colors.text}
+              accessible={false}
             />
           </Pressable>
 
@@ -78,10 +79,7 @@ export function ActivityLessonView({
 
         <View style={styles.progressTrack}>
           <View
-            style={[
-              styles.progressFill,
-              { width: `${progressPercentage}%` },
-            ]}
+            style={[styles.progressFill, { width: `${progressPercentage}%` }]}
           />
         </View>
 
@@ -96,6 +94,7 @@ export function ActivityLessonView({
                 name="bulb-outline"
                 size={38}
                 color={theme.colors.primary}
+                accessible={false}
               />
             </View>
 
@@ -109,6 +108,7 @@ export function ActivityLessonView({
                   name="sparkles-outline"
                   size={24}
                   color={theme.colors.secondary}
+                  accessible={false}
                 />
 
                 <Text style={styles.highlightText}>
@@ -131,16 +131,13 @@ export function ActivityLessonView({
                 name="help-circle-outline"
                 size={38}
                 color={theme.colors.primary}
+                accessible={false}
               />
             </View>
 
-            <Text style={styles.stepTitle}>
-              Comprueba lo aprendido
-            </Text>
+            <Text style={styles.stepTitle}>Comprueba lo aprendido</Text>
 
-            <Text style={styles.questionText}>
-              {currentStep.prompt}
-            </Text>
+            <Text style={styles.questionText}>{currentStep.prompt}</Text>
 
             <View style={styles.optionsContainer}>
               {currentStep.options.map((option) => {
@@ -160,12 +157,17 @@ export function ActivityLessonView({
                     style={optionStyle}
                     disabled={selectedOptionId !== null}
                     onPress={() => onSelectOption(option.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={option.label}
+                    accessibilityState={{
+                      disabled: selectedOptionId !== null,
+                      selected: isSelected,
+                    }}
                   >
                     <Text
                       style={[
                         styles.optionLabel,
-                        selectedOptionId !== null &&
-                          styles.selectedOptionLabel,
+                        selectedOptionId !== null && styles.selectedOptionLabel,
                       ]}
                     >
                       {option.label}
@@ -176,6 +178,7 @@ export function ActivityLessonView({
                         name="checkmark-circle"
                         size={22}
                         color="#FFFFFF"
+                        accessible={false}
                       />
                     )}
 
@@ -184,6 +187,7 @@ export function ActivityLessonView({
                         name="close-circle"
                         size={22}
                         color="#FFFFFF"
+                        accessible={false}
                       />
                     )}
                   </Pressable>
@@ -214,6 +218,7 @@ export function ActivityLessonView({
                     name="information-circle"
                     size={28}
                     color={theme.colors.secondary}
+                    accessible={false}
                   />
                 )}
 
@@ -240,9 +245,14 @@ export function ActivityLessonView({
               styles.disabledButton,
           ]}
           onPress={onNext}
-          disabled={
-            isSaving || (isQuestion && selectedOptionId === null)
+          disabled={isSaving || (isQuestion && selectedOptionId === null)}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isSaving ? "Guardando" : isLastStep ? "Ver resultados" : "Continuar"
           }
+          accessibilityState={{
+            disabled: isSaving || (isQuestion && selectedOptionId === null),
+          }}
         >
           <Text style={styles.completeButtonText}>
             {isSaving
@@ -256,6 +266,7 @@ export function ActivityLessonView({
             name={isLastStep ? "trophy-outline" : "arrow-forward"}
             size={22}
             color="#FFFFFF"
+            accessible={false}
           />
         </Pressable>
       </ScrollView>
