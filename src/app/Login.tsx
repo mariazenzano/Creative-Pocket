@@ -4,6 +4,7 @@ import Head from "expo-router/head";
 import { useState } from "react";
 import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { signInWithGoogle } from "@/services/googleAuth";
 import FormField from "../components/FormField";
 import InlineLink from "../components/InlineLink";
 import LoginHeader from "../components/LoginHeader";
@@ -11,7 +12,6 @@ import PrimaryButton from "../components/PrimaryButton";
 import SocialButton from "../components/SocialButton";
 import { theme } from "../constants/theme";
 import { loadUser, saveUser } from "../storage/user";
-
 type FieldErrors = {
   username?: string;
   password?: string;
@@ -118,7 +118,34 @@ export default function Login() {
       console.warn("Error saving user:", error);
     }
   };
+  const handleGoogleLogin = async () => {
+    try {
+      const userCredential = await signInWithGoogle();
 
+      // Si el usuario cancela la selección de cuenta, no hacemos nada.
+      if (!userCredential) {
+        return;
+      }
+
+      // Guardamos el nombre para que la app pueda mostrarlo localmente.
+      await saveUser({
+        name:
+          userCredential.user.displayName ||
+          userCredential.user.email ||
+          "Usuario",
+      });
+
+      // Entramos a la pantalla principal.
+      router.replace("/(tabs)");
+    } catch (error: any) {
+      console.warn("Google login error:", error);
+
+      Alert.alert(
+        "Error al iniciar sesión",
+        `Código: ${error.code || "Desconocido"}\nMensaje: ${error.message || "Sin detalles"}`,
+      );
+    }
+  };
   const handleLogin = async () => {
     const newErrors: FieldErrors = {
       username: getUsernameError(username),
@@ -230,7 +257,10 @@ export default function Login() {
 
         {!isRegistering && (
           <View style={styles.social}>
-            <SocialButton label="Login with Google" onPress={() => {}} />
+            <SocialButton
+              label="Login with Google"
+              onPress={handleGoogleLogin}
+            />
           </View>
         )}
       </ScrollView>
