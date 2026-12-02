@@ -2,6 +2,18 @@
 
 Historial de cambios de Creative Pocket.
 
+[1.1.1]/[1.1.2]
+
+Mejoras
+
+Corregir la configuración SHA-1 para la autenticación con Google. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/89))
+
+[1.1.0]
+
+Nuevas funcionalidades
+
+Incorporación del inicio de sesión mediante cuentas de Google utilizando Firebase Authentication. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/88))
+
 ## [1.0.8]
 
 ### Documentación
