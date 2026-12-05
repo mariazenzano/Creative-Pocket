@@ -2,65 +2,64 @@
 
 Historial de cambios de Creative Pocket.
 
-[1.1.1]/[1.1.2]
+## [1.1.3]
 
-Mejoras
+### Documentación
+- Corrección de la consistencia entre la versión declarada en `app.json` y el historial de cambios.
+- Organización y normalización del formato del CHANGELOG. [(Issue #90)](https://github.com/mariazenzano/Creative-Pocket/issues/90)
 
-Corregir la configuración SHA-1 para la autenticación con Google. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/89))
+## [1.1.2]
 
-[1.1.0]
+### Correcciones
+- Corrección de errores en el inicio de sesión.
+- Ajuste final de la configuración SHA-1 para la autenticación con Google.
 
-Nuevas funcionalidades
+## [1.1.1]
 
-Incorporación del inicio de sesión mediante cuentas de Google utilizando Firebase Authentication. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/88))
+### Correcciones
+- Corrección de la configuración SHA-1 para la autenticación con Google. ([Issue #89](https://github.com/mariazenzano/Creative-Pocket/issues/89))
+
+## [1.1.0]
+
+### Nuevas funcionalidades
+- Incorporación del inicio de sesión mediante cuentas de Google utilizando Firebase Authentication. ([Issue #88](https://github.com/mariazenzano/Creative-Pocket/issues/88))
 
 ## [1.0.8]
 
 ### Documentación
-
-- Incorporación de la memoria técnica del proyecto. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/72))
+- Incorporación de la memoria técnica del proyecto. ([Issue #72](https://github.com/mariazenzano/Creative-Pocket/issues/72))
 
 ## [1.0.7]
 
 ### Mejoras
-
-- Mejora del estilo de los bordes de las tarjetas de cursos. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/71))
+- Mejora del estilo de los bordes de las tarjetas de cursos. ([Issue #71](https://github.com/mariazenzano/Creative-Pocket/issues/71))
 
 ## [1.0.6]
 
 ### Correcciones
-
-- Ajustes del espaciado superior en las diferentes pantallas. ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/79))
+- Ajustes del espaciado superior en las diferentes pantallas. ([Issue #79](https://github.com/mariazenzano/Creative-Pocket/issues/79))
 
 ## [1.0.5]
 
 ### Mejoras
-
--inicio cambiar espaciados entre usuario y notificaciones . ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/75))
+- Ajustes de los espacios entre el perfil del usuario y las notificaciones en Inicio. ([Issue #75](https://github.com/mariazenzano/Creative-Pocket/issues/75))
 
 ## [1.0.4]
 
-### Cambios
-
-- correcciones finales de lighthouse ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/73))
+### Correcciones
+- Correcciones finales para mejorar los resultados de Lighthouse. ([Issue #73](https://github.com/mariazenzano/Creative-Pocket/issues/73))
 
 ## [1.0.3]
 
 ### Mejoras
-
-- mejora de vista de notificaciones
-  ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/70))
+- Mejora de la vista de notificaciones. ([Issue #70](https://github.com/mariazenzano/Creative-Pocket/issues/70))
 
 ## [1.0.2]
 
 ### Mejoras
-
-- Se corrigió la alineación del botón de inicio de sesión para mantenerlo centrado en la pantalla.
-  ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/49))
+- Corrección de la alineación del botón de inicio de sesión para mantenerlo centrado en la pantalla. ([Issue #49](https://github.com/mariazenzano/Creative-Pocket/issues/49))
 
 ## [1.0.1]
 
 ### Mejoras
-
-- Se mejoró la validación del inicio de sesión, mostrando los mensajes de error debajo de los campos de nombre de usuario y curso.
-  ([Issue correspondiente](https://github.com/mariazenzano/Creative-Pocket/issues/45))
+- Mejora de la validación del inicio de sesión, mostrando mensajes de error debajo de los campos correspondientes. ([Issue #45](https://github.com/mariazenzano/Creative-Pocket/issues/45))
