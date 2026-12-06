@@ -89,6 +89,9 @@ export default function PerfilScreen() {
   const handleRankingPress = () => {
     router.push("/ranking");
   };
+  const handleSettingsPress = () => {
+    router.push("/settings");
+  };
 
   const handleLogout = () => {
     Alert.alert("Cerrar sesión", "¿Deseas cerrar tu sesión?", [
@@ -141,6 +144,7 @@ export default function PerfilScreen() {
         <AccountActions
           onLogout={handleLogout}
           onChangeAccount={handleChangeAccount}
+          onSettings={handleSettingsPress}
         />
       </ScrollView>
     </SafeAreaView>

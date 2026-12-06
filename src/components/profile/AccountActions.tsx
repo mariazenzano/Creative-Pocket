@@ -1,3 +1,4 @@
+
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -6,11 +7,13 @@ import { useAppTheme } from "../../context/ThemeContext";
 type AccountActionsProps = {
   onLogout: () => void;
   onChangeAccount: () => void;
+  onSettings: () => void;
 };
 
 export default function AccountActions({
   onLogout,
   onChangeAccount,
+  onSettings,
 }: AccountActionsProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -19,11 +22,23 @@ export default function AccountActions({
     <View style={styles.container}>
       <Pressable
         style={styles.button}
+        onPress={onSettings}
+        accessibilityRole="button"
+      >
+        <Ionicons
+          name="settings-outline"
+          size={20}
+          color={colors.primarySoft}
+        />
+        <Text style={styles.buttonText}>Ajustes</Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.button}
         onPress={onLogout}
         accessibilityRole="button"
       >
         <Ionicons name="log-out-outline" size={20} color={colors.primarySoft} />
-
         <Text style={styles.buttonText}>Cerrar sesión</Text>
       </Pressable>
 
@@ -37,7 +52,6 @@ export default function AccountActions({
           size={20}
           color={colors.primarySoft}
         />
-
         <Text style={styles.buttonText}>Cambiar de cuenta</Text>
       </Pressable>
     </View>
@@ -50,7 +64,6 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       width: "100%",
       gap: 12,
     },
-
     button: {
       width: "100%",
       minHeight: 52,
@@ -63,7 +76,6 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       justifyContent: "center",
       gap: 10,
     },
-
     buttonText: {
       color: colors.text,
       fontSize: 13,
