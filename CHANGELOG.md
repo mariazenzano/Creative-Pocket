@@ -2,6 +2,18 @@
 
 Historial de cambios de Creative Pocket.
 
+## [1.2.0]
+
+### Nuevas funcionalidades
+
+Incorporación del modo claro y oscuro con detección automática de la apariencia configurada en el dispositivo.
+
+Creación de un sistema centralizado de temas mediante ThemeContext.
+
+Implementación de paletas de colores independientes para los modos claro y oscuro.
+
+Adaptación de las pantallas y componentes de la aplicación para utilizar colores dinámicos, manteniendo la identidad visual original del modo oscuro. (Issue #91)
+
 ## [1.1.3]
 
 ### Documentación
