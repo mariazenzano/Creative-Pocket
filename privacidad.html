@@ -4,36 +4,116 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Política de Privacidad | Creative Pocket</title>
+
     <style>
+      :root {
+        color-scheme: light;
+        --background: #f7f5fb;
+        --surface: #ffffff;
+        --text: #292633;
+        --text-muted: #625d70;
+        --primary: #6200ee;
+        --border: #e4ddec;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --background: #09070f;
+        --surface: #292929;
+        --text: #ffffff;
+        --text-muted: #b8b1c4;
+        --primary: #baabff;
+        --border: #414141;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         font-family: Arial, sans-serif;
         max-width: 850px;
         margin: 40px auto;
         padding: 20px;
         line-height: 1.7;
-        color: #292633;
-        background: #f7f5fb;
+        color: var(--text);
+        background: var(--background);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
       }
 
       h1,
       h2 {
-        color: #6200ee;
+        color: var(--primary);
       }
 
       section {
-        background: white;
+        background: var(--surface);
+        color: var(--text);
         padding: 24px;
         margin: 20px 0;
+        border: 1px solid var(--border);
         border-radius: 12px;
       }
 
+      p,
+      li {
+        color: var(--text-muted);
+      }
+
+      strong {
+        color: var(--text);
+      }
+
       footer {
-        color: #777;
+        color: var(--text-muted);
         text-align: center;
         margin-top: 30px;
       }
+
+      @media (max-width: 600px) {
+        body {
+          margin: 10px auto;
+          padding: 15px;
+        }
+
+        section {
+          padding: 18px;
+        }
+      }
     </style>
   </head>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const preference = params.get("theme");
+
+    function applyTheme() {
+      const systemPrefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+
+      const selectedTheme =
+        preference === "light" || preference === "dark"
+          ? preference
+          : systemPrefersDark
+            ? "dark"
+            : "light";
+
+      document.documentElement.dataset.theme = selectedTheme;
+    }
+
+    applyTheme();
+
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", () => {
+        if (preference === "system" || !preference) {
+          applyTheme();
+        }
+      });
+  </script>
 
   <body>
     <h1>Política de Privacidad</h1>
