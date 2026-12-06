@@ -4,30 +4,59 @@ import { StyleSheet, Text, View } from "react-native";
 import { useAppTheme } from "@/context/ThemeContext";
 
 const weekDays = [
-  { id: "monday", label: "L", name: "Lunes", completed: true },
-  { id: "tuesday", label: "M", name: "Martes", completed: true },
-  { id: "wednesday", label: "M", name: "Miércoles", completed: true },
-  { id: "thursday", label: "J", name: "Jueves", completed: true },
-  { id: "friday", label: "V", name: "Viernes", completed: true },
-  { id: "saturday", label: "S", name: "Sábado", completed: true },
-  { id: "sunday", label: "D", name: "Domingo", completed: false },
+  { label: "L", name: "Lunes" },
+  { label: "M", name: "Martes" },
+  { label: "M", name: "Miércoles" },
+  { label: "J", name: "Jueves" },
+  { label: "V", name: "Viernes" },
+  { label: "S", name: "Sábado" },
+  { label: "D", name: "Domingo" },
 ];
 
+// Obtener una fecha en formato local
+function getLocalDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 type StreakCalendarProps = {
-  completedGoals: number;
-  totalGoals: number;
+  practiceDates: string[];
   streakDays: number;
 };
 
 export default function StreakCalendar({
-  completedGoals,
-  totalGoals,
+  practiceDates,
   streakDays,
 }: StreakCalendarProps) {
   const { colors } = useAppTheme();
 
-  const percentage =
-    totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 0;
+  const today = new Date();
+
+  // Obtener el lunes de la semana actual
+  const monday = new Date(today);
+  const daysSinceMonday = (today.getDay() + 6) % 7;
+
+  monday.setDate(today.getDate() - daysSinceMonday);
+
+  // Generar los siete días de la semana
+  const calendarDays = weekDays.map((day, index) => {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + index);
+
+    const dateKey = getLocalDate(date);
+    const isCompleted = practiceDates.includes(dateKey);
+    const isToday = dateKey === getLocalDate(today);
+
+    return {
+      ...day,
+      id: dateKey,
+      completed: isCompleted,
+      isToday,
+    };
+  });
 
   return (
     <View
@@ -36,22 +65,11 @@ export default function StreakCalendar({
       <View style={styles.header}>
         <View>
           <Text style={[styles.title, { color: colors.text }]}>
-            Mis retos de hoy
+            Tu racha de práctica
           </Text>
 
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-            {completedGoals} de {totalGoals} metas de esta semana
-          </Text>
-        </View>
-
-        <View
-          style={[
-            styles.percentageContainer,
-            { backgroundColor: colors.surfaceMuted },
-          ]}
-        >
-          <Text style={[styles.percentage, { color: colors.text }]}>
-            {percentage}%
+            Tus días de actividad esta semana
           </Text>
         </View>
       </View>
@@ -64,17 +82,21 @@ export default function StreakCalendar({
         </Text>
 
         <Text style={[styles.streakText, { color: colors.textMuted }]}>
-          días de racha
+          {streakDays === 1 ? "día de racha" : "días de racha"}
         </Text>
       </View>
 
-      <View style={styles.calendar} role="list" aria-label="Progreso semanal">
-        {weekDays.map((day, index) => (
+      <View
+        style={styles.calendar}
+        role="list"
+        aria-label="Días de práctica de esta semana"
+      >
+        {calendarDays.map((day) => (
           <View
             key={day.id}
             style={styles.day}
             role="listitem"
-            aria-label={`${day.name}: ${day.completed ? "completado" : "pendiente"}`}
+            aria-label={`${day.name}: ${day.completed ? "practicado" : "sin actividad"}`}
           >
             <Text
               style={[styles.dayLabel, { color: colors.textMuted }]}
@@ -90,16 +112,17 @@ export default function StreakCalendar({
                 day.completed && {
                   backgroundColor: colors.surfaceCompleted,
                 },
-                index === 3 && {
-                  backgroundColor: colors.highlight,
-                },
+                day.completed &&
+                  day.isToday && {
+                    backgroundColor: colors.highlight,
+                  },
               ]}
             >
               {day.completed ? (
                 <Ionicons
                   name="checkmark"
                   size={16}
-                  color={index === 3 ? "#FFFFFF" : colors.text}
+                  color={day.isToday ? "#FFFFFF" : colors.text}
                 />
               ) : (
                 <View
@@ -138,17 +161,6 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 12,
     marginTop: 5,
-  },
-
-  percentageContainer: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 12,
-  },
-
-  percentage: {
-    fontSize: 18,
-    fontWeight: "bold",
   },
 
   streak: {

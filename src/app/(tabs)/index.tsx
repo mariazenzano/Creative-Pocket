@@ -9,7 +9,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { theme } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 import { getWeeklyLearningMinutes } from "@/storage/learningTime";
-import { getCompletedNodeIds } from "@/storage/mapProgress";
+import { getCompletedNodeIds, getPracticeStreak } from "@/storage/mapProgress";
 import { loadUser } from "@/storage/user";
 
 import { activityContents } from "@/data/activityContent";
@@ -36,6 +36,8 @@ export default function Index() {
   const [userName, setUserName] = useState("creativo");
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
   const [weeklyMinutes, setWeeklyMinutes] = useState(0);
+  const [practiceDates, setPracticeDates] = useState<string[]>([]);
+  const [streakDays, setStreakDays] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -43,11 +45,14 @@ export default function Index() {
 
       const loadHomeData = async () => {
         try {
-          const [user, completedNodes, minutes] = await Promise.all([
-            loadUser(),
-            getCompletedNodeIds(),
-            getWeeklyLearningMinutes(),
-          ]);
+          const [user, completedNodes, minutes, streakData] = await Promise.all(
+            [
+              loadUser(),
+              getCompletedNodeIds(),
+              getWeeklyLearningMinutes(),
+              getPracticeStreak(),
+            ],
+          );
 
           if (isActive) {
             if (user) {
@@ -56,6 +61,8 @@ export default function Index() {
 
             setCompletedNodeIds(completedNodes);
             setWeeklyMinutes(minutes);
+            setPracticeDates(streakData.practiceDates);
+            setStreakDays(streakData.streakDays);
           }
         } catch (error) {
           console.warn("Error loading Home data:", error);
@@ -177,9 +184,8 @@ export default function Index() {
 
           <Animated.View entering={FadeInDown.delay(300).duration(350)}>
             <StreakCalendar
-              completedGoals={completedNodeIds.length}
-              totalGoals={mapNodes.length}
-              streakDays={0}
+              practiceDates={practiceDates}
+              streakDays={streakDays}
             />
           </Animated.View>
 
