@@ -6,17 +6,11 @@ import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 export default function IntroScreen() {
   const router = useRouter();
 
+  // Valores para controlar la aparición del botón
   const opacity = useRef(new Animated.Value(0)).current;
-  const translateY = useRef(new Animated.Value(60)).current;
-  const backgroundColor = useRef(new Animated.Value(0)).current;
-  const scaleX = useRef(new Animated.Value(0.7)).current;
-  const scaleY = useRef(new Animated.Value(1.3)).current;
+  const translateY = useRef(new Animated.Value(40)).current;
 
-  const animatedBackground = backgroundColor.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["rgba(0, 0, 0, 0.55)", "#30007D"],
-  });
-
+  // Configuración y reproducción del video introductorio
   const player = useVideoPlayer(
     require("../../assets/video/creative-pocket.mp4"),
     (player) => {
@@ -27,6 +21,7 @@ export default function IntroScreen() {
     },
   );
 
+  // Cuando termina el video, navegar al inicio de sesión
   useEffect(() => {
     const subscription = player.addListener("playToEnd", () => {
       router.replace("/Login");
@@ -35,59 +30,24 @@ export default function IntroScreen() {
     return () => subscription.remove();
   }, [player, router]);
 
+  // Animación de aparición y movimiento del botón
   useEffect(() => {
     Animated.parallel([
       Animated.timing(opacity, {
-        toValue: 1,
-        duration: 350,
-        useNativeDriver: true,
-      }),
-
-      Animated.spring(translateY, {
-        toValue: 0,
-        speed: 9,
-        bounciness: 18,
-        useNativeDriver: true,
-      }),
-
-      Animated.timing(backgroundColor, {
         toValue: 1,
         duration: 700,
         useNativeDriver: false,
       }),
 
-      Animated.sequence([
-        Animated.parallel([
-          Animated.timing(scaleX, {
-            toValue: 1.2,
-            duration: 250,
-            useNativeDriver: true,
-          }),
-          Animated.timing(scaleY, {
-            toValue: 0.75,
-            duration: 250,
-            useNativeDriver: true,
-          }),
-        ]),
-
-        Animated.parallel([
-          Animated.spring(scaleX, {
-            toValue: 1,
-            speed: 12,
-            bounciness: 18,
-            useNativeDriver: true,
-          }),
-          Animated.spring(scaleY, {
-            toValue: 1,
-            speed: 12,
-            bounciness: 18,
-            useNativeDriver: true,
-          }),
-        ]),
-      ]),
+      Animated.timing(translateY, {
+        toValue: 0,
+        duration: 700,
+        useNativeDriver: false,
+      }),
     ]).start();
-  }, [opacity, translateY, backgroundColor, scaleX, scaleY]);
+  }, [opacity, translateY]);
 
+  // Saltar la introducción
   const handleSkip = () => {
     player.pause();
     router.replace("/Login");
@@ -107,8 +67,7 @@ export default function IntroScreen() {
           styles.skipButton,
           {
             opacity,
-            backgroundColor: animatedBackground,
-            transform: [{ translateY }, { scaleX }, { scaleY }],
+            transform: [{ translateY }],
           },
         ]}
       >
@@ -142,6 +101,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 40,
     alignSelf: "center",
+    backgroundColor: "#30007D",
     borderRadius: 24,
     overflow: "hidden",
   },
