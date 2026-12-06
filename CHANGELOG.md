@@ -1,6 +1,16 @@
 # Changelog
 
 Historial de cambios de Creative Pocket.
+## [1.4.0] - 2026-12-06
+
+### Added
+- Implementación de un sistema de rachas basado en los días reales de práctica.
+- Incorporación de un calendario semanal dinámico que marca las fechas en las que se completaron actividades.
+- Persistencia de las fechas de práctica mediante AsyncStorage.
+- Cálculo automático de días consecutivos de actividad.
+
+### Issue
+[- #98 - Racha y calendario con datos reales.](https://github.com/mariazenzano/Creative-Pocket/issues/95)
 
 ## [1.3.1]
 
