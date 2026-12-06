@@ -1,14 +1,15 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Animated, Pressable, ScrollView, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import type { Region } from "../../types/map";
 
 import { PASSING_PERCENTAGE } from "./ActivityLogic";
 import {
-    celebrationStyles,
-    resultStyles as styles,
+  createCelebrationStyles,
+  createResultStyles,
 } from "./ActivityResultStyles";
+
 type Feedback = {
   title: string;
   message: string;
@@ -26,6 +27,9 @@ export function ActivityCelebration({
   trophyScale,
   onContinue,
 }: CelebrationProps) {
+  const { colors } = useAppTheme();
+  const celebrationStyles = createCelebrationStyles(colors);
+
   return (
     <View style={celebrationStyles.celebrationScreen}>
       <Animated.View
@@ -119,6 +123,9 @@ export function ActivityResults({
   onRetry,
   onBack,
 }: ResultsProps) {
+  const { colors } = useAppTheme();
+  const styles = createResultStyles(colors);
+
   return (
     <View style={styles.resultsScreen}>
       <ScrollView
@@ -151,9 +158,7 @@ export function ActivityResults({
           <Text
             style={[
               styles.scorePercentage,
-              {
-                color: hasPassed ? "#269B69" : theme.colors.secondary,
-              },
+              { color: hasPassed ? colors.success : colors.secondary },
             ]}
           >
             {resultPercentage}%
@@ -165,7 +170,7 @@ export function ActivityResults({
                 styles.scoreFill,
                 {
                   width: `${resultPercentage}%`,
-                  backgroundColor: hasPassed ? "#269B69" : "#E6A23C",
+                  backgroundColor: hasPassed ? colors.success : colors.warning,
                 },
               ]}
             />
@@ -173,7 +178,11 @@ export function ActivityResults({
 
           <View style={styles.scoreDetails}>
             <View style={styles.scoreDetailItem}>
-              <Ionicons name="checkmark-circle" size={23} color="#269B69" />
+              <Ionicons
+                name="checkmark-circle"
+                size={23}
+                color={colors.success}
+              />
 
               <Text style={styles.scoreDetailText}>
                 {correctAnswers} correctas
@@ -181,11 +190,7 @@ export function ActivityResults({
             </View>
 
             <View style={styles.scoreDetailItem}>
-              <Ionicons
-                name="help-circle"
-                size={23}
-                color={theme.colors.secondary}
-              />
+              <Ionicons name="help-circle" size={23} color={colors.secondary} />
 
               <Text style={styles.scoreDetailText}>
                 {totalQuestions} preguntas
@@ -205,7 +210,7 @@ export function ActivityResults({
                     : "refresh-circle"
               }
               size={28}
-              color={theme.colors.primary}
+              color={colors.primary}
             />
 
             <Text style={styles.feedbackResultTitle}>
@@ -218,11 +223,7 @@ export function ActivityResults({
           </Text>
 
           <View style={styles.recommendationContainer}>
-            <Ionicons
-              name="bulb-outline"
-              size={21}
-              color={theme.colors.secondary}
-            />
+            <Ionicons name="bulb-outline" size={21} color={colors.secondary} />
 
             <Text style={styles.recommendationText}>
               {resultFeedback.recommendation}
@@ -248,7 +249,7 @@ export function ActivityResults({
           <Ionicons
             name={hasPassed ? "checkmark-circle" : "information-circle"}
             size={20}
-            color={hasPassed ? "#269B69" : theme.colors.secondary}
+            color={hasPassed ? colors.success : colors.secondary}
           />
 
           <Text style={styles.passInfoText}>

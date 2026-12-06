@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { theme } from "../constants/theme";
+
+import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 
 type Props = {
   titulo: string;
@@ -9,6 +11,9 @@ type Props = {
 
 export default function ActivityCard({ titulo, icono }: Props) {
   const [marcado, setMarcado] = useState(false);
+
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   return (
     <View style={styles.card}>
@@ -30,48 +35,45 @@ export default function ActivityCard({ titulo, icono }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 14,
-    backgroundColor: "#080808",
-    borderWidth: 1,
-    borderColor: "#843BFF",
-    borderRadius: 8,
-    gap: 20,
-  },
-
-  icono: {
-    marginRight: 12,
-  },
-
-  titulo: {
-    color: "#FFFFFF",
-    fontSize: theme.text.heading,
-    flex: 1,
-  },
-
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: "#454545",
-    borderWidth: 1,
-    borderColor: "#666666",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  checkboxMarcado: {
-    backgroundColor: "#843BFF",
-    borderColor: "#843BFF",
-  },
-
-  check: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "bold",
-    lineHeight: 17,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    card: {
+      flexDirection: "row",
+      alignItems: "center",
+      padding: 14,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.primarySoft,
+      borderRadius: 8,
+      gap: 20,
+    },
+    icono: {
+      marginRight: 12,
+    },
+    titulo: {
+      color: colors.text,
+      fontSize: theme.text.heading,
+      flex: 1,
+    },
+    checkbox: {
+      width: 20,
+      height: 20,
+      borderRadius: 10,
+      backgroundColor: colors.surfaceMuted,
+      borderWidth: 1,
+      borderColor: colors.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    checkboxMarcado: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    check: {
+      color: "#FFFFFF",
+      fontSize: 13,
+      fontWeight: "bold",
+      lineHeight: 17,
+    },
+  });
+}

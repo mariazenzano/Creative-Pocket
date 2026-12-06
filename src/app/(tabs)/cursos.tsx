@@ -2,6 +2,7 @@ import { useRouter, type Href } from "expo-router";
 import { useEffect, useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
 import { theme } from "../../constants/theme";
 
 import CourseList, { type Course } from "../../components/Courses/CourseList";
@@ -58,6 +59,8 @@ const courses: Course[] = [...mapCourses, tutorialCourse];
 
 export default function Cursos() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   // Título específico de la página para la versión web
   useEffect(() => {
@@ -69,7 +72,6 @@ export default function Cursos() {
   const [activeTab, setActiveTab] = useState<CourseTab>("my-courses");
   const [recentCourseIds, setRecentCourseIds] = useState<string[]>([]);
   const [activeLevel, setActiveLevel] = useState<CourseLevel>("all");
-
   const [searchQuery, setSearchQuery] = useState("");
 
   const handleContinue = (courseId: string) => {
@@ -146,15 +148,16 @@ export default function Cursos() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    paddingTop: theme.spacing.xl,
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-
-  content: {
-    padding: theme.spacing.md,
-    paddingBottom: theme.spacing.xxl,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    screen: {
+      paddingTop: theme.spacing.xl,
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      padding: theme.spacing.md,
+      paddingBottom: theme.spacing.xxl,
+    },
+  });
+}

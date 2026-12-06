@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import { getXPProgress } from "../../storage/xpProgress";
 
 type HomeHeaderProps = {
@@ -12,6 +13,7 @@ type HomeHeaderProps = {
 
 export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
   const router = useRouter();
+  const { colors } = useAppTheme();
 
   const [totalXP, setTotalXP] = useState(0);
 
@@ -43,7 +45,7 @@ export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
     <View style={styles.container}>
       <View style={styles.searchContainer}>
         <Pressable
-          style={styles.profileButton}
+          style={[styles.profileButton, { backgroundColor: colors.primary }]}
           onPress={handleProfilePress}
           accessibilityRole="button"
           accessibilityLabel="Abrir perfil"
@@ -51,19 +53,21 @@ export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
           <Ionicons
             name="person-outline"
             size={theme.sizes.iconSmall}
-            color={theme.colors.text}
+            color={colors.text}
           />
         </Pressable>
       </View>
 
-      <View style={styles.xpContainer}>
+      <View style={[styles.xpContainer, { backgroundColor: colors.border }]}>
         <Ionicons name="star" size={17} color="#F4C542" />
 
-        <Text style={styles.xpText}>{totalXP} XP</Text>
+        <Text style={[styles.xpText, { color: colors.text }]}>
+          {totalXP} XP
+        </Text>
       </View>
 
       <Pressable
-        style={styles.iconButton}
+        style={[styles.iconButton, { backgroundColor: colors.border }]}
         onPress={onNotificationsPress}
         accessibilityRole="button"
         accessibilityLabel="Ver notificaciones"
@@ -71,7 +75,7 @@ export default function HomeHeader({ onNotificationsPress }: HomeHeaderProps) {
         <Ionicons
           name="notifications-outline"
           size={theme.sizes.iconSmall}
-          color={theme.colors.text}
+          color={colors.text}
         />
       </Pressable>
     </View>
@@ -102,11 +106,9 @@ const styles = StyleSheet.create({
     gap: theme.spacing.xs,
     paddingHorizontal: theme.spacing.sm,
     borderRadius: theme.radius.md,
-    backgroundColor: theme.colors.border,
   },
 
   xpText: {
-    color: theme.colors.text,
     fontSize: theme.text.small,
     fontWeight: "bold",
   },
@@ -115,7 +117,6 @@ const styles = StyleSheet.create({
     width: theme.sizes.avatar,
     height: theme.sizes.avatar,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -124,7 +125,6 @@ const styles = StyleSheet.create({
     width: theme.sizes.avatar,
     height: theme.sizes.avatar,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
   },

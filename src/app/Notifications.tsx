@@ -18,6 +18,7 @@ import NotificationsHeader from "@/components/notification/NotificationsHeader";
 import NotificationsList from "@/components/notification/NotificationsList";
 import type { NotificationItem } from "@/components/notification/types";
 import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import {
   loadNotifications,
   saveNotifications,
@@ -27,6 +28,8 @@ import {
 
 export default function Notifications() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   // Título específico para la versión web
   useEffect(() => {
@@ -124,7 +127,7 @@ export default function Notifications() {
           <Ionicons
             name="settings-outline"
             size={16}
-            color={theme.colors.primarySoft}
+            color={colors.primarySoft}
           />
 
           <Text style={styles.settingsTitle}>Configurar avisos</Text>
@@ -152,38 +155,40 @@ export default function Notifications() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    paddingTop: theme.spacing.xl,
-    flex: 1,
-    paddingHorizontal: 20,
-    backgroundColor: theme.colors.background,
-  },
-  actionsRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: theme.spacing.sm,
-    marginBottom: theme.spacing.md,
-  },
-  settingsButton: {
-    minHeight: 36,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.colors.card,
-  },
-  settingsTitle: {
-    color: theme.colors.text,
-    fontSize: theme.text.small,
-    fontWeight: "700",
-  },
-  pressed: {
-    opacity: 0.75,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    screen: {
+      paddingTop: theme.spacing.xl,
+      flex: 1,
+      paddingHorizontal: 20,
+      backgroundColor: colors.background,
+    },
+    actionsRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginTop: theme.spacing.sm,
+      marginBottom: theme.spacing.md,
+    },
+    settingsButton: {
+      minHeight: 36,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: theme.radius.md,
+      backgroundColor: colors.card,
+    },
+    settingsTitle: {
+      color: colors.text,
+      fontSize: theme.text.small,
+      fontWeight: "700",
+    },
+    pressed: {
+      opacity: 0.75,
+    },
+  });
+}

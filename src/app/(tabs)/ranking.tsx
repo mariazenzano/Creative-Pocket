@@ -8,8 +8,8 @@ import RankingHeader from "@/components/ranking/RankingHeader";
 import RankingList from "@/components/ranking/RankingList";
 import RankingPeriodTabs from "@/components/ranking/RankingPeriodTabs";
 import RankingPodium from "@/components/ranking/RankingPodium";
-import { colors, palette } from "@/constants/colors";
 import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import { practiceContents } from "@/data/practiceContent";
 import { getPracticeProgress } from "@/storage/practiceProgress";
 import { loadUser } from "@/storage/user";
@@ -50,7 +50,9 @@ function getPeriodStart(period: RankingPeriod, now: Date): Date | null {
 }
 
 export default function Ranking() {
-  // Título específico para la versión web
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   useEffect(() => {
     if (Platform.OS === "web") {
       document.title = "Ranking | Creative Pocket";
@@ -213,114 +215,116 @@ export default function Ranking() {
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    paddingTop: theme.spacing.xl,
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    paddingHorizontal: theme.spacing.lg,
-    paddingTop: theme.spacing.xs,
-    paddingBottom: theme.spacing.lg,
-    gap: theme.spacing.md,
-  },
-  positionCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.spacing.sm,
-    padding: theme.spacing.md,
-    borderRadius: theme.radius.lg,
-    borderWidth: 1,
-    borderColor: palette.primary[200],
-    backgroundColor: colors.card,
-  },
-  positionIcon: {
-    width: theme.sizes.avatar,
-    height: theme.sizes.avatar,
-    borderRadius: theme.radius.full,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: palette.primary[500],
-  },
-  positionNumber: {
-    color: colors.text,
-    fontSize: theme.text.heading,
-    fontWeight: "900",
-  },
-  positionCopy: {
-    flex: 1,
-    gap: theme.spacing.xs,
-  },
-  positionLabel: {
-    color: palette.primary[100],
-    fontSize: theme.text.caption,
-    fontWeight: "800",
-    letterSpacing: 0.7,
-  },
-  positionName: {
-    color: colors.text,
-    fontSize: theme.text.body,
-    fontWeight: "800",
-  },
-  positionCaption: {
-    color: colors.textMuted,
-    fontSize: theme.text.caption,
-  },
-  scorePill: {
-    alignItems: "flex-end",
-    gap: theme.spacing.xs,
-  },
-  scoreValue: {
-    color: colors.text,
-    fontSize: theme.text.heading,
-    fontWeight: "900",
-  },
-  scoreLabel: {
-    color: colors.textMuted,
-    fontSize: theme.text.caption,
-    fontWeight: "700",
-  },
-  podiumCard: {
-    paddingHorizontal: theme.spacing.md,
-    paddingTop: theme.spacing.md,
-    borderRadius: theme.radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-  },
-  podiumHeading: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: theme.spacing.xs,
-  },
-  podiumTitle: {
-    color: colors.text,
-    fontSize: theme.text.heading,
-    fontWeight: "800",
-  },
-  podiumSubtitle: {
-    color: colors.textMuted,
-    fontSize: theme.text.caption,
-    marginTop: theme.spacing.xs,
-  },
-  demoLabel: {
-    color: palette.primary[100],
-    fontSize: theme.text.caption,
-    fontWeight: "900",
-    letterSpacing: 1,
-    paddingHorizontal: theme.spacing.sm,
-    paddingVertical: theme.spacing.xs,
-    borderRadius: theme.radius.sm,
-    overflow: "hidden",
-    backgroundColor: palette.primary[500],
-  },
-  disclaimer: {
-    color: palette.neutral[500],
-    fontSize: theme.text.caption,
-    lineHeight: theme.text.small + theme.spacing.xs,
-    textAlign: "center",
-    paddingHorizontal: theme.spacing.md,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    safeArea: {
+      paddingTop: theme.spacing.xl,
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      paddingHorizontal: theme.spacing.lg,
+      paddingTop: theme.spacing.xs,
+      paddingBottom: theme.spacing.lg,
+      gap: theme.spacing.md,
+    },
+    positionCard: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing.sm,
+      padding: theme.spacing.md,
+      borderRadius: theme.radius.lg,
+      borderWidth: 1,
+      borderColor: colors.primarySoft,
+      backgroundColor: colors.card,
+    },
+    positionIcon: {
+      width: theme.sizes.avatar,
+      height: theme.sizes.avatar,
+      borderRadius: theme.radius.full,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.primary,
+    },
+    positionNumber: {
+      color: "#FFFFFF",
+      fontSize: theme.text.heading,
+      fontWeight: "900",
+    },
+    positionCopy: {
+      flex: 1,
+      gap: theme.spacing.xs,
+    },
+    positionLabel: {
+      color: colors.primarySoft,
+      fontSize: theme.text.caption,
+      fontWeight: "800",
+      letterSpacing: 0.7,
+    },
+    positionName: {
+      color: colors.text,
+      fontSize: theme.text.body,
+      fontWeight: "800",
+    },
+    positionCaption: {
+      color: colors.textMuted,
+      fontSize: theme.text.caption,
+    },
+    scorePill: {
+      alignItems: "flex-end",
+      gap: theme.spacing.xs,
+    },
+    scoreValue: {
+      color: colors.text,
+      fontSize: theme.text.heading,
+      fontWeight: "900",
+    },
+    scoreLabel: {
+      color: colors.textMuted,
+      fontSize: theme.text.caption,
+      fontWeight: "700",
+    },
+    podiumCard: {
+      paddingHorizontal: theme.spacing.md,
+      paddingTop: theme.spacing.md,
+      borderRadius: theme.radius.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+    },
+    podiumHeading: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      paddingHorizontal: theme.spacing.xs,
+    },
+    podiumTitle: {
+      color: colors.text,
+      fontSize: theme.text.heading,
+      fontWeight: "800",
+    },
+    podiumSubtitle: {
+      color: colors.textMuted,
+      fontSize: theme.text.caption,
+      marginTop: theme.spacing.xs,
+    },
+    demoLabel: {
+      color: "#FFFFFF",
+      fontSize: theme.text.caption,
+      fontWeight: "900",
+      letterSpacing: 1,
+      paddingHorizontal: theme.spacing.sm,
+      paddingVertical: theme.spacing.xs,
+      borderRadius: theme.radius.sm,
+      overflow: "hidden",
+      backgroundColor: colors.primary,
+    },
+    disclaimer: {
+      color: colors.textMuted,
+      fontSize: theme.text.caption,
+      lineHeight: theme.text.small + theme.spacing.xs,
+      textAlign: "center",
+      paddingHorizontal: theme.spacing.md,
+    },
+  });
+}

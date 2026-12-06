@@ -3,8 +3,13 @@ import Animated, { BounceIn, SlideInDown } from "react-native-reanimated";
 
 type Props = { isCorrect: boolean };
 
+const feedbackColors = {
+  success: "#16BF70",
+  error: "#F53652",
+};
+
 export default function QuizFeedback({ isCorrect }: Props) {
-  const color = isCorrect ? "#16BF70" : "#F53652";
+  const color = isCorrect ? feedbackColors.success : feedbackColors.error;
 
   return (
     <Animated.View
@@ -18,6 +23,7 @@ export default function QuizFeedback({ isCorrect }: Props) {
         resizeMode="contain"
         accessibilityLabel="Mascota de Creative Pocket"
       />
+
       <Text style={styles.title}>
         {isCorrect ? "¡Bien\nhecho!" : "Sigue\nintentando"}
       </Text>
@@ -41,7 +47,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     overflow: "hidden",
   },
-  mascot: { width: 62, height: 90 },
+  mascot: {
+    width: 62,
+    height: 90,
+  },
   title: {
     width: "58%",
     color: "#FFFFFF",

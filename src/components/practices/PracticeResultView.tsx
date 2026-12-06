@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useAppTheme } from "../../context/ThemeContext";
 
 import { palette } from "../../constants/colors";
-import { styles } from "./PracticeQuizStyles";
+import { createPracticeQuizStyles } from "./PracticeQuizStyles";
 
 type Props = {
   practiceTitle: string;
@@ -23,6 +24,9 @@ export default function PracticeResultView({
   onBack,
   onRetry,
 }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createPracticeQuizStyles(colors);
+
   const percentage =
     totalQuestions > 0
       ? Math.round((correctAnswers / totalQuestions) * 100)

@@ -4,6 +4,8 @@ import { useCallback, useState } from "react";
 import { Alert, ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 import AccountActions from "../components/profile/AccountActions";
 import LevelBanner from "../components/profile/LevelBanner";
 import ProfileHeader from "../components/profile/ProfileHeader";
@@ -23,14 +25,18 @@ const XP_PER_LEVEL = 90;
 const DAILY_GOAL = 4;
 
 export default function PerfilScreen() {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const [userName, setUserName] = useState("creativo");
   const [userId, setUserId] = useState("ID pendiente");
 
   const [completedLessons, setCompletedLessons] = useState(0);
-  const [totalLessons, setTotalLessons] = useState(mapNodes.length);
   const [totalXP, setTotalXP] = useState(0);
   const [learningMinutes, setLearningMinutes] = useState(0);
   const [dailyLessons, setDailyLessons] = useState(0);
+
+  const totalLessons = mapNodes.length;
 
   useFocusEffect(
     useCallback(() => {
@@ -141,19 +147,21 @@ export default function PerfilScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    paddingTop: theme.spacing.xs,
-    backgroundColor: theme.colors.background,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 40,
-    gap: 24,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    safeArea: {
+      flex: 1,
+      paddingTop: theme.spacing.xs,
+      backgroundColor: colors.background,
+    },
+    scrollView: {
+      flex: 1,
+    },
+    content: {
+      paddingHorizontal: 20,
+      paddingTop: 20,
+      paddingBottom: 40,
+      gap: 24,
+    },
+  });
+}

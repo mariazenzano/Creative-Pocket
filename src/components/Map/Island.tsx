@@ -1,12 +1,12 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 import type { Region, RegionStatus } from "../../types/map";
 
 import { getNatureVariant, islandDecorations } from "./IslandData";
 import IslandNature from "./IslandNature";
-import { styles } from "./IslandStyles";
+import { createIslandStyles } from "./IslandStyles";
 
 type IslandProps = {
   region: Region;
@@ -23,6 +23,9 @@ export default function Island({
   totalCount,
   onPress,
 }: IslandProps) {
+  const { colors } = useAppTheme();
+  const styles = createIslandStyles(colors);
+
   const isLocked = status === "locked";
   const isCompleted = status === "completed";
 
@@ -46,10 +49,10 @@ export default function Island({
       : "Explorar";
 
   const statusColor = isLocked
-    ? theme.colors.border
+    ? colors.border
     : isCompleted
-      ? theme.colors.secondary
-      : theme.colors.primary;
+      ? colors.secondary
+      : colors.primary;
 
   const handlePress = () => {
     if (!isLocked) {
@@ -160,7 +163,7 @@ export default function Island({
 
         {/* Region status */}
         <View style={[styles.statusBadge, { backgroundColor: statusColor }]}>
-          <Ionicons name={statusIcon} size={13} color={theme.colors.text} />
+          <Ionicons name={statusIcon} size={13} color={colors.text} />
         </View>
       </View>
 
@@ -174,7 +177,7 @@ export default function Island({
           style={[
             styles.statusText,
             {
-              color: isLocked ? theme.colors.textMuted : region.accentColor,
+              color: isLocked ? colors.textMuted : region.accentColor,
             },
           ]}
         >

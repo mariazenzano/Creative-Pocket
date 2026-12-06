@@ -4,7 +4,6 @@ import { theme } from "../../constants/theme";
 export const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: theme.colors.background,
   },
   content: {
     padding: theme.spacing.lg,
@@ -19,12 +18,10 @@ export const styles = StyleSheet.create({
     marginBottom: theme.spacing.md,
   },
   topBarTitle: {
-    color: theme.colors.text,
     fontSize: theme.text.heading,
     fontWeight: "bold",
   },
   stepCounter: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.small,
   },
   backButton: {
@@ -35,25 +32,21 @@ export const styles = StyleSheet.create({
   },
   progressTrack: {
     height: 8,
-    backgroundColor: theme.colors.card,
     borderRadius: theme.radius.full,
     overflow: "hidden",
     marginBottom: theme.spacing.xl,
   },
   progressFill: {
     height: "100%",
-    backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.full,
   },
   activityTitle: {
-    color: theme.colors.text,
     fontSize: theme.text.title,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: theme.spacing.sm,
   },
   introduction: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.body,
     lineHeight: 23,
     textAlign: "center",
@@ -66,21 +59,18 @@ export const styles = StyleSheet.create({
     width: 82,
     height: 82,
     borderRadius: 41,
-    backgroundColor: "#7557FF22",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     marginBottom: theme.spacing.lg,
   },
   stepTitle: {
-    color: theme.colors.text,
     fontSize: theme.text.heading,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: theme.spacing.lg,
   },
   stepBody: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     lineHeight: 25,
   },
@@ -88,19 +78,16 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing.md,
-    backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
     marginTop: theme.spacing.xl,
   },
   highlightText: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     lineHeight: 22,
     flex: 1,
   },
   questionText: {
-    color: theme.colors.text,
     fontSize: theme.text.heading,
     fontWeight: "bold",
     textAlign: "center",
@@ -111,9 +98,7 @@ export const styles = StyleSheet.create({
     gap: theme.spacing.md,
   },
   option: {
-    backgroundColor: theme.colors.card,
     borderWidth: 1,
-    borderColor: theme.colors.border,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
     flexDirection: "row",
@@ -122,8 +107,6 @@ export const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   correctOption: {
-    backgroundColor: "#269B69",
-    borderColor: "#269B69",
     borderWidth: 1,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
@@ -133,8 +116,6 @@ export const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   incorrectOption: {
-    backgroundColor: "#D9534F",
-    borderColor: "#D9534F",
     borderWidth: 1,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
@@ -144,12 +125,10 @@ export const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   optionLabel: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     flex: 1,
   },
   selectedOptionLabel: {
-    color: "#FFFFFF",
     fontWeight: "bold",
   },
   feedbackCard: {
@@ -160,12 +139,8 @@ export const styles = StyleSheet.create({
     padding: theme.spacing.lg,
     marginTop: theme.spacing.lg,
   },
-  correctFeedback: {
-    backgroundColor: "#269B6922",
-  },
-  incorrectFeedback: {
-    backgroundColor: theme.colors.card,
-  },
+  correctFeedback: {},
+  incorrectFeedback: {},
   fireContainer: {
     width: 42,
     alignItems: "center",
@@ -179,18 +154,15 @@ export const styles = StyleSheet.create({
     gap: 4,
   },
   feedbackTitle: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     fontWeight: "bold",
   },
   feedbackText: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     lineHeight: 22,
     flex: 1,
   },
   completeButton: {
-    backgroundColor: "#5B35CC",
     padding: theme.spacing.md,
     borderRadius: theme.radius.lg,
     alignItems: "center",
@@ -203,36 +175,30 @@ export const styles = StyleSheet.create({
     opacity: 0.45,
   },
   completeButtonText: {
-    color: "#FFFFFF",
     fontSize: theme.text.heading,
     fontWeight: "bold",
   },
   errorContainer: {
     flex: 1,
-    backgroundColor: theme.colors.background,
     justifyContent: "center",
     alignItems: "center",
     padding: theme.spacing.lg,
   },
   title: {
-    color: theme.colors.text,
     fontSize: theme.text.title,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: theme.spacing.md,
   },
   button: {
-    backgroundColor: theme.colors.primary,
     padding: theme.spacing.md,
     borderRadius: theme.radius.md,
     marginTop: theme.spacing.lg,
   },
   buttonText: {
-    color: "#FFFFFF",
     fontWeight: "bold",
   },
   description: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.body,
     textAlign: "center",
     lineHeight: 22,
@@ -241,14 +207,12 @@ export const styles = StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: 55,
-    backgroundColor: "#7557FF22",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     marginBottom: theme.spacing.lg,
   },
   activityType: {
-    color: theme.colors.secondary,
     fontSize: theme.text.heading,
     textAlign: "center",
     marginBottom: theme.spacing.sm,
@@ -257,13 +221,11 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing.md,
-    backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
     marginTop: theme.spacing.xxl,
   },
   infoText: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     flex: 1,
     lineHeight: 21,

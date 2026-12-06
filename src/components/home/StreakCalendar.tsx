@@ -1,6 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 const weekDays = [
   { id: "monday", label: "L", name: "Lunes", completed: true },
   { id: "tuesday", label: "M", name: "Martes", completed: true },
@@ -22,27 +24,48 @@ export default function StreakCalendar({
   totalGoals,
   streakDays,
 }: StreakCalendarProps) {
-  const percentage = Math.round((completedGoals / totalGoals) * 100);
+  const { colors } = useAppTheme();
+
+  const percentage =
+    totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 0;
 
   return (
-    <View style={styles.container}>
+    <View
+      style={[styles.container, { backgroundColor: colors.surfaceElevated }]}
+    >
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>Mis retos de hoy</Text>
-          <Text style={styles.subtitle}>
+          <Text style={[styles.title, { color: colors.text }]}>
+            Mis retos de hoy
+          </Text>
+
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
             {completedGoals} de {totalGoals} metas de esta semana
           </Text>
         </View>
 
-        <View style={styles.percentageContainer}>
-          <Text style={styles.percentage}>{percentage}%</Text>
+        <View
+          style={[
+            styles.percentageContainer,
+            { backgroundColor: colors.surfaceMuted },
+          ]}
+        >
+          <Text style={[styles.percentage, { color: colors.text }]}>
+            {percentage}%
+          </Text>
         </View>
       </View>
 
       <View style={styles.streak}>
         <Ionicons name="flame" size={25} color="#FF9D3D" accessible={false} />
-        <Text style={styles.streakNumber}>{streakDays}</Text>
-        <Text style={styles.streakText}>días de racha</Text>
+
+        <Text style={[styles.streakNumber, { color: colors.text }]}>
+          {streakDays}
+        </Text>
+
+        <Text style={[styles.streakText, { color: colors.textMuted }]}>
+          días de racha
+        </Text>
       </View>
 
       <View style={styles.calendar} role="list" aria-label="Progreso semanal">
@@ -53,21 +76,38 @@ export default function StreakCalendar({
             role="listitem"
             aria-label={`${day.name}: ${day.completed ? "completado" : "pendiente"}`}
           >
-            <Text style={styles.dayLabel} aria-hidden>
+            <Text
+              style={[styles.dayLabel, { color: colors.textMuted }]}
+              aria-hidden
+            >
               {day.label}
             </Text>
 
             <View
               style={[
                 styles.dayCircle,
-                day.completed && styles.completedDay,
-                index === 3 && styles.activeDay,
+                { backgroundColor: colors.surfaceMuted },
+                day.completed && {
+                  backgroundColor: colors.surfaceCompleted,
+                },
+                index === 3 && {
+                  backgroundColor: colors.highlight,
+                },
               ]}
             >
               {day.completed ? (
-                <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                <Ionicons
+                  name="checkmark"
+                  size={16}
+                  color={index === 3 ? "#FFFFFF" : colors.text}
+                />
               ) : (
-                <View style={styles.emptyDot} />
+                <View
+                  style={[
+                    styles.emptyDot,
+                    { backgroundColor: colors.textMuted },
+                  ]}
+                />
               )}
             </View>
           </View>
@@ -79,7 +119,6 @@ export default function StreakCalendar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#292929",
     borderRadius: 18,
     padding: 18,
     gap: 20,
@@ -92,26 +131,22 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#FFFFFF",
     fontSize: 19,
     fontWeight: "bold",
   },
 
   subtitle: {
-    color: "#BDBDBD",
     fontSize: 12,
     marginTop: 5,
   },
 
   percentageContainer: {
-    backgroundColor: "#414141",
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
   },
 
   percentage: {
-    color: "#FFFFFF",
     fontSize: 18,
     fontWeight: "bold",
   },
@@ -123,13 +158,11 @@ const styles = StyleSheet.create({
   },
 
   streakNumber: {
-    color: "#FFFFFF",
     fontSize: 23,
     fontWeight: "bold",
   },
 
   streakText: {
-    color: "#BDBDBD",
     fontSize: 13,
   },
 
@@ -144,7 +177,6 @@ const styles = StyleSheet.create({
   },
 
   dayLabel: {
-    color: "#BDBDBD",
     fontSize: 12,
     fontWeight: "600",
   },
@@ -153,23 +185,13 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 50,
-    backgroundColor: "#414141",
     alignItems: "center",
     justifyContent: "center",
-  },
-
-  completedDay: {
-    backgroundColor: "#3D3D3D",
-  },
-
-  activeDay: {
-    backgroundColor: "#6200EE",
   },
 
   emptyDot: {
     width: 5,
     height: 5,
     borderRadius: 50,
-    backgroundColor: "#888888",
   },
 });

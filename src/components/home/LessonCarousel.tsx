@@ -1,5 +1,6 @@
 import { FlatList, StyleSheet, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
 import Heading from "../common/Heading";
 import LessonCard, { Lesson } from "./LessonCard";
 
@@ -12,9 +13,11 @@ export default function LessonCarousel({
   lessons,
   onContinue,
 }: LessonCarouselProps) {
+  const { colors } = useAppTheme();
+
   return (
     <View style={styles.container}>
-      <Heading level={2} style={styles.heading}>
+      <Heading level={2} style={[styles.heading, { color: colors.text }]}>
         Continúa aprendiendo
       </Heading>
 
@@ -38,7 +41,6 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    color: "#FFFFFF",
     fontSize: 19,
     fontWeight: "bold",
   },

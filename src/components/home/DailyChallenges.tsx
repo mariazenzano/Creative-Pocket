@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
 import Heading from "../common/Heading";
 
 export type Challenge = {
@@ -19,20 +20,27 @@ export default function DailyChallenges({
   challenges,
   onStartChallenge,
 }: DailyChallengesProps) {
+  const { colors } = useAppTheme();
+
   return (
     <View style={styles.container}>
-      <Heading level={2} style={styles.heading}>
+      <Heading level={2} style={[styles.heading, { color: colors.text }]}>
         Tus retos diarios
       </Heading>
 
       {challenges.map((challenge) => (
-        <View key={challenge.id} style={styles.card}>
+        <View
+          key={challenge.id}
+          style={[styles.card, { backgroundColor: colors.surfaceElevated }]}
+        >
           <View style={styles.information}>
-            <Heading level={3} style={styles.title}>
+            <Heading level={3} style={[styles.title, { color: colors.text }]}>
               {challenge.title}
             </Heading>
 
-            <Text style={styles.description}>{challenge.description}</Text>
+            <Text style={[styles.description, { color: colors.textMuted }]}>
+              {challenge.description}
+            </Text>
 
             <View style={styles.points}>
               <Ionicons name="star" size={15} color="#FFCA3A" />
@@ -43,7 +51,11 @@ export default function DailyChallenges({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Iniciar reto: ${challenge.title}`}
-            style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.button,
+              { backgroundColor: colors.highlight },
+              pressed && styles.pressed,
+            ]}
             onPress={() => onStartChallenge(challenge.id)}
           >
             <Text style={styles.buttonText}>Iniciar reto</Text>
@@ -61,13 +73,11 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    color: "#FFFFFF",
     fontSize: 19,
     fontWeight: "bold",
   },
 
   card: {
-    backgroundColor: "#292929",
     borderRadius: 16,
     padding: 16,
     flexDirection: "row",
@@ -81,13 +91,11 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "bold",
   },
 
   description: {
-    color: "#BDBDBD",
     fontSize: 12,
   },
 
@@ -104,7 +112,6 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: "#6200EE",
     paddingHorizontal: 12,
     minHeight: 48,
     borderRadius: 10,

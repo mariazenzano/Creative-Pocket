@@ -11,13 +11,15 @@ import {
 } from "react-native";
 
 import { areas } from "../../components/practices/practiceData";
-import { styles } from "../../components/practices/practiceStyles";
-import { theme } from "../../constants/theme";
+import { createPracticeStyles } from "../../components/practices/practiceStyles";
+import { useAppTheme } from "../../context/ThemeContext";
 import { getPracticeProgress } from "../../storage/practiceProgress";
 import type { PracticeRecord } from "../../types/practice";
 
 export default function Practicas() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createPracticeStyles(colors);
 
   // Título específico de la página para la versión web
   useEffect(() => {
@@ -115,11 +117,7 @@ export default function Practicas() {
         <View style={styles.sectionHeading}>
           <Text style={styles.sectionTitle}>Reto destacado</Text>
 
-          <Ionicons
-            name="flame-outline"
-            size={22}
-            color={theme.colors.secondary}
-          />
+          <Ionicons name="flame-outline" size={22} color={colors.secondary} />
         </View>
 
         <View style={styles.challengeCard}>
@@ -131,7 +129,7 @@ export default function Practicas() {
             <Ionicons
               name="trophy-outline"
               size={30}
-              color={theme.colors.secondary}
+              color={colors.secondary}
             />
           </View>
 
@@ -144,11 +142,7 @@ export default function Practicas() {
 
           <View style={styles.challengeDetails}>
             <View style={styles.detailItem}>
-              <Ionicons
-                name="time-outline"
-                size={17}
-                color={theme.colors.primary}
-              />
+              <Ionicons name="time-outline" size={17} color={colors.primary} />
               <Text style={styles.detailText}>15 min</Text>
             </View>
 
@@ -156,7 +150,7 @@ export default function Practicas() {
               <Ionicons
                 name="star-outline"
                 size={17}
-                color={theme.colors.secondary}
+                color={colors.secondary}
               />
               <Text style={styles.detailText}>30 XP</Text>
             </View>
@@ -168,11 +162,7 @@ export default function Practicas() {
           >
             <Text style={styles.challengeButtonText}>Comenzar reto</Text>
 
-            <Ionicons
-              name="arrow-forward"
-              size={18}
-              color={theme.colors.text}
-            />
+            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
           </Pressable>
         </View>
       </View>
@@ -189,7 +179,7 @@ export default function Practicas() {
                 <Ionicons
                   name="checkmark-circle-outline"
                   size={23}
-                  color={theme.colors.secondary}
+                  color={colors.secondary}
                 />
 
                 <Text style={styles.statValue}>{totalCompleted}</Text>
@@ -200,7 +190,7 @@ export default function Practicas() {
                 <Ionicons
                   name="repeat-outline"
                   size={23}
-                  color={theme.colors.primary}
+                  color={colors.primary}
                 />
 
                 <Text style={styles.statValue}>{totalAttempts}</Text>
@@ -211,7 +201,7 @@ export default function Practicas() {
                 <Ionicons
                   name="trophy-outline"
                   size={23}
-                  color={theme.colors.secondary}
+                  color={colors.secondary}
                 />
 
                 <Text style={styles.statValue}>{bestPercentage}%</Text>
@@ -224,7 +214,7 @@ export default function Practicas() {
                 <Ionicons
                   name="time-outline"
                   size={20}
-                  color={theme.colors.primary}
+                  color={colors.primary}
                 />
 
                 <View style={styles.latestPracticeInfo}>

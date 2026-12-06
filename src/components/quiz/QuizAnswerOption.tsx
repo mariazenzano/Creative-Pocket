@@ -6,6 +6,8 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
+import { useAppTheme } from "../../context/ThemeContext";
+
 type Props = {
   label: string;
   index: number;
@@ -27,7 +29,11 @@ export default function QuizAnswerOption({
   grid = false,
   action = false,
 }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const [isPressed, setIsPressed] = useState(false);
+
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: withSpring(isPressed ? 0.96 : 1) }],
   }));
@@ -59,29 +65,61 @@ export default function QuizAnswerOption({
           pressed && styles.pressed,
         ]}
       >
-        <Text style={[styles.label, action && styles.actionLabel]}>{label}</Text>
+        <Text style={[styles.label, action && styles.actionLabel]}>
+          {label}
+        </Text>
       </Pressable>
     </Animated.View>
   );
 }
 
-const styles = StyleSheet.create({
-  gridItem: { width: "47%", aspectRatio: 1.1 },
-  button: {
-    minHeight: 60,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderRadius: 13,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  gridButton: { height: "100%" },
-  option: { backgroundColor: "#0E081D", borderColor: "#21123F" },
-  correct: { backgroundColor: "#10BF70", borderColor: "#10BF70" },
-  incorrect: { backgroundColor: "#F53652", borderColor: "#F53652" },
-  action: { backgroundColor: "#3003FF", borderColor: "#3003FF" },
-  label: { color: "#F5F2FA", fontSize: 14, fontWeight: "600", textAlign: "center" },
-  actionLabel: { fontSize: 16, fontWeight: "700" },
-  pressed: { opacity: 0.85 },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    gridItem: {
+      width: "47%",
+      aspectRatio: 1.1,
+    },
+    button: {
+      minHeight: 60,
+      paddingHorizontal: 12,
+      paddingVertical: 12,
+      borderRadius: 13,
+      borderWidth: 1,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    gridButton: {
+      height: "100%",
+    },
+    option: {
+      backgroundColor: colors.surfaceElevated,
+      borderColor: colors.border,
+    },
+    correct: {
+      backgroundColor: "#10BF70",
+      borderColor: "#10BF70",
+    },
+    incorrect: {
+      backgroundColor: "#F53652",
+      borderColor: "#F53652",
+    },
+    action: {
+      backgroundColor: colors.buttonPrimary,
+      borderColor: colors.buttonPrimary,
+    },
+    label: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "600",
+      textAlign: "center",
+    },
+    actionLabel: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: "700",
+    },
+    pressed: {
+      opacity: 0.85,
+    },
+  });
+}

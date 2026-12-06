@@ -1,7 +1,6 @@
-
 import { StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 import MetricCard from "./MetricCard";
 
 type ProgressSectionProps = {
@@ -21,15 +20,14 @@ export default function ProgressSection({
   dailyLessons,
   dailyGoal,
 }: ProgressSectionProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const lessonProgress =
-    totalLessons > 0
-      ? (completedLessons / totalLessons) * 100
-      : 0;
+    totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
 
   const dailyProgress =
-    dailyGoal > 0
-      ? Math.min((dailyLessons / dailyGoal) * 100, 100)
-      : 0;
+    dailyGoal > 0 ? Math.min((dailyLessons / dailyGoal) * 100, 100) : 0;
 
   const formatTime = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
@@ -51,7 +49,7 @@ export default function ProgressSection({
           value={completedLessons}
           detail={`${completedLessons}/${totalLessons} lecciones`}
           iconName="book-outline"
-          iconColor={theme.colors.primarySoft}
+          iconColor={colors.primarySoft}
           progress={lessonProgress}
         />
 
@@ -60,8 +58,8 @@ export default function ProgressSection({
           value={totalXP}
           detail={`${totalXP} XP acumulados`}
           iconName="trophy-outline"
-          iconColor={theme.colors.secondary}
-          progress={(totalXP % 90) / 90 * 100}
+          iconColor={colors.secondary}
+          progress={((totalXP % 90) / 90) * 100}
         />
 
         <MetricCard
@@ -69,7 +67,7 @@ export default function ProgressSection({
           value={formatTime(learningMinutes)}
           detail="Tiempo total registrado"
           iconName="time-outline"
-          iconColor={theme.colors.primary}
+          iconColor={colors.primary}
           progress={Math.min((learningMinutes / 300) * 100, 100)}
         />
 
@@ -82,7 +80,7 @@ export default function ProgressSection({
               : "Sigue aprendiendo hoy"
           }
           iconName="bookmark"
-          iconColor={theme.colors.primarySoft}
+          iconColor={colors.primarySoft}
           progress={dailyProgress}
         />
       </View>
@@ -90,19 +88,23 @@ export default function ProgressSection({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    gap: 14,
-  },
-  title: {
-    color: theme.colors.text,
-    fontSize: 20,
-    fontWeight: "800",
-  },
-  metricsContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      width: "100%",
+      gap: 14,
+    },
+
+    title: {
+      color: colors.text,
+      fontSize: 20,
+      fontWeight: "800",
+    },
+
+    metricsContainer: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 12,
+    },
+  });
+}

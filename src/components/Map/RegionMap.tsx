@@ -1,13 +1,14 @@
 import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
 import type {
-    MapConnection,
-    MapNode,
-    Region,
-    RegionStatus,
+  MapConnection,
+  MapNode,
+  Region,
+  RegionStatus,
 } from "../../types/map";
 
 import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 
 import MapNodeComponent from "./MapNode";
 import MapPath from "./MapPath";
@@ -37,6 +38,8 @@ export default function RegionMap({
   onNodePress,
 }: RegionMapProps) {
   const { width } = useWindowDimensions();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   // Keep the map responsive on smaller screens.
   const mapWidth = Math.max(width, 360);
@@ -109,50 +112,52 @@ export default function RegionMap({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
 
-  header: {
-    paddingHorizontal: theme.spacing.md,
-    paddingTop: theme.spacing.md,
-    paddingBottom: theme.spacing.lg,
-  },
+    header: {
+      paddingHorizontal: theme.spacing.md,
+      paddingTop: theme.spacing.md,
+      paddingBottom: theme.spacing.lg,
+    },
 
-  title: {
-    color: theme.colors.text,
-    fontSize: theme.text.title,
-    fontWeight: "bold",
-  },
+    title: {
+      color: colors.text,
+      fontSize: theme.text.title,
+      fontWeight: "bold",
+    },
 
-  description: {
-    color: theme.colors.textMuted,
-    fontSize: theme.text.body,
-    marginTop: theme.spacing.sm,
-    lineHeight: 21,
-  },
+    description: {
+      color: colors.textMuted,
+      fontSize: theme.text.body,
+      marginTop: theme.spacing.sm,
+      lineHeight: 21,
+    },
 
-  subtitle: {
-    color: theme.colors.secondary,
-    fontSize: theme.text.heading,
-    fontWeight: "bold",
-    marginTop: theme.spacing.lg,
-  },
+    subtitle: {
+      color: colors.secondary,
+      fontSize: theme.text.heading,
+      fontWeight: "bold",
+      marginTop: theme.spacing.lg,
+    },
 
-  mapContainer: {
-    position: "relative",
-    alignSelf: "center",
-    overflow: "visible",
-  },
+    mapContainer: {
+      position: "relative",
+      alignSelf: "center",
+      overflow: "visible",
+    },
 
-  nodePosition: {
-    position: "absolute",
-    width: NODE_WIDTH,
-    minHeight: NODE_HEIGHT,
-    alignItems: "center",
-    zIndex: 2,
-    elevation: 2,
-  },
-});
+    nodePosition: {
+      position: "absolute",
+      width: NODE_WIDTH,
+      minHeight: NODE_HEIGHT,
+      alignItems: "center",
+      zIndex: 2,
+      elevation: 2,
+    },
+  });
+}

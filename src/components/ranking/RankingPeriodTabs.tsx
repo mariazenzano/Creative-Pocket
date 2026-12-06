@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors, palette } from "@/constants/colors";
 import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 
 import type { RankingPeriod } from "./types";
 
@@ -17,6 +17,9 @@ type Props = {
 };
 
 export default function RankingPeriodTabs({ selected, onSelect }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container} accessibilityRole="tablist">
       {options.map((option) => {
@@ -44,29 +47,38 @@ export default function RankingPeriodTabs({ selected, onSelect }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    gap: theme.spacing.xs,
-    padding: theme.spacing.xs,
-    borderRadius: theme.radius.lg,
-    backgroundColor: colors.background,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  tab: {
-    flex: 1,
-    minHeight: theme.sizes.touchTarget,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: theme.radius.md,
-  },
-  selectedTab: { backgroundColor: palette.primary[200] },
-  pressed: { opacity: 0.88, transform: [{ scale: 0.97 }] },
-  label: {
-    color: colors.textMuted,
-    fontSize: theme.text.small,
-    fontWeight: "700",
-  },
-  selectedLabel: { color: colors.text },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      flexDirection: "row",
+      gap: theme.spacing.xs,
+      padding: theme.spacing.xs,
+      borderRadius: theme.radius.lg,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    tab: {
+      flex: 1,
+      minHeight: theme.sizes.touchTarget,
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: theme.radius.md,
+    },
+    selectedTab: {
+      backgroundColor: colors.primarySoft,
+    },
+    pressed: {
+      opacity: 0.88,
+      transform: [{ scale: 0.97 }],
+    },
+    label: {
+      color: colors.textMuted,
+      fontSize: theme.text.small,
+      fontWeight: "700",
+    },
+    selectedLabel: {
+      color: colors.text,
+    },
+  });
+}

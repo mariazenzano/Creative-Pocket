@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 
 type LevelBannerProps = {
   level: number;
@@ -16,6 +16,9 @@ export default function LevelBanner({
   nextLevelXP,
   onRankingPress,
 }: LevelBannerProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const progress =
     nextLevelXP > 0 ? Math.min(Math.max(currentXP / nextLevelXP, 0), 1) : 0;
 
@@ -30,7 +33,7 @@ export default function LevelBanner({
         </View>
 
         <View style={styles.medal}>
-          <Ionicons name="trophy" size={34} color={theme.colors.secondary} />
+          <Ionicons name="trophy" size={34} color={colors.secondary} />
         </View>
       </View>
 
@@ -59,104 +62,106 @@ export default function LevelBanner({
         onPress={onRankingPress}
         accessibilityRole="button"
       >
-        <Ionicons name="podium-outline" size={17} color={theme.colors.text} />
+        <Ionicons name="podium-outline" size={17} color={colors.text} />
 
         <Text style={styles.rankingText}>Ver ranking</Text>
 
-        <Ionicons name="arrow-forward" size={16} color={theme.colors.text} />
+        <Ionicons name="arrow-forward" size={16} color={colors.text} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    padding: 18,
-    borderRadius: 24,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1,
-    borderColor: theme.colors.primarySoft,
-    gap: 14,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      width: "100%",
+      padding: 18,
+      borderRadius: 24,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.primarySoft,
+      gap: 14,
+    },
 
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
 
-  label: {
-    color: theme.colors.textMuted,
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 1.5,
-  },
+    label: {
+      color: colors.textMuted,
+      fontSize: 11,
+      fontWeight: "700",
+      letterSpacing: 1.5,
+    },
 
-  level: {
-    color: theme.colors.text,
-    fontSize: 42,
-    fontWeight: "800",
-  },
+    level: {
+      color: colors.text,
+      fontSize: 42,
+      fontWeight: "800",
+    },
 
-  medal: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    backgroundColor: theme.colors.background,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+    medal: {
+      width: 62,
+      height: 62,
+      borderRadius: 31,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
 
-  progressInfo: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 8,
-  },
+    progressInfo: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: 8,
+    },
 
-  progressLabel: {
-    color: theme.colors.textMuted,
-    fontSize: 11,
-    flexShrink: 1,
-  },
+    progressLabel: {
+      color: colors.textMuted,
+      fontSize: 11,
+      flexShrink: 1,
+    },
 
-  xpText: {
-    color: theme.colors.text,
-    fontSize: 12,
-    fontWeight: "700",
-  },
+    xpText: {
+      color: colors.text,
+      fontSize: 12,
+      fontWeight: "700",
+    },
 
-  progressBackground: {
-    width: "100%",
-    height: 10,
-    borderRadius: 99,
-    backgroundColor: theme.colors.background,
-    overflow: "hidden",
-  },
+    progressBackground: {
+      width: "100%",
+      height: 10,
+      borderRadius: 99,
+      backgroundColor: colors.background,
+      overflow: "hidden",
+    },
 
-  progressFill: {
-    height: "100%",
-    borderRadius: 99,
-    backgroundColor: theme.colors.primary,
-  },
+    progressFill: {
+      height: "100%",
+      borderRadius: 99,
+      backgroundColor: colors.primary,
+    },
 
-  rankingButton: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: 99,
-    backgroundColor: theme.colors.secondary,
-  },
+    rankingButton: {
+      alignSelf: "flex-start",
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 7,
+      paddingHorizontal: 14,
+      paddingVertical: 9,
+      borderRadius: 99,
+      backgroundColor: colors.secondary,
+    },
 
-  rankingText: {
-    color: theme.colors.text,
-    fontSize: 12,
-    fontWeight: "700",
-  },
-});
+    rankingText: {
+      color: colors.text,
+      fontSize: 12,
+      fontWeight: "700",
+    },
+  });
+}

@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import type { MapNode } from "../../types/map";
 import { getActivityLabel } from "./ActivityLogic";
 import { styles } from "./ActivityStyles";
@@ -11,49 +11,47 @@ type EmptyProps = {
   onBack: () => void;
 };
 
-export function ActivityEmptyView({
-  activity,
-  onBack,
-}: EmptyProps) {
+export function ActivityEmptyView({ activity, onBack }: EmptyProps) {
+  const { colors } = useAppTheme();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
         <Pressable style={styles.backButton} onPress={onBack}>
-          <Ionicons
-            name="arrow-back"
-            size={24}
-            color={theme.colors.text}
-          />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
-        <View style={styles.activityIcon}>
-          <Ionicons
-            name="book-outline"
-            size={48}
-            color={theme.colors.primary}
-          />
+        <View
+          style={[
+            styles.activityIcon,
+            { backgroundColor: colors.surfaceMuted },
+          ]}
+        >
+          <Ionicons name="book-outline" size={48} color={colors.primary} />
         </View>
 
-        <Text style={styles.activityType}>
+        <Text style={[styles.activityType, { color: colors.secondary }]}>
           {getActivityLabel(activity.type)}
         </Text>
 
-        <Text style={styles.title}>{activity.title}</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          {activity.title}
+        </Text>
 
-        <Text style={styles.description}>
+        <Text style={[styles.description, { color: colors.textMuted }]}>
           {activity.description}
         </Text>
 
-        <View style={styles.infoCard}>
+        <View style={[styles.infoCard, { backgroundColor: colors.card }]}>
           <Ionicons
             name="construct-outline"
             size={24}
-            color={theme.colors.secondary}
+            color={colors.secondary}
           />
 
-          <Text style={styles.infoText}>
-            Estamos preparando el contenido de esta actividad.
-            Próximamente podrás comenzar a aprender aquí.
+          <Text style={[styles.infoText, { color: colors.text }]}>
+            Estamos preparando el contenido de esta actividad. Próximamente
+            podrás comenzar a aprender aquí.
           </Text>
         </View>
       </View>
@@ -66,14 +64,21 @@ type ErrorProps = {
 };
 
 export function ActivityErrorView({ onBack }: ErrorProps) {
+  const { colors } = useAppTheme();
+
   return (
-    <View style={styles.errorContainer}>
-      <Text style={styles.title}>
+    <View
+      style={[styles.errorContainer, { backgroundColor: colors.background }]}
+    >
+      <Text style={[styles.title, { color: colors.text }]}>
         Actividad no encontrada
       </Text>
 
-      <Pressable style={styles.button} onPress={onBack}>
-        <Text style={styles.buttonText}>Volver</Text>
+      <Pressable
+        style={[styles.button, { backgroundColor: colors.primary }]}
+        onPress={onBack}
+      >
+        <Text style={[styles.buttonText, { color: colors.text }]}>Volver</Text>
       </Pressable>
     </View>
   );

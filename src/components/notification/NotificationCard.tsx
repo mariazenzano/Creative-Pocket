@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { palette } from "@/constants/colors";
+import { palette, type AppColors } from "@/constants/colors";
+import { useAppTheme } from "@/context/ThemeContext";
 
 import type { NotificationItem } from "./types";
 
@@ -11,6 +12,9 @@ type Props = {
 };
 
 export default function NotificationCard({ notification, onDelete }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.card}>
       <View style={styles.mascotWrap}>
@@ -38,62 +42,62 @@ export default function NotificationCard({ notification, onDelete }: Props) {
           pressed && styles.pressed,
         ]}
       >
-        <Ionicons name="trash-outline" size={16} color="#C4A7FF" />
+        <Ionicons name="trash-outline" size={16} color={colors.primarySoft} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    minHeight: 112,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    padding: 12,
-    borderRadius: 16,
-    backgroundColor: "#17191A",
-  },
-  mascotWrap: {
-    width: 48,
-    height: 54,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  mascot: {
-    width: 42,
-    height: 52,
-  },
-  iconBadge: {
-    backgroundColor: palette.primary[300],
-    borderRadius: 10,
-    padding: 4,
-  },
-  content: {
-    flex: 1,
-    gap: 4,
-  },
-  title: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  time: {
-    color: "#B7B7B7",
-    fontSize: 10,
-  },
-  message: {
-    color: "#D1D1D1",
-    fontSize: 11,
-    lineHeight: 15,
-  },
-  deleteButton: {
-    width: 30,
-    height: 34,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  pressed: {
-    opacity: 0.72,
-  },
-});
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+    card: {
+      minHeight: 112,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+      padding: 12,
+      borderRadius: 16,
+      backgroundColor: colors.surfaceElevated,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    mascotWrap: {
+      width: 48,
+      height: 54,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    iconBadge: {
+      backgroundColor: palette.primary[300],
+      borderRadius: 10,
+      padding: 4,
+    },
+    content: {
+      flex: 1,
+      gap: 4,
+    },
+    title: {
+      color: colors.text,
+      fontSize: 13,
+      fontWeight: "700",
+    },
+    time: {
+      color: colors.textMuted,
+      fontSize: 10,
+    },
+    message: {
+      color: colors.textMuted,
+      fontSize: 11,
+      lineHeight: 15,
+    },
+    deleteButton: {
+      width: 30,
+      height: 34,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+  });
+}

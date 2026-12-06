@@ -1,10 +1,10 @@
-import { palette } from "@/constants/colors";
+import { useAppTheme } from "@/context/ThemeContext";
+import { signInWithGoogle } from "@/services/googleAuth";
 import { useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { useState } from "react";
 import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { signInWithGoogle } from "@/services/googleAuth";
 import FormField from "../components/FormField";
 import InlineLink from "../components/InlineLink";
 import LoginHeader from "../components/LoginHeader";
@@ -12,6 +12,7 @@ import PrimaryButton from "../components/PrimaryButton";
 import SocialButton from "../components/SocialButton";
 import { theme } from "../constants/theme";
 import { loadUser, saveUser } from "../storage/user";
+
 type FieldErrors = {
   username?: string;
   password?: string;
@@ -27,6 +28,8 @@ export default function Login() {
   const [successMessage, setSuccessMessage] = useState("");
 
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   const getUsernameError = (value: string) => {
     if (!value.trim()) return "Este campo es obligatorio.";
@@ -118,16 +121,15 @@ export default function Login() {
       console.warn("Error saving user:", error);
     }
   };
+
   const handleGoogleLogin = async () => {
     try {
       const userCredential = await signInWithGoogle();
 
-      // Si el usuario cancela la selección de cuenta, no hacemos nada.
       if (!userCredential) {
         return;
       }
 
-      // Guardamos el nombre para que la app pueda mostrarlo localmente.
       await saveUser({
         name:
           userCredential.user.displayName ||
@@ -135,7 +137,6 @@ export default function Login() {
           "Usuario",
       });
 
-      // Entramos a la pantalla principal.
       router.replace("/(tabs)");
     } catch (error: any) {
       console.warn("Google login error:", error);
@@ -146,6 +147,7 @@ export default function Login() {
       );
     }
   };
+
   const handleLogin = async () => {
     const newErrors: FieldErrors = {
       username: getUsernameError(username),
@@ -268,24 +270,26 @@ export default function Login() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    gap: theme.spacing.lg,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing.xxl,
-    paddingVertical: theme.spacing.sm,
-    backgroundColor: palette.neutral[800],
-  },
-  form: {
-    gap: theme.spacing.lg,
-  },
-  social: {
-    gap: theme.spacing.md,
-  },
-  success: {
-    textAlign: "center",
-    fontSize: theme.text.body,
-    color: "#7BE0A0",
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      flexGrow: 1,
+      gap: theme.spacing.lg,
+      justifyContent: "center",
+      paddingHorizontal: theme.spacing.xxl,
+      paddingVertical: theme.spacing.sm,
+      backgroundColor: colors.background,
+    },
+    form: {
+      gap: theme.spacing.lg,
+    },
+    social: {
+      gap: theme.spacing.md,
+    },
+    success: {
+      textAlign: "center",
+      fontSize: theme.text.body,
+      color: colors.success,
+    },
+  });
+}

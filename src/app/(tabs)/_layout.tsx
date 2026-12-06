@@ -1,11 +1,10 @@
-
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 
-import { colors } from "@/constants/colors";
-import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 
 export default function TabsLayout() {
+  const { colors } = useAppTheme();
   return (
     <Tabs
       screenOptions={{

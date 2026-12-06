@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 
 type MetricCardProps = {
   title: string;
@@ -20,6 +20,9 @@ export default function MetricCard({
   iconColor,
   progress,
 }: MetricCardProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const safeProgress = Math.min(Math.max(progress, 0), 100);
 
   const progressWidth = `${safeProgress}%` as `${number}%`;
@@ -53,62 +56,64 @@ export default function MetricCard({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    minWidth: 140,
-    padding: 15,
-    borderRadius: 20,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    gap: 9,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      minWidth: 140,
+      padding: 15,
+      borderRadius: 20,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.border,
+      gap: 9,
+    },
 
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+    },
 
-  iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    backgroundColor: theme.colors.background,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+    iconContainer: {
+      width: 36,
+      height: 36,
+      borderRadius: 12,
+      backgroundColor: colors.background,
+      alignItems: "center",
+      justifyContent: "center",
+    },
 
-  title: {
-    flex: 1,
-    color: theme.colors.textMuted,
-    fontSize: 11,
-    fontWeight: "600",
-  },
+    title: {
+      flex: 1,
+      color: colors.textMuted,
+      fontSize: 11,
+      fontWeight: "600",
+    },
 
-  value: {
-    color: theme.colors.text,
-    fontSize: 25,
-    fontWeight: "800",
-  },
+    value: {
+      color: colors.text,
+      fontSize: 25,
+      fontWeight: "800",
+    },
 
-  detail: {
-    color: theme.colors.textMuted,
-    fontSize: 10,
-  },
+    detail: {
+      color: colors.textMuted,
+      fontSize: 10,
+    },
 
-  progressBackground: {
-    width: "100%",
-    height: 6,
-    borderRadius: 99,
-    backgroundColor: theme.colors.background,
-    overflow: "hidden",
-  },
+    progressBackground: {
+      width: "100%",
+      height: 6,
+      borderRadius: 99,
+      backgroundColor: colors.background,
+      overflow: "hidden",
+    },
 
-  progressFill: {
-    height: "100%",
-    borderRadius: 99,
-    backgroundColor: theme.colors.primary,
-  },
-});
+    progressFill: {
+      height: "100%",
+      borderRadius: 99,
+      backgroundColor: colors.primary,
+    },
+  });
+}

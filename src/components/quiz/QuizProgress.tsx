@@ -1,12 +1,15 @@
-
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { palette } from "../../constants/colors";
+import { useAppTheme } from "../../context/ThemeContext";
 
 type Props = { current: number; total: number };
 
 export default function QuizProgress({ current, total }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <View
       accessible
@@ -29,15 +32,25 @@ export default function QuizProgress({ current, total }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    height: 42,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7,
-  },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  active: { backgroundColor: palette.primary[300] },
-  inactive: { backgroundColor: "#77717D" },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      height: 42,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 7,
+    },
+    dot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+    },
+    active: {
+      backgroundColor: palette.primary[300],
+    },
+    inactive: {
+      backgroundColor: colors.surfaceMuted,
+    },
+  });
+}

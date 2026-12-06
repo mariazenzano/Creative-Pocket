@@ -9,16 +9,19 @@ import {
   View,
 } from "react-native";
 
-import { colors, palette } from "../../constants/colors";
+import { palette } from "../../constants/colors";
+import { useAppTheme } from "../../context/ThemeContext";
 import { practiceContents } from "../../data/practiceContent";
 import { savePracticeResult } from "../../storage/practiceProgress";
 import { awardXPForPractice, getXPProgress } from "../../storage/xpProgress";
 
-import { styles } from "../../components/practices/PracticeQuizStyles";
+import { createPracticeQuizStyles } from "../../components/practices/PracticeQuizStyles";
 import PracticeResultView from "../../components/practices/PracticeResultView";
 
 export default function PracticeScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createPracticeQuizStyles(colors);
 
   const { practiceId } = useLocalSearchParams<{
     practiceId: string;

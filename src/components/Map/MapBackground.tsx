@@ -9,7 +9,7 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 import { Cloud, FloatingIsland, Star } from "./MapBackgroundElements";
 
 type MapBackgroundProps = {
@@ -18,6 +18,12 @@ type MapBackgroundProps = {
 };
 
 export default function MapBackground({ width, height }: MapBackgroundProps) {
+  const { colors, isDark } = useAppTheme();
+
+  const glowOpacity = isDark ? 0.32 : 0.16;
+  const blueGlowOpacity = isDark ? 0.24 : 0.12;
+  const cloudOpacity = isDark ? 0.2 : 0.35;
+
   return (
     <Svg
       pointerEvents="none"
@@ -28,37 +34,41 @@ export default function MapBackground({ width, height }: MapBackgroundProps) {
     >
       <Defs>
         <LinearGradient id="worldGradient" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={theme.colors.background} />
+          <Stop offset="0" stopColor={colors.background} />
           <Stop
             offset="0.35"
-            stopColor={theme.colors.primarySoft}
-            stopOpacity={0.3}
+            stopColor={colors.primarySoft}
+            stopOpacity={isDark ? 0.3 : 0.12}
           />
-          <Stop offset="0.7" stopColor={theme.colors.background} />
-          <Stop offset="1" stopColor={theme.colors.background} />
+          <Stop offset="0.7" stopColor={colors.background} />
+          <Stop offset="1" stopColor={colors.background} />
         </LinearGradient>
 
         <RadialGradient id="purpleGlow" cx="50%" cy="50%" r="50%">
           <Stop
             offset="0"
-            stopColor={theme.colors.primary}
-            stopOpacity={0.32}
+            stopColor={colors.primary}
+            stopOpacity={glowOpacity}
           />
-          <Stop offset="1" stopColor={theme.colors.primary} stopOpacity={0} />
+          <Stop offset="1" stopColor={colors.primary} stopOpacity={0} />
         </RadialGradient>
 
         <RadialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
           <Stop
             offset="0"
-            stopColor={theme.colors.secondary}
-            stopOpacity={0.24}
+            stopColor={colors.secondary}
+            stopOpacity={blueGlowOpacity}
           />
-          <Stop offset="1" stopColor={theme.colors.secondary} stopOpacity={0} />
+          <Stop offset="1" stopColor={colors.secondary} stopOpacity={0} />
         </RadialGradient>
 
         <LinearGradient id="cloudGradient" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.2} />
-          <Stop offset="1" stopColor={theme.colors.card} stopOpacity={0.7} />
+          <Stop
+            offset="0"
+            stopColor="#FFFFFF"
+            stopOpacity={isDark ? 0.2 : 0.6}
+          />
+          <Stop offset="1" stopColor={colors.card} stopOpacity={0.7} />
         </LinearGradient>
 
         <LinearGradient id="smallIslandGradient" x1="0" y1="0" x2="0" y2="1">
@@ -104,7 +114,7 @@ export default function MapBackground({ width, height }: MapBackgroundProps) {
         fill="url(#blueGlow)"
       />
 
-      <G opacity={0.2}>
+      <G opacity={cloudOpacity}>
         <Cloud x={width * 0.2} y={230} scale={1} />
         <Cloud x={width * 0.82} y={470} scale={0.85} />
         <Cloud x={width * 0.15} y={790} scale={0.7} />
@@ -143,33 +153,18 @@ export default function MapBackground({ width, height }: MapBackgroundProps) {
       </G>
 
       <G opacity={0.6}>
-        <Circle
-          cx={width * 0.12}
-          cy={490}
-          r={3}
-          fill={theme.colors.secondary}
-        />
-        <Circle cx={width * 0.88} cy={300} r={4} fill={theme.colors.primary} />
-        <Circle
-          cx={width * 0.78}
-          cy={1120}
-          r={3}
-          fill={theme.colors.secondary}
-        />
-        <Circle cx={width * 0.18} cy={890} r={4} fill={theme.colors.primary} />
-        <Circle
-          cx={width * 0.9}
-          cy={1320}
-          r={3}
-          fill={theme.colors.secondary}
-        />
+        <Circle cx={width * 0.12} cy={490} r={3} fill={colors.secondary} />
+        <Circle cx={width * 0.88} cy={300} r={4} fill={colors.primary} />
+        <Circle cx={width * 0.78} cy={1120} r={3} fill={colors.secondary} />
+        <Circle cx={width * 0.18} cy={890} r={4} fill={colors.primary} />
+        <Circle cx={width * 0.9} cy={1320} r={3} fill={colors.secondary} />
         <Circle cx={width * 0.43} cy={350} r={2} fill="#FFFFFF" />
         <Circle cx={width * 0.62} cy={740} r={2.5} fill="#FFFFFF" />
         <Circle cx={width * 0.32} cy={1180} r={2} fill="#FFFFFF" />
       </G>
 
       <G
-        stroke={theme.colors.secondary}
+        stroke={colors.secondary}
         strokeWidth={2}
         strokeLinecap="round"
         opacity={0.55}
@@ -180,12 +175,7 @@ export default function MapBackground({ width, height }: MapBackgroundProps) {
         <Star x={width * 0.14} y={1080} size={6} />
       </G>
 
-      <G
-        fill="none"
-        stroke={theme.colors.primary}
-        strokeWidth={1.5}
-        opacity={0.25}
-      >
+      <G fill="none" stroke={colors.primary} strokeWidth={1.5} opacity={0.25}>
         <Circle cx={width * 0.08} cy={650} r={7} />
         <Circle cx={width * 0.91} cy={980} r={5} />
         <Circle cx={width * 0.35} cy={1380} r={6} />

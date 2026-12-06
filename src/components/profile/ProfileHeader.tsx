@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 import BackButton from "../common/BackButton";
 
 type ProfileHeaderProps = {
@@ -19,6 +19,9 @@ export default function ProfileHeader({
   onBack,
   onCopyId,
 }: ProfileHeaderProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
       <BackButton onPress={onBack} />
@@ -28,11 +31,7 @@ export default function ProfileHeader({
           {avatarUri ? (
             <Image source={{ uri: avatarUri }} style={styles.avatar} />
           ) : (
-            <Ionicons
-              name="person"
-              size={27}
-              color={theme.colors.primarySoft}
-            />
+            <Ionicons name="person" size={27} color={colors.primarySoft} />
           )}
         </View>
 
@@ -55,79 +54,81 @@ export default function ProfileHeader({
       >
         <Text style={styles.copyText}>Copiar</Text>
 
-        <Ionicons name="copy-outline" size={15} color={theme.colors.text} />
+        <Ionicons name="copy-outline" size={15} color={colors.text} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      width: "100%",
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+    },
 
-  userInfo: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    minWidth: 0,
-  },
+    userInfo: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+      minWidth: 0,
+    },
 
-  avatarContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1.5,
-    borderColor: theme.colors.primarySoft,
-    alignItems: "center",
-    justifyContent: "center",
-    overflow: "hidden",
-  },
+    avatarContainer: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      backgroundColor: colors.card,
+      borderWidth: 1.5,
+      borderColor: colors.primarySoft,
+      alignItems: "center",
+      justifyContent: "center",
+      overflow: "hidden",
+    },
 
-  avatar: {
-    width: "100%",
-    height: "100%",
-    borderRadius: 24,
-  },
+    avatar: {
+      width: "100%",
+      height: "100%",
+      borderRadius: 24,
+    },
 
-  textContainer: {
-    flex: 1,
-    minWidth: 0,
-    gap: 4,
-  },
+    textContainer: {
+      flex: 1,
+      minWidth: 0,
+      gap: 4,
+    },
 
-  name: {
-    color: theme.colors.text,
-    fontSize: 14,
-    fontWeight: "700",
-  },
+    name: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "700",
+    },
 
-  userId: {
-    color: theme.colors.textMuted,
-    fontSize: 11,
-  },
+    userId: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
 
-  copyButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 5,
-    paddingHorizontal: 11,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
-  },
+    copyButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 5,
+      paddingHorizontal: 11,
+      paddingVertical: 8,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+    },
 
-  copyText: {
-    color: theme.colors.text,
-    fontSize: 11,
-    fontWeight: "600",
-  },
-});
+    copyText: {
+      color: colors.text,
+      fontSize: 11,
+      fontWeight: "600",
+    },
+  });
+}

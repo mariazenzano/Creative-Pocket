@@ -9,8 +9,9 @@ import {
   View,
 } from "react-native";
 
-import { styles } from "../../components/practices/PracticeAreaStyles";
-import { colors, palette } from "../../constants/colors";
+import { createPracticeAreaStyles } from "../../components/practices/PracticeAreaStyles";
+import { palette } from "../../constants/colors";
+import { useAppTheme } from "../../context/ThemeContext";
 import { mapNodes } from "../../data/mapNodes";
 import { regions } from "../../data/regions";
 import { getCompletedNodeIds } from "../../storage/mapProgress";
@@ -29,6 +30,9 @@ const typeIcons = {
 
 export default function PracticeAreaScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createPracticeAreaStyles(colors);
+
   const { areaId } = useLocalSearchParams<{ areaId: string }>();
 
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
@@ -68,7 +72,6 @@ export default function PracticeAreaScreen() {
     (node) => node.regionId === areaId && node.type !== "lesson",
   );
 
-  // Connects practice availability with map progress.
   const availableNodes = areaNodes.filter(
     (node) =>
       !completedNodeIds.includes(node.id) &&

@@ -2,6 +2,8 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 import type { RegionId } from "../types/map";
 
 import MapHeader from "../components/Map/MapHeader";
@@ -16,6 +18,8 @@ import { getCompletedRegionIds } from "../utils/mapProgress";
 
 export default function MapScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
 
@@ -76,18 +80,18 @@ export default function MapScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    paddingTop: theme.spacing.xl,
-    backgroundColor: theme.colors.background,
-  },
-
-  scrollView: {
-    flex: 1,
-  },
-
-  scrollContent: {
-    paddingBottom: 40,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    screen: {
+      flex: 1,
+      paddingTop: theme.spacing.xl,
+      backgroundColor: colors.background,
+    },
+    scrollView: {
+      flex: 1,
+    },
+    scrollContent: {
+      paddingBottom: 40,
+    },
+  });
+}

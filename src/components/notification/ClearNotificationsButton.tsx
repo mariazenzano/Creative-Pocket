@@ -1,11 +1,16 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 type Props = {
   onPress: () => void;
 };
 
 export default function ClearNotificationsButton({ onPress }: Props) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -18,7 +23,7 @@ export default function ClearNotificationsButton({ onPress }: Props) {
       <Ionicons
         name="trash-outline"
         size={15}
-        color="#FFFFFF"
+        color={colors.text}
         accessible={false}
       />
 
@@ -29,25 +34,25 @@ export default function ClearNotificationsButton({ onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    minHeight: 36,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-    backgroundColor: "#6200EE",
-  },
-
-  label: {
-    color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "700",
-  },
-
-  pressed: {
-    opacity: 0.72,
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    button: {
+      minHeight: 36,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 7,
+      paddingHorizontal: 14,
+      borderRadius: 8,
+      backgroundColor: colors.buttonPrimary,
+    },
+    label: {
+      color: colors.text,
+      fontSize: 12,
+      fontWeight: "700",
+    },
+    pressed: {
+      opacity: 0.72,
+    },
+  });
+}

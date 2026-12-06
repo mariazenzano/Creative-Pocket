@@ -1,15 +1,16 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { StyleSheet, Text, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 import CourseCard from "./CourseCard";
 import type { CourseLevel } from "./LevelFilter";
 
-// Información que tendrá cada curso
+// Información que tendrá cada curso.
 export type Course = {
   id: string;
   title: string;
   branch: string;
-  // Exclude nos permite quitar "all" de los niveles permitidos
   level: Exclude<CourseLevel, "all">;
   duration: string;
   description: string;
@@ -17,7 +18,7 @@ export type Course = {
   iconName: keyof typeof Ionicons.glyphMap;
 };
 
-// Información que recibirá CourseList
+// Información que recibirá CourseList.
 type CourseListProps = {
   courses: Course[];
   activeLevel: CourseLevel;
@@ -29,7 +30,9 @@ export default function CourseList({
   activeLevel,
   onContinue,
 }: CourseListProps) {
-  // Filtramos los cursos según el nivel seleccionado
+  const { colors } = useAppTheme();
+
+  // Filtramos los cursos según el nivel seleccionado.
   const filteredCourses =
     activeLevel === "all"
       ? courses
@@ -52,7 +55,7 @@ export default function CourseList({
           />
         ))
       ) : (
-        <Text style={styles.emptyText}>
+        <Text style={[styles.emptyText, { color: colors.textMuted }]}>
           No hay cursos disponibles en este nivel.
         </Text>
       )}
@@ -66,7 +69,6 @@ const styles = StyleSheet.create({
   },
 
   emptyText: {
-    color: "#A4A4A4",
     fontSize: 14,
     textAlign: "center",
     paddingVertical: 24,

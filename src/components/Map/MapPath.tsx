@@ -1,8 +1,7 @@
 import Svg, { Path } from "react-native-svg";
 
+import { useAppTheme } from "../../context/ThemeContext";
 import type { MapConnection, MapNode as MapNodeData } from "../../types/map";
-
-import { theme } from "../../constants/theme";
 
 type MapPathProps = {
   nodes: MapNodeData[];
@@ -78,6 +77,8 @@ export default function MapPath({
   width,
   height,
 }: MapPathProps) {
+  const { colors, isDark } = useAppTheme();
+
   const trails = connections
     .map((connection) => {
       const startNode = nodes.find((node) => node.id === connection.from);
@@ -96,6 +97,9 @@ export default function MapPath({
     })
     .filter((trail): trail is Trail => trail !== null);
 
+  const trailEdgeColor = isDark ? "#493A78" : "#C2B6D8";
+  const trailSurfaceColor = isDark ? "#C5B9F0" : "#E1D8F0";
+
   return (
     <Svg width={width} height={height} style={styles.svg} pointerEvents="none">
       {/* Soft shadow */}
@@ -106,7 +110,7 @@ export default function MapPath({
           stroke="#000000"
           strokeWidth={TRAIL_WIDTH + 4}
           strokeLinecap="round"
-          opacity={0.12}
+          opacity={isDark ? 0.12 : 0.07}
           fill="none"
         />
       ))}
@@ -116,7 +120,7 @@ export default function MapPath({
         <Path
           key={`edge-${trail.id}`}
           d={trail.path}
-          stroke="#493A78"
+          stroke={trailEdgeColor}
           strokeWidth={TRAIL_WIDTH + 2}
           strokeLinecap="round"
           fill="none"
@@ -128,7 +132,7 @@ export default function MapPath({
         <Path
           key={`surface-${trail.id}`}
           d={trail.path}
-          stroke="#C5B9F0"
+          stroke={trailSurfaceColor}
           strokeWidth={TRAIL_WIDTH}
           strokeLinecap="round"
           fill="none"
@@ -140,7 +144,7 @@ export default function MapPath({
         <Path
           key={`detail-${trail.id}`}
           d={trail.path}
-          stroke={theme.colors.primary}
+          stroke={colors.primary}
           strokeWidth={2}
           strokeLinecap="round"
           strokeDasharray="2 9"

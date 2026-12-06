@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Animated, Pressable, ScrollView, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import type { ActivityStep } from "../../types/activity";
 import type { MapNode } from "../../types/map";
 import { getActivityLabel } from "./ActivityLogic";
@@ -46,8 +46,10 @@ export function ActivityLessonView({
   onSelectOption,
   onNext,
 }: Props) {
+  const { colors } = useAppTheme();
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -63,55 +65,76 @@ export function ActivityLessonView({
             <Ionicons
               name="arrow-back"
               size={24}
-              color={theme.colors.text}
+              color={colors.text}
               accessible={false}
             />
           </Pressable>
 
-          <Text style={styles.topBarTitle}>
+          <Text style={[styles.topBarTitle, { color: colors.text }]}>
             {getActivityLabel(activity.type)}
           </Text>
 
-          <Text style={styles.stepCounter}>
+          <Text style={[styles.stepCounter, { color: colors.textMuted }]}>
             {currentStepIndex + 1}/{totalSteps}
           </Text>
         </View>
 
-        <View style={styles.progressTrack}>
+        <View style={[styles.progressTrack, { backgroundColor: colors.card }]}>
           <View
-            style={[styles.progressFill, { width: `${progressPercentage}%` }]}
+            style={[
+              styles.progressFill,
+              {
+                width: `${progressPercentage}%`,
+                backgroundColor: colors.primary,
+              },
+            ]}
           />
         </View>
 
-        <Text style={styles.activityTitle}>{activityTitle}</Text>
+        <Text style={[styles.activityTitle, { color: colors.text }]}>
+          {activityTitle}
+        </Text>
 
-        <Text style={styles.introduction}>{introduction}</Text>
+        <Text style={[styles.introduction, { color: colors.textMuted }]}>
+          {introduction}
+        </Text>
 
         {currentStep?.type === "content" && (
           <View style={styles.stepContainer}>
-            <View style={styles.contentIcon}>
+            <View
+              style={[
+                styles.contentIcon,
+                { backgroundColor: colors.surfaceMuted },
+              ]}
+            >
               <Ionicons
                 name="bulb-outline"
                 size={38}
-                color={theme.colors.primary}
+                color={colors.primary}
                 accessible={false}
               />
             </View>
 
-            <Text style={styles.stepTitle}>{currentStep.title}</Text>
+            <Text style={[styles.stepTitle, { color: colors.text }]}>
+              {currentStep.title}
+            </Text>
 
-            <Text style={styles.stepBody}>{currentStep.body}</Text>
+            <Text style={[styles.stepBody, { color: colors.text }]}>
+              {currentStep.body}
+            </Text>
 
             {currentStep.highlight && (
-              <View style={styles.highlightCard}>
+              <View
+                style={[styles.highlightCard, { backgroundColor: colors.card }]}
+              >
                 <Ionicons
                   name="sparkles-outline"
                   size={24}
-                  color={theme.colors.secondary}
+                  color={colors.secondary}
                   accessible={false}
                 />
 
-                <Text style={styles.highlightText}>
+                <Text style={[styles.highlightText, { color: colors.text }]}>
                   {currentStep.highlight}
                 </Text>
               </View>
@@ -126,30 +149,58 @@ export function ActivityLessonView({
               { transform: [{ translateX: shakeX }] },
             ]}
           >
-            <View style={styles.contentIcon}>
+            <View
+              style={[
+                styles.contentIcon,
+                { backgroundColor: colors.surfaceMuted },
+              ]}
+            >
               <Ionicons
                 name="help-circle-outline"
                 size={38}
-                color={theme.colors.primary}
+                color={colors.primary}
                 accessible={false}
               />
             </View>
 
-            <Text style={styles.stepTitle}>Comprueba lo aprendido</Text>
+            <Text style={[styles.stepTitle, { color: colors.text }]}>
+              Comprueba lo aprendido
+            </Text>
 
-            <Text style={styles.questionText}>{currentStep.prompt}</Text>
+            <Text style={[styles.questionText, { color: colors.text }]}>
+              {currentStep.prompt}
+            </Text>
 
             <View style={styles.optionsContainer}>
               {currentStep.options.map((option) => {
                 const isSelected = selectedOptionId === option.id;
+                const isRevealed =
+                  selectedOptionId !== null && (option.isCorrect || isSelected);
 
-                let optionStyle = styles.option;
-
-                if (selectedOptionId !== null && option.isCorrect) {
-                  optionStyle = styles.correctOption;
-                } else if (isSelected && !option.isCorrect) {
-                  optionStyle = styles.incorrectOption;
-                }
+                const optionStyle =
+                  option.isCorrect && selectedOptionId !== null
+                    ? [
+                        styles.correctOption,
+                        {
+                          backgroundColor: colors.success,
+                          borderColor: colors.success,
+                        },
+                      ]
+                    : isSelected
+                      ? [
+                          styles.incorrectOption,
+                          {
+                            backgroundColor: colors.error,
+                            borderColor: colors.error,
+                          },
+                        ]
+                      : [
+                          styles.option,
+                          {
+                            backgroundColor: colors.card,
+                            borderColor: colors.border,
+                          },
+                        ];
 
                 return (
                   <Pressable
@@ -167,7 +218,10 @@ export function ActivityLessonView({
                     <Text
                       style={[
                         styles.optionLabel,
-                        selectedOptionId !== null && styles.selectedOptionLabel,
+                        {
+                          color: isRevealed ? "#FFFFFF" : colors.text,
+                          fontWeight: isRevealed ? "bold" : "normal",
+                        },
                       ]}
                     >
                       {option.label}
@@ -199,9 +253,11 @@ export function ActivityLessonView({
               <View
                 style={[
                   styles.feedbackCard,
-                  selectedOption?.isCorrect
-                    ? styles.correctFeedback
-                    : styles.incorrectFeedback,
+                  {
+                    backgroundColor: selectedOption?.isCorrect
+                      ? `${colors.success}22`
+                      : colors.card,
+                  },
                 ]}
               >
                 {selectedOption?.isCorrect ? (
@@ -217,19 +273,19 @@ export function ActivityLessonView({
                   <Ionicons
                     name="information-circle"
                     size={28}
-                    color={theme.colors.secondary}
+                    color={colors.secondary}
                     accessible={false}
                   />
                 )}
 
                 <View style={styles.feedbackTextContainer}>
-                  <Text style={styles.feedbackTitle}>
+                  <Text style={[styles.feedbackTitle, { color: colors.text }]}>
                     {selectedOption?.isCorrect
                       ? "¡Excelente!"
                       : "¡Sigue aprendiendo!"}
                   </Text>
 
-                  <Text style={styles.feedbackText}>
+                  <Text style={[styles.feedbackText, { color: colors.text }]}>
                     {currentStep.explanation}
                   </Text>
                 </View>
@@ -241,6 +297,7 @@ export function ActivityLessonView({
         <Pressable
           style={[
             styles.completeButton,
+            { backgroundColor: colors.buttonPrimary },
             (isSaving || (isQuestion && selectedOptionId === null)) &&
               styles.disabledButton,
           ]}
@@ -254,7 +311,7 @@ export function ActivityLessonView({
             disabled: isSaving || (isQuestion && selectedOptionId === null),
           }}
         >
-          <Text style={styles.completeButtonText}>
+          <Text style={[styles.completeButtonText, { color: "#FFFFFF" }]}>
             {isSaving
               ? "Guardando..."
               : isLastStep

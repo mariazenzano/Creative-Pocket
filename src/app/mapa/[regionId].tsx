@@ -9,6 +9,7 @@ import {
   type Href,
 } from "expo-router";
 
+import { useAppTheme } from "@/context/ThemeContext";
 import { theme } from "../../constants/theme";
 import { mapConnections, mapNodes } from "../../data/mapNodes";
 import { regions } from "../../data/regions";
@@ -28,6 +29,8 @@ import RegionMap from "../../components/Map/RegionMap";
 
 export default function RegionScreen() {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   // Obtenemos el identificador
   const { regionId } = useLocalSearchParams<{ regionId: string }>();
@@ -77,7 +80,7 @@ export default function RegionScreen() {
           style={styles.backButton}
           onPress={() => router.replace("/mapa")}
         >
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text} />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
       </View>
     );
@@ -86,7 +89,7 @@ export default function RegionScreen() {
   // Filtramos las actividades
   const regionNodes = mapNodes.filter((node) => node.regionId === region.id);
 
-  //identificadores de sus actividades
+  // Identificadores de sus actividades
   const regionNodeIds = regionNodes.map((node) => node.id);
 
   // Conservamos únicamente las conexiones de esta región
@@ -116,7 +119,6 @@ export default function RegionScreen() {
   // Cerramos el modal y navegamos
   const handleStartActivity = (nodeId: string) => {
     setSelectedNode(null);
-
     router.push(`/actividad/${nodeId}` as Href);
   };
 
@@ -124,7 +126,7 @@ export default function RegionScreen() {
     <View style={styles.screen}>
       <View style={styles.header}>
         <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text} />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
         <Text style={styles.headerTitle}>Explorar región</Text>
@@ -157,59 +159,50 @@ export default function RegionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    paddingTop: theme.spacing.xl,
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.spacing.md,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.md,
-  },
-
-  backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.card,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  headerTitle: {
-    color: theme.colors.text,
-    fontSize: theme.text.heading,
-    fontWeight: "bold",
-  },
-
-  emptyText: {
-    color: theme.colors.textMuted,
-    fontSize: theme.text.body,
-    textAlign: "center",
-    padding: theme.spacing.lg,
-  },
-
-  errorContainer: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: theme.spacing.lg,
-  },
-
-  errorTitle: {
-    color: theme.colors.text,
-    fontSize: theme.text.title,
-    fontWeight: "bold",
-  },
-
-  backButtonText: {
-    color: theme.colors.text,
-    fontWeight: "bold",
-  },
-});
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    screen: {
+      paddingTop: theme.spacing.xl,
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing.md,
+      paddingHorizontal: theme.spacing.md,
+      paddingVertical: theme.spacing.md,
+    },
+    backButton: {
+      width: 42,
+      height: 42,
+      borderRadius: theme.radius.full,
+      backgroundColor: colors.card,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    headerTitle: {
+      color: colors.text,
+      fontSize: theme.text.heading,
+      fontWeight: "bold",
+    },
+    emptyText: {
+      color: colors.textMuted,
+      fontSize: theme.text.body,
+      textAlign: "center",
+      padding: theme.spacing.lg,
+    },
+    errorContainer: {
+      flex: 1,
+      backgroundColor: colors.background,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: theme.spacing.lg,
+    },
+    errorTitle: {
+      color: colors.text,
+      fontSize: theme.text.title,
+      fontWeight: "bold",
+    },
+  });
+}

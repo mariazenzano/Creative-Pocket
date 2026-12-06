@@ -1,14 +1,16 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { theme } from "../../constants/theme";
 
-//** Esto es extra que aprendi , Creamos un tipo que limita las opciones posibles. Así TypeScript evita que utilicemos nombres incorrectos. */
+import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 
+// Tipo que limita las opciones posibles de las pestañas.
 export type CourseTab = "my-courses" | "recent" | "map";
 
 type CourseTabsProps = {
   activeTab: CourseTab;
   onTabChange: (tab: CourseTab) => void;
 };
+
 const tabs: { id: CourseTab; label: string }[] = [
   { id: "my-courses", label: "Mis cursos" },
   { id: "recent", label: "Recientes" },
@@ -19,19 +21,33 @@ export default function CourseTabs({
   activeTab,
   onTabChange,
 }: CourseTabsProps) {
+  const { colors } = useAppTheme();
+
   return (
     <View style={styles.container}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
-        //** Comprueba si la pestaña actual coincide con la seleccionada */
 
         return (
           <Pressable
             key={tab.id}
-            style={[styles.tab, isActive && styles.activeTab]}
+            style={[
+              styles.tab,
+              {
+                borderColor: colors.border,
+                backgroundColor: isActive ? colors.primarySoft : "transparent",
+              },
+            ]}
             onPress={() => onTabChange(tab.id)}
           >
-            <Text style={[styles.tabText, isActive && styles.activeTabText]}>
+            <Text
+              style={[
+                styles.tabText,
+                {
+                  color: isActive ? colors.text : colors.textMuted,
+                },
+              ]}
+            >
               {tab.label}
             </Text>
           </Pressable>
@@ -43,7 +59,6 @@ export default function CourseTabs({
 
 const styles = StyleSheet.create({
   container: {
-    
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -58,21 +73,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: theme.radius.full,
     borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-
-  activeTab: {
-    backgroundColor: theme.colors.primarySoft,
-    borderColor: theme.colors.primarySoft,
   },
 
   tabText: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.small,
     fontWeight: "600",
-  },
-
-  activeTabText: {
-    color: theme.colors.text,
   },
 });

@@ -1,7 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { StyleSheet, Text, View, Pressable } from "react-native";
-import { theme } from "../../constants/theme";
-//*limita los niveles posibles a tres/
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
+
 type CourseLevel = "easy" | "intermediate" | "advanced";
 
 type CourseCardProps = {
@@ -10,12 +12,10 @@ type CourseCardProps = {
   level: CourseLevel;
   duration: string;
   description: string;
-  //*recibiremos una lista de textos/
   tags: string[];
   iconName: keyof typeof Ionicons.glyphMap;
   onContinue: () => void;
 };
-
 
 export default function CourseCard({
   title,
@@ -27,83 +27,100 @@ export default function CourseCard({
   iconName,
   onContinue,
 }: CourseCardProps) {
-  return (
-    <View style={styles.card}>
+  const { colors } = useAppTheme();
 
-      {/* Información principal */}
+  return (
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+        },
+      ]}
+    >
       <View style={styles.header}>
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.branch}>{branch}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+
+          <Text style={[styles.branch, { color: colors.secondary }]}>
+            {branch}
+          </Text>
         </View>
 
-        <View style={styles.levelBadge}>
-          <Text style={styles.levelText}>
+        <View
+          style={[styles.levelBadge, { backgroundColor: colors.primarySoft }]}
+        >
+          <Text style={[styles.levelText, { color: colors.textOnPrimary }]}>
             {level === "easy"
               ? "Fácil"
               : level === "intermediate"
-              ? "Intermedio"
-              : "Avanzado"}
+                ? "Intermedio"
+                : "Avanzado"}
           </Text>
         </View>
       </View>
 
-      {/* Duración */}
       <View style={styles.durationContainer}>
-        <Ionicons
-          name="time-outline"
-          size={15}
-          color={theme.colors.textMuted}
-        />
-        <Text style={styles.duration}>{duration}</Text>
+        <Ionicons name="time-outline" size={15} color={colors.textMuted} />
+
+        <Text style={[styles.duration, { color: colors.textMuted }]}>
+          {duration}
+        </Text>
       </View>
 
-      {/* Descripción */}
-      <Text style={styles.description}>{description}</Text>
+      <Text style={[styles.description, { color: colors.text }]}>
+        {description}
+      </Text>
 
-      {/* Hashtags, recorre el arreglo de etiquetas y crea un elemento de texto*/}
       <View style={styles.tagsContainer}>
         {tags.map((tag, index) => (
-          <Text key={`${tag}-${index}`} style={styles.tag}>
+          <Text
+            key={`${tag}-${index}`}
+            style={[styles.tag, { color: colors.secondary }]}
+          >
             #{tag}
           </Text>
         ))}
       </View>
 
-      {/* Botón y categoría */}
       <View style={styles.footer}>
         <Pressable
-          style={styles.continueButton}
+          style={[
+            styles.continueButton,
+            { backgroundColor: colors.buttonPrimary },
+          ]}
           onPress={onContinue}
           accessibilityRole="button"
         >
-          <Text style={styles.continueText}>Continuar</Text>
+          <Text style={[styles.continueText, { color: colors.textOnPrimary }]}>
+            Continuar
+          </Text>
+
           <Ionicons
             name="arrow-forward"
             size={16}
-            color={theme.colors.text}
+            color={colors.textOnPrimary}
           />
         </Pressable>
 
-        <View style={styles.courseIcon}>
-          <Ionicons
-            name={iconName}
-            size={22}
-            color={theme.colors.secondary}
-          />
+        <View
+          style={[
+            styles.courseIcon,
+            { backgroundColor: colors.surfaceElevated },
+          ]}
+        >
+          <Ionicons name={iconName} size={22} color={colors.secondary} />
         </View>
       </View>
-
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: theme.colors.card,
     borderRadius: theme.radius.max1,
     borderWidth: 5,
-    borderColor: theme.colors.border,
     padding: theme.spacing.md,
     marginBottom: theme.spacing.xl,
   },
@@ -120,28 +137,24 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: theme.colors.text,
     fontSize: theme.text.subtitle,
     fontWeight: "bold",
   },
 
   branch: {
-    color: theme.colors.secondary,
     fontSize: theme.text.small,
     marginTop: theme.spacing.xs,
   },
 
   levelBadge: {
-    backgroundColor: theme.colors.primarySoft,
     borderRadius: theme.radius.full,
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: theme.spacing.xs,
   },
 
   levelText: {
-    color: theme.colors.text,
     fontSize: theme.text.caption,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 
   durationContainer: {
@@ -152,12 +165,10 @@ const styles = StyleSheet.create({
   },
 
   duration: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.small,
   },
 
   description: {
-    color: theme.colors.text,
     fontSize: theme.text.body,
     lineHeight: 21,
     marginTop: theme.spacing.md,
@@ -171,7 +182,6 @@ const styles = StyleSheet.create({
   },
 
   tag: {
-    color: theme.colors.secondary,
     fontSize: theme.text.small,
   },
 
@@ -187,23 +197,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: theme.spacing.sm,
-    backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.full,
     paddingVertical: theme.spacing.sm,
     paddingHorizontal: theme.spacing.md,
   },
 
   continueText: {
-    color: theme.colors.text,
     fontSize: theme.text.small,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 
   courseIcon: {
     width: 42,
     height: 42,
     borderRadius: theme.radius.full,
-    backgroundColor: "#29203F",
     alignItems: "center",
     justifyContent: "center",
   },

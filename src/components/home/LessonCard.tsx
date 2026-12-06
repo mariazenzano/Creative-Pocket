@@ -6,6 +6,7 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
+import { useAppTheme } from "@/context/ThemeContext";
 import Heading from "../common/Heading";
 
 export type Lesson = {
@@ -23,6 +24,7 @@ type LessonCardProps = {
 
 export default function LessonCard({ lesson, onContinue }: LessonCardProps) {
   const [isPressed, setIsPressed] = useState(false);
+  const { colors } = useAppTheme();
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: withSpring(isPressed ? 0.96 : 1) }],
@@ -30,18 +32,24 @@ export default function LessonCard({ lesson, onContinue }: LessonCardProps) {
 
   return (
     <Animated.View
-      style={[styles.card, animatedStyle]}
+      style={[
+        styles.card,
+        { backgroundColor: colors.surfaceElevated },
+        animatedStyle,
+      ]}
       onTouchStart={() => setIsPressed(true)}
       onTouchEnd={() => setIsPressed(false)}
       onTouchCancel={() => setIsPressed(false)}
     >
       <View style={styles.content}>
         <View style={styles.information}>
-          <Heading level={3} style={styles.title}>
+          <Heading level={3} style={[styles.title, { color: colors.text }]}>
             {lesson.title}
           </Heading>
 
-          <Text style={styles.questions}>{lesson.questions} preguntas</Text>
+          <Text style={[styles.questions, { color: colors.textMuted }]}>
+            {lesson.questions} preguntas
+          </Text>
         </View>
 
         <View style={styles.progressContainer}>
@@ -49,27 +57,48 @@ export default function LessonCard({ lesson, onContinue }: LessonCardProps) {
             accessibilityRole="progressbar"
             accessibilityLabel={`Progreso de ${lesson.title}`}
             accessibilityValue={{ min: 0, max: 100, now: lesson.progress }}
-            style={styles.progressBackground}
+            style={[
+              styles.progressBackground,
+              { backgroundColor: colors.surfaceMuted },
+            ]}
           >
             <View
-              style={[styles.progressFill, { width: `${lesson.progress}%` }]}
+              style={[
+                styles.progressFill,
+                {
+                  width: `${lesson.progress}%`,
+                  backgroundColor: colors.highlight,
+                },
+              ]}
             />
           </View>
 
-          <Text style={styles.progressText}>{lesson.progress}%</Text>
+          <Text style={[styles.progressText, { color: colors.textMuted }]}>
+            {lesson.progress}%
+          </Text>
         </View>
 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Continuar ${lesson.title}`}
-          style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: colors.highlight },
+            pressed && styles.pressed,
+          ]}
           onPress={() => onContinue(lesson.id)}
         >
           <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
         </Pressable>
       </View>
 
-      <View style={styles.imageContainer} aria-hidden>
+      <View
+        style={[
+          styles.imageContainer,
+          { backgroundColor: colors.surfaceMuted },
+        ]}
+        aria-hidden
+      >
         <Text style={styles.imagePlaceholder}>{lesson.image}</Text>
       </View>
     </Animated.View>
@@ -81,7 +110,6 @@ const styles = StyleSheet.create({
     width: 300,
     minHeight: 190,
     borderRadius: 18,
-    backgroundColor: "#292929",
     padding: 15,
     flexDirection: "row",
     gap: 10,
@@ -98,13 +126,11 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#FFFFFF",
     fontSize: 17,
     fontWeight: "bold",
   },
 
   questions: {
-    color: "#BDBDBD",
     fontSize: 12,
   },
 
@@ -115,26 +141,22 @@ const styles = StyleSheet.create({
   progressBackground: {
     width: "100%",
     height: 6,
-    backgroundColor: "#555555",
     borderRadius: 10,
     overflow: "hidden",
   },
 
   progressFill: {
     height: "100%",
-    backgroundColor: "#6200EE",
     borderRadius: 10,
   },
 
   progressText: {
-    color: "#BDBDBD",
     fontSize: 12,
   },
 
   button: {
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#6200EE",
     borderRadius: 100,
     width: 64,
     height: 48,
@@ -147,7 +169,6 @@ const styles = StyleSheet.create({
   imageContainer: {
     width: 95,
     borderRadius: 12,
-    backgroundColor: "#414141",
     alignItems: "center",
     justifyContent: "center",
   },

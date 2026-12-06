@@ -1,9 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import type { MapNode as MapNodeData, MapNodeStatus } from "../../types/map";
-
 import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
+import type { MapNode as MapNodeData, MapNodeStatus } from "../../types/map";
 
 type MapNodeProps = {
   node: MapNodeData;
@@ -26,22 +26,25 @@ const nodeLabels = {
 } as const;
 
 export default function MapNode({ node, status, onPress }: MapNodeProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   const isLocked = status === "locked";
   const isCompleted = status === "completed";
 
   const isSpecial = node.type === "challenge" || node.type === "project";
 
   const iconColor = isLocked
-    ? theme.colors.textMuted
+    ? colors.textMuted
     : isCompleted
-      ? theme.colors.secondary
-      : theme.colors.primary;
+      ? colors.secondary
+      : colors.primary;
 
   const backgroundColor = isLocked
-    ? theme.colors.border
+    ? colors.border
     : isCompleted
-      ? theme.colors.secondarySoft
-      : theme.colors.primarySoft;
+      ? colors.secondarySoft
+      : colors.primarySoft;
 
   const handlePress = () => {
     if (!isLocked) {
@@ -118,16 +121,14 @@ export default function MapNode({ node, status, onPress }: MapNodeProps) {
               styles.specialBadge,
               {
                 backgroundColor:
-                  node.type === "project"
-                    ? theme.colors.secondary
-                    : theme.colors.primary,
+                  node.type === "project" ? colors.secondary : colors.primary,
               },
             ]}
           >
             <Ionicons
               name={node.type === "project" ? "trophy" : "star"}
               size={12}
-              color={theme.colors.text}
+              color={colors.text}
             />
           </View>
         )}
@@ -139,8 +140,8 @@ export default function MapNode({ node, status, onPress }: MapNodeProps) {
               styles.statusDot,
               {
                 backgroundColor: isCompleted
-                  ? theme.colors.secondary
-                  : theme.colors.primary,
+                  ? colors.secondary
+                  : colors.primary,
               },
             ]}
           />
@@ -150,128 +151,130 @@ export default function MapNode({ node, status, onPress }: MapNodeProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    paddingTop: theme.spacing.xl,
-    width: 125,
-    alignItems: "center",
-  },
-
-  labelContainer: {
-    minHeight: 48,
-    justifyContent: "flex-end",
-    alignItems: "center",
-    marginBottom: 10,
-  },
-
-  nodeTitle: {
-    color: theme.colors.text,
-    fontSize: 12,
-    fontWeight: "800",
-    textAlign: "center",
-    maxWidth: 120,
-  },
-
-  typeBadge: {
-    marginTop: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-
-  nodeType: {
-    color: theme.colors.textMuted,
-    fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 1,
-  },
-
-  nodeButton: {
-    width: 76,
-    height: 76,
-    justifyContent: "center",
-    alignItems: "center",
-    position: "relative",
-  },
-
-  nodeSurface: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    borderWidth: 4,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 9,
-    shadowColor: "#000000",
-    shadowOffset: {
-      width: 0,
-      height: 5,
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      paddingTop: theme.spacing.xl,
+      width: 125,
+      alignItems: "center",
     },
-    shadowOpacity: 0.24,
-    shadowRadius: 6,
-  },
 
-  nodeShadow: {
-    position: "absolute",
-    bottom: 1,
-    width: 65,
-    height: 65,
-    borderRadius: 33,
-    opacity: 0.3,
-  },
+    labelContainer: {
+      minHeight: 48,
+      justifyContent: "flex-end",
+      alignItems: "center",
+      marginBottom: 10,
+    },
 
-  iconContainer: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: theme.colors.card,
-    justifyContent: "center",
-    alignItems: "center",
-  },
+    nodeTitle: {
+      color: colors.text,
+      fontSize: 12,
+      fontWeight: "800",
+      textAlign: "center",
+      maxWidth: 120,
+    },
 
-  lightDot: {
-    position: "absolute",
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    top: 7,
-    right: 10,
-    opacity: 0.65,
-  },
+    typeBadge: {
+      marginTop: 4,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 8,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
 
-  specialBadge: {
-    position: "absolute",
-    top: -3,
-    left: -2,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 2,
-    borderColor: theme.colors.background,
-    elevation: 4,
-  },
+    nodeType: {
+      color: colors.textMuted,
+      fontSize: 9,
+      fontWeight: "800",
+      letterSpacing: 1,
+    },
 
-  statusDot: {
-    position: "absolute",
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    top: 2,
-    right: 3,
-    borderWidth: 2,
-    borderColor: theme.colors.background,
-  },
+    nodeButton: {
+      width: 76,
+      height: 76,
+      justifyContent: "center",
+      alignItems: "center",
+      position: "relative",
+    },
 
-  locked: {
-    opacity: 0.55,
-  },
+    nodeSurface: {
+      width: 68,
+      height: 68,
+      borderRadius: 34,
+      borderWidth: 4,
+      justifyContent: "center",
+      alignItems: "center",
+      elevation: 9,
+      shadowColor: "#000000",
+      shadowOffset: {
+        width: 0,
+        height: 5,
+      },
+      shadowOpacity: 0.24,
+      shadowRadius: 6,
+    },
 
-  pressed: {
-    transform: [{ scale: 0.92 }, { translateY: 3 }],
-  },
-});
+    nodeShadow: {
+      position: "absolute",
+      bottom: 1,
+      width: 65,
+      height: 65,
+      borderRadius: 33,
+      opacity: 0.3,
+    },
+
+    iconContainer: {
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      backgroundColor: colors.card,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+
+    lightDot: {
+      position: "absolute",
+      width: 5,
+      height: 5,
+      borderRadius: 3,
+      top: 7,
+      right: 10,
+      opacity: 0.65,
+    },
+
+    specialBadge: {
+      position: "absolute",
+      top: -3,
+      left: -2,
+      width: 26,
+      height: 26,
+      borderRadius: 13,
+      justifyContent: "center",
+      alignItems: "center",
+      borderWidth: 2,
+      borderColor: colors.background,
+      elevation: 4,
+    },
+
+    statusDot: {
+      position: "absolute",
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      top: 2,
+      right: 3,
+      borderWidth: 2,
+      borderColor: colors.background,
+    },
+
+    locked: {
+      opacity: 0.55,
+    },
+
+    pressed: {
+      transform: [{ scale: 0.92 }, { translateY: 3 }],
+    },
+  });
+}

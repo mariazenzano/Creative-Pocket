@@ -1,12 +1,12 @@
-import * as Notifications from "expo-notifications";
-import { Stack } from "expo-router";
-import { useEffect } from "react";
-import { Platform } from "react-native";
-
+import { ThemeProvider } from "@/context/ThemeContext";
 import {
   addDeviceNotifications,
   toNotificationItem,
 } from "@/notifications/notificationStore";
+import * as Notifications from "expo-notifications";
+import { Stack } from "expo-router";
+import { useEffect } from "react";
+import { Platform } from "react-native";
 
 export default function RootLayout() {
   useEffect(() => {
@@ -36,12 +36,14 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="IntroScreen" />
-      <Stack.Screen name="Login" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="(tabs)" />
-    </Stack>
+    <ThemeProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="IntroScreen" />
+        <Stack.Screen name="Login" />
+        <Stack.Screen name="onboarding" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    </ThemeProvider>
   );
 }

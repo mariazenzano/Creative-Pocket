@@ -1,7 +1,7 @@
 import { useWindowDimensions, View } from "react-native";
-import Svg, { Circle, Path } from "react-native-svg";
+import Svg, { Circle, G, Path } from "react-native-svg";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 import type { MapNode, Region, RegionId } from "../../types/map";
 
 import Island from "./Island";
@@ -34,8 +34,26 @@ export default function WorldMap({
   onRegionPress,
 }: WorldMapProps) {
   const { width } = useWindowDimensions();
+  const { colors, isDark } = useAppTheme();
 
   const mapWidth = width;
+
+  // Bridge colors adapt to the active theme.
+  const bridgeColors = isDark
+    ? {
+        base: "#493A78",
+        edge: "#927ED0",
+        surface: "#C5B9F0",
+        plank: "#7865AE",
+        shadowOpacity: 0.22,
+      }
+    : {
+        base: "#B9A9D2",
+        edge: "#D5C7E8",
+        surface: "#EEE7F7",
+        plank: "#B5A4D1",
+        shadowOpacity: 0.1,
+      };
 
   // Calculate island positions.
   const regionPoints: MapPoint[] = regions.map((region) => {
@@ -92,7 +110,7 @@ export default function WorldMap({
             stroke="#000000"
             strokeWidth={29}
             strokeLinecap="round"
-            opacity={0.22}
+            opacity={bridgeColors.shadowOpacity}
             fill="none"
           />
         ))}
@@ -102,7 +120,7 @@ export default function WorldMap({
           <Path
             key={`base-${route.id}`}
             d={route.path}
-            stroke="#493A78"
+            stroke={bridgeColors.base}
             strokeWidth={25}
             strokeLinecap="round"
             fill="none"
@@ -114,7 +132,7 @@ export default function WorldMap({
           <Path
             key={`edge-${route.id}`}
             d={route.path}
-            stroke="#927ED0"
+            stroke={bridgeColors.edge}
             strokeWidth={21}
             strokeLinecap="round"
             fill="none"
@@ -126,7 +144,7 @@ export default function WorldMap({
           <Path
             key={`surface-${route.id}`}
             d={route.path}
-            stroke="#C5B9F0"
+            stroke={bridgeColors.surface}
             strokeWidth={15}
             strokeLinecap="round"
             fill="none"
@@ -138,7 +156,7 @@ export default function WorldMap({
           <Path
             key={`light-${route.id}`}
             d={route.path}
-            stroke={theme.colors.primarySoft}
+            stroke={colors.primarySoft}
             strokeWidth={5}
             strokeLinecap="round"
             opacity={0.9}
@@ -152,7 +170,7 @@ export default function WorldMap({
             <Path
               key={`plank-${route.id}-${index}`}
               d={plank}
-              stroke="#7865AE"
+              stroke={bridgeColors.plank}
               strokeWidth={2}
               strokeLinecap="round"
               opacity={0.75}
@@ -168,6 +186,8 @@ export default function WorldMap({
               key={`glimmer-${route.id}-${index}`}
               x={light.x}
               y={light.y}
+              color={colors.primarySoft}
+              centerColor={colors.card}
             />
           )),
         )}
@@ -216,18 +236,22 @@ export default function WorldMap({
   );
 }
 
-function Glimmer({ x, y }: { x: number; y: number }) {
+function Glimmer({
+  x,
+  y,
+  color,
+  centerColor,
+}: {
+  x: number;
+  y: number;
+  color: string;
+  centerColor: string;
+}) {
   return (
-    <>
-      <Circle
-        cx={x}
-        cy={y}
-        r={5}
-        fill={theme.colors.primarySoft}
-        opacity={0.2}
-      />
+    <G>
+      <Circle cx={x} cy={y} r={5} fill={color} opacity={0.2} />
 
-      <Circle cx={x} cy={y} r={2} fill="#FFFFFF" opacity={0.9} />
-    </>
+      <Circle cx={x} cy={y} r={2} fill={centerColor} opacity={0.9} />
+    </G>
   );
 }

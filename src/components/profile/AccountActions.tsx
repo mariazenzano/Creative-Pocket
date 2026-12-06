@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 
 type AccountActionsProps = {
   onLogout: () => void;
@@ -12,6 +12,9 @@ export default function AccountActions({
   onLogout,
   onChangeAccount,
 }: AccountActionsProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
       <Pressable
@@ -19,11 +22,7 @@ export default function AccountActions({
         onPress={onLogout}
         accessibilityRole="button"
       >
-        <Ionicons
-          name="log-out-outline"
-          size={20}
-          color={theme.colors.primarySoft}
-        />
+        <Ionicons name="log-out-outline" size={20} color={colors.primarySoft} />
 
         <Text style={styles.buttonText}>Cerrar sesión</Text>
       </Pressable>
@@ -36,7 +35,7 @@ export default function AccountActions({
         <Ionicons
           name="person-circle-outline"
           size={20}
-          color={theme.colors.primarySoft}
+          color={colors.primarySoft}
         />
 
         <Text style={styles.buttonText}>Cambiar de cuenta</Text>
@@ -45,28 +44,30 @@ export default function AccountActions({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    gap: 12,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      width: "100%",
+      gap: 12,
+    },
 
-  button: {
-    width: "100%",
-    minHeight: 52,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-  },
+    button: {
+      width: "100%",
+      minHeight: 52,
+      borderRadius: 18,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+    },
 
-  buttonText: {
-    color: theme.colors.text,
-    fontSize: 13,
-    fontWeight: "600",
-  },
-});
+    buttonText: {
+      color: colors.text,
+      fontSize: 13,
+      fontWeight: "600",
+    },
+  });
+}

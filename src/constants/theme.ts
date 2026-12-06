@@ -1,24 +1,19 @@
-import { colors } from "./colors";
 export const theme = {
-  colors,
-  // Spacing: select a frame with auto layout → Design panel → Auto layout → Gap and Padding.
-  // No auto layout? Select an element, hold Alt (Option on Mac) and hover another one to see the distance.
   spacing: {
-    xs: 4, // smallest gap: an icon and its text
-    sm: 8, // gap between lines inside a card
-    md: 16, // gap between items in a row
-    lg: 24, // gap between blocks of the screen
+    xs: 4,
+    sm: 8,
+    md: 16,
+    lg: 24,
     xl: 32,
-    xxl: 40, // biggest gap: padding of the whole screen
+    xxl: 40,
   },
-  // Radius: select a box or button → Design panel → Corner radius.
   radius: {
-    sm: 8, // chips and small buttons
-    md: 12, // buttons and inputs
+    sm: 8,
+    md: 12,
     lg: 16,
     max1: 30,
-    max2: 40, // cards
-    full: 999, // circles and pills: leave it as is
+    max2: 40,
+    full: 999,
   },
   sizes: {
     touchTarget: 44,
@@ -37,15 +32,14 @@ export const theme = {
     podiumSecond: 112,
     podiumThird: 98,
   },
-  // Text sizes: select a text → Design panel → Typography → Font size.
   text: {
-    display: 32, // biggest text: a big number or hero title
-    title: 24, // screen title
-    subtitle: 20, // section title
-    heading: 16, // card title
-    body: 14, // normal text
-    small: 12, // secondary text
+    display: 32,
+    title: 24,
+    subtitle: 20,
+    heading: 16,
+    body: 14,
+    small: 12,
     caption: 10,
-    mini: 6, // smallest text: tags and hints
+    mini: 6,
   },
 };

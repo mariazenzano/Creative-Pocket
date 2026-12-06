@@ -1,16 +1,22 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 
+import { useAppTheme } from "@/context/ThemeContext";
+
 type GreetingSectionProps = {
   name: string;
 };
 
 export default function GreetingSection({ name }: GreetingSectionProps) {
-  return (
-    <View style={styles.container}>
-      <View style={styles.textContainer}>
-        <Text style={styles.greeting}>¡Hola, {name}!</Text>
+  const { colors } = useAppTheme();
 
-        <Text style={styles.description}>
+  return (
+    <View style={[styles.container, { borderBottomColor: colors.border }]}>
+      <View style={styles.textContainer}>
+        <Text style={[styles.greeting, { color: colors.text }]}>
+          ¡Hola, {name}!
+        </Text>
+
+        <Text style={[styles.description, { color: colors.textMuted }]}>
           Tus 3 retos diarios ya están listos.
         </Text>
       </View>
@@ -33,7 +39,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingBottom: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "#FFFFFF",
   },
 
   textContainer: {
@@ -42,13 +47,11 @@ const styles = StyleSheet.create({
   },
 
   greeting: {
-    color: "#FFFFFF",
     fontSize: 25,
     fontWeight: "bold",
   },
 
   description: {
-    color: "#BDBDBD",
     fontSize: 14,
   },
 

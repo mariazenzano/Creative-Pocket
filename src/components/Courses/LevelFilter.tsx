@@ -1,5 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { theme } from "../../constants/theme";
+
+import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 
 export type CourseLevel = "all" | "easy" | "intermediate" | "advanced";
 
@@ -7,7 +9,8 @@ type LevelFilterProps = {
   activeLevel: CourseLevel;
   onLevelChange: (level: CourseLevel) => void;
 };
-//* colección de los elementos que usare  */
+
+// Colección de niveles disponibles.
 const levels: { id: CourseLevel; label: string }[] = [
   { id: "all", label: "Todos" },
   { id: "easy", label: "Fácil" },
@@ -19,6 +22,8 @@ export default function LevelFilter({
   activeLevel,
   onLevelChange,
 }: LevelFilterProps) {
+  const { colors } = useAppTheme();
+
   return (
     <View style={styles.container}>
       {levels.map((level) => {
@@ -27,11 +32,22 @@ export default function LevelFilter({
         return (
           <Pressable
             key={level.id}
-            style={[styles.filter, isActive && styles.activeFilter]}
+            style={[
+              styles.filter,
+              {
+                borderColor: isActive ? colors.secondary : colors.border,
+                backgroundColor: isActive ? colors.secondary : "transparent",
+              },
+            ]}
             onPress={() => onLevelChange(level.id)}
           >
             <Text
-              style={[styles.filterText, isActive && styles.activeFilterText]}
+              style={[
+                styles.filterText,
+                {
+                  color: isActive ? colors.background : colors.textMuted,
+                },
+              ]}
             >
               {level.label}
             </Text>
@@ -58,21 +74,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     borderRadius: theme.radius.full,
     borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-
-  activeFilter: {
-    backgroundColor: theme.colors.secondary,
-    borderColor: theme.colors.secondary,
   },
 
   filterText: {
-    color: theme.colors.textMuted,
     fontSize: theme.text.caption,
     fontWeight: "600",
-  },
-
-  activeFilterText: {
-    color: theme.colors.background,
   },
 });

@@ -6,8 +6,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import Animated, { FadeInDown } from "react-native-reanimated";
 
-import { colors } from "@/constants/colors";
 import { theme } from "@/constants/theme";
+import { useAppTheme } from "@/context/ThemeContext";
 import { getWeeklyLearningMinutes } from "@/storage/learningTime";
 import { getCompletedNodeIds } from "@/storage/mapProgress";
 import { loadUser } from "@/storage/user";
@@ -31,6 +31,7 @@ import GreetingSection from "../../components/home/GreetingSection";
 
 export default function Index() {
   const router = useRouter();
+  const { colors } = useAppTheme();
 
   const [userName, setUserName] = useState("creativo");
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
@@ -147,7 +148,9 @@ export default function Index() {
         />
       </Head>
 
-      <SafeAreaView style={styles.screen}>
+      <SafeAreaView
+        style={[styles.screen, { backgroundColor: colors.background }]}
+      >
         <Heading level={1} style={styles.srOnly}>
           Inicio de Creative Pocket
         </Heading>
@@ -199,7 +202,6 @@ export default function Index() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colors.background,
   },
 
   content: {

@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { theme } from "../../constants/theme";
+import { useAppTheme } from "../../context/ThemeContext";
 
 type MapHeaderProps = {
   completedCount: number;
@@ -14,6 +15,8 @@ export default function MapHeader({
   totalCount,
 }: MapHeaderProps) {
   const router = useRouter();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
   // Calculamos el porcentaje de progreso
   const progress =
@@ -33,7 +36,7 @@ export default function MapHeader({
             }
           }}
         >
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text} />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
         <Text style={styles.title}>Mapa de aprendizaje</Text>
@@ -55,65 +58,67 @@ export default function MapHeader({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: theme.spacing.md,
-    paddingTop: theme.spacing.md,
-    paddingBottom: theme.spacing.lg,
-  },
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+  return StyleSheet.create({
+    container: {
+      paddingHorizontal: theme.spacing.md,
+      paddingTop: theme.spacing.md,
+      paddingBottom: theme.spacing.lg,
+    },
 
-  topRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.spacing.md,
-  },
+    topRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing.md,
+    },
 
-  backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.card,
-    justifyContent: "center",
-    alignItems: "center",
-  },
+    backButton: {
+      width: 42,
+      height: 42,
+      borderRadius: theme.radius.full,
+      backgroundColor: colors.card,
+      justifyContent: "center",
+      alignItems: "center",
+    },
 
-  title: {
-    color: theme.colors.text,
-    fontSize: theme.text.title,
-    fontWeight: "bold",
-  },
+    title: {
+      color: colors.text,
+      fontSize: theme.text.title,
+      fontWeight: "bold",
+    },
 
-  progressContainer: {
-    marginTop: theme.spacing.lg,
-  },
+    progressContainer: {
+      marginTop: theme.spacing.lg,
+    },
 
-  progressInfo: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: theme.spacing.sm,
-  },
+    progressInfo: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginBottom: theme.spacing.sm,
+    },
 
-  progressLabel: {
-    color: theme.colors.textMuted,
-    fontSize: theme.text.body,
-  },
+    progressLabel: {
+      color: colors.textMuted,
+      fontSize: theme.text.body,
+    },
 
-  progressPercentage: {
-    color: theme.colors.secondary,
-    fontSize: theme.text.body,
-    fontWeight: "bold",
-  },
+    progressPercentage: {
+      color: colors.secondary,
+      fontSize: theme.text.body,
+      fontWeight: "bold",
+    },
 
-  progressBackground: {
-    height: 8,
-    borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.border,
-    overflow: "hidden",
-  },
+    progressBackground: {
+      height: 8,
+      borderRadius: theme.radius.full,
+      backgroundColor: colors.border,
+      overflow: "hidden",
+    },
 
-  progressFill: {
-    height: "100%",
-    borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.secondary,
-  },
-});
+    progressFill: {
+      height: "100%",
+      borderRadius: theme.radius.full,
+      backgroundColor: colors.secondary,
+    },
+  });
+}
