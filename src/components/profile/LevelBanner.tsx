@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 
 type LevelBannerProps = {
@@ -61,6 +62,8 @@ export default function LevelBanner({
         style={styles.rankingButton}
         onPress={onRankingPress}
         accessibilityRole="button"
+        accessibilityLabel="Ver ranking"
+        hitSlop={touchSlop(48, 35)}
       >
         <Ionicons name="podium-outline" size={17} color={colors.text} />
 
@@ -92,7 +95,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     label: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "700",
       letterSpacing: 1.5,
     },
@@ -123,7 +126,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     progressLabel: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
       flexShrink: 1,
     },
 

@@ -24,7 +24,7 @@ export default function CourseTabs({
   const { colors } = useAppTheme();
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} accessibilityRole="tablist">
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
 
@@ -39,6 +39,9 @@ export default function CourseTabs({
               },
             ]}
             onPress={() => onTabChange(tab.id)}
+            accessibilityRole="tab"
+            accessibilityLabel={tab.label}
+            accessibilityState={{ selected: isActive }}
           >
             <Text
               style={[

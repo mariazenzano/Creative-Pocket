@@ -29,6 +29,7 @@ export default function RankingPeriodTabs({ selected, onSelect }: Props) {
           <Pressable
             key={option.id}
             accessibilityRole="tab"
+            accessibilityLabel={`Ranking ${option.label}`}
             accessibilityState={{ selected: isSelected }}
             onPress={() => onSelect(option.id)}
             style={({ pressed }) => [

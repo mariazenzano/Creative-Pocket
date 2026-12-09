@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
 
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 import type { MapNode } from "../../types/map";
 import { getActivityLabel } from "./ActivityLogic";
@@ -17,7 +18,13 @@ export function ActivityEmptyView({ activity, onBack }: EmptyProps) {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <Pressable style={styles.backButton} onPress={onBack}>
+        <Pressable
+          style={styles.backButton}
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Regresar"
+          hitSlop={touchSlop(44)}
+        >
           <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
@@ -77,6 +84,8 @@ export function ActivityErrorView({ onBack }: ErrorProps) {
       <Pressable
         style={[styles.button, { backgroundColor: colors.primary }]}
         onPress={onBack}
+        accessibilityRole="button"
+        accessibilityLabel="Volver"
       >
         <Text style={[styles.buttonText, { color: colors.text }]}>Volver</Text>
       </Pressable>

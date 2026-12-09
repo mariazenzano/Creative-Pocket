@@ -11,6 +11,7 @@ import {
 
 import { createPracticeAreaStyles } from "../../components/practices/PracticeAreaStyles";
 import { palette } from "../../constants/colors";
+import { touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 import { mapNodes } from "../../data/mapNodes";
 import { regions } from "../../data/regions";
@@ -92,7 +93,12 @@ export default function PracticeAreaScreen() {
       <View style={styles.centered}>
         <Text style={styles.title}>Área no encontrada</Text>
 
-        <Pressable onPress={() => router.back()}>
+        <Pressable
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Volver"
+          hitSlop={touchSlop(48, 18)}
+        >
           <Text style={styles.backText}>Volver</Text>
         </Pressable>
       </View>
@@ -114,7 +120,13 @@ export default function PracticeAreaScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <Pressable style={styles.backButton} onPress={() => router.back()}>
+      <Pressable
+        style={styles.backButton}
+        onPress={() => router.back()}
+        accessibilityRole="button"
+        accessibilityLabel="Volver a prácticas"
+        hitSlop={touchSlop(48, 22)}
+      >
         <Ionicons name="arrow-back" size={22} color={colors.text} />
         <Text style={styles.backText}>Volver a prácticas</Text>
       </Pressable>
@@ -229,6 +241,11 @@ export default function PracticeAreaScreen() {
                 <Pressable
                   style={styles.practiceButton}
                   onPress={() => handlePracticePress(node.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${
+                    isCompleted ? "Repetir práctica" : "Comenzar práctica"
+                  }: ${node.title}`}
+                  hitSlop={touchSlop(48, 43)}
                 >
                   <Text style={styles.practiceButtonText}>
                     {isCompleted ? "Repetir práctica" : "Comenzar práctica"}

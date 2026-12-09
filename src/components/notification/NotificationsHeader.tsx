@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 type Props = {
@@ -16,6 +17,7 @@ export default function NotificationsHeader({ onBack }: Props) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Volver"
+        hitSlop={touchSlop(34)}
         onPress={onBack}
         style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
       >

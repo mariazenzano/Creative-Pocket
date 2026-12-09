@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { theme, touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 import type { MapNode as MapNodeData, MapNodeStatus } from "../../types/map";
 
@@ -63,7 +63,13 @@ export default function ChallengeCard({
       <View style={styles.overlay}>
         <View style={styles.card}>
           {/* Botón para cerrar */}
-          <Pressable style={styles.closeButton} onPress={onClose}>
+          <Pressable
+            style={styles.closeButton}
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="Cerrar"
+            hitSlop={touchSlop(32)}
+          >
             <Ionicons name="close" size={24} color={colors.text} />
           </Pressable>
 
@@ -94,6 +100,10 @@ export default function ChallengeCard({
           <Pressable
             style={styles.startButton}
             onPress={() => onStart(node.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`${
+              isCompleted ? "Volver a practicar" : "Comenzar actividad"
+            }: ${node.title}`}
           >
             <Text style={styles.startButtonText}>
               {isCompleted ? "Volver a practicar" : "Comenzar actividad"}

@@ -186,7 +186,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     nodeType: {
       color: colors.textMuted,
-      fontSize: 9,
+      fontSize: 12,
       fontWeight: "800",
       letterSpacing: 1,
     },

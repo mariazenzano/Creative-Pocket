@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import { palette } from "../../constants/colors";
+import { touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 import { practiceContents } from "../../data/practiceContent";
 import { savePracticeResult } from "../../storage/practiceProgress";
@@ -127,7 +128,12 @@ export default function PracticeScreen() {
 
         <Text style={styles.title}>Reto no encontrado</Text>
 
-        <Pressable style={styles.primaryButton} onPress={() => router.back()}>
+        <Pressable
+          style={styles.primaryButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Volver"
+        >
           <Text style={styles.primaryButtonText}>Volver</Text>
         </Pressable>
       </View>
@@ -153,7 +159,12 @@ export default function PracticeScreen() {
       <View style={styles.centered}>
         <Text style={styles.title}>No hay preguntas disponibles</Text>
 
-        <Pressable onPress={() => router.back()}>
+        <Pressable
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Volver"
+          hitSlop={touchSlop(48, 18)}
+        >
           <Text style={styles.backText}>Volver</Text>
         </Pressable>
       </View>
@@ -166,7 +177,13 @@ export default function PracticeScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <Pressable style={styles.backButton} onPress={() => router.back()}>
+      <Pressable
+        style={styles.backButton}
+        onPress={() => router.back()}
+        accessibilityRole="button"
+        accessibilityLabel="Salir del reto"
+        hitSlop={touchSlop(48, 24)}
+      >
         <Ionicons name="close" size={24} color={colors.text} />
         <Text style={styles.backText}>Salir del reto</Text>
       </Pressable>
@@ -213,6 +230,14 @@ export default function PracticeScreen() {
               key={option.id}
               disabled={selectedOptionId !== null}
               onPress={() => handleSelectOption(option.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`Opción ${option.id.toUpperCase()}: ${option.label}${
+                isSelected ? (isCorrect ? ", correcta" : ", incorrecta") : ""
+              }`}
+              accessibilityState={{
+                disabled: selectedOptionId !== null,
+                selected: isSelected,
+              }}
               style={[
                 styles.optionButton,
                 isSelected && isCorrect && styles.correctOption,
@@ -256,6 +281,15 @@ export default function PracticeScreen() {
         ]}
         disabled={selectedOptionId === null || isSaving}
         onPress={handleNextQuestion}
+        accessibilityRole="button"
+        accessibilityLabel={
+          isSaving
+            ? "Guardando"
+            : currentQuestionIndex === totalQuestions - 1
+              ? "Finalizar reto"
+              : "Siguiente pregunta"
+        }
+        accessibilityState={{ disabled: selectedOptionId === null || isSaving }}
       >
         {isSaving ? (
           <ActivityIndicator color={palette.primary[500]} />

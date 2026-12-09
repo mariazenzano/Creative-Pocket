@@ -166,7 +166,7 @@ export function createIslandStyles(colors: AppColors) {
     },
 
     statusText: {
-      fontSize: 9,
+      fontSize: 12,
       fontWeight: "800",
       textTransform: "uppercase",
       letterSpacing: 0.8,
@@ -196,7 +196,7 @@ export function createIslandStyles(colors: AppColors) {
 
     progressText: {
       color: colors.textMuted,
-      fontSize: 10,
+      fontSize: 12,
       fontWeight: "700",
     },
   });

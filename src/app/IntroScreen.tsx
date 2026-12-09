@@ -106,6 +106,10 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   pressable: {
+    // El contenedor recorta (overflow hidden), así que el área táctil
+    // mínima se asegura con la altura y no con hitSlop
+    minHeight: 48,
+    justifyContent: "center",
     paddingVertical: 12,
     paddingHorizontal: 32,
   },

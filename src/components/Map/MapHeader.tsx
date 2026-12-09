@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "../../constants/theme";
+import { theme, touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 
 type MapHeaderProps = {
@@ -28,6 +28,9 @@ export default function MapHeader({
       <View style={styles.topRow}>
         <Pressable
           style={styles.backButton}
+          accessibilityRole="button"
+          accessibilityLabel="Regresar"
+          hitSlop={touchSlop(42)}
           onPress={() => {
             if (router.canGoBack()) {
               router.back();

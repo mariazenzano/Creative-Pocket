@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "@/constants/theme";
+import { theme, touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 type Props = {
@@ -27,7 +27,9 @@ export default function ActivityCard({ titulo, icono }: Props) {
         onPress={() => setMarcado(!marcado)}
         style={[styles.checkbox, marcado && styles.checkboxMarcado]}
         accessibilityRole="checkbox"
+        accessibilityLabel={titulo}
         accessibilityState={{ checked: marcado }}
+        hitSlop={touchSlop(20)}
       >
         {marcado && <Text style={styles.check}>✓</Text>}
       </Pressable>

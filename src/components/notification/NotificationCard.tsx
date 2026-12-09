@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { palette, type AppColors } from "@/constants/colors";
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 import type { NotificationItem } from "./types";
@@ -36,7 +37,7 @@ export default function NotificationCard({ notification, onDelete }: Props) {
         accessibilityRole="button"
         accessibilityLabel={`Borrar notificación: ${notification.title}`}
         onPress={() => onDelete(notification.id)}
-        hitSlop={8}
+        hitSlop={touchSlop(30, 34)}
         style={({ pressed }) => [
           styles.deleteButton,
           pressed && styles.pressed,
@@ -83,11 +84,11 @@ function createStyles(colors: AppColors) {
     },
     time: {
       color: colors.textMuted,
-      fontSize: 10,
+      fontSize: 12,
     },
     message: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
       lineHeight: 15,
     },
     deleteButton: {

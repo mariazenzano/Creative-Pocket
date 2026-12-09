@@ -16,7 +16,8 @@ export const theme = {
     full: 999,
   },
   sizes: {
-    touchTarget: 44,
+    // Área táctil mínima recomendada (48 dp) para botones y controles
+    touchTarget: 48,
     iconTiny: 12,
     iconSmall: 24,
     iconMedium: 28,
@@ -38,8 +39,23 @@ export const theme = {
     subtitle: 20,
     heading: 16,
     body: 14,
+    // Ningún texto debe medir menos de 12 para que siga siendo legible
     small: 12,
-    caption: 10,
-    mini: 6,
+    caption: 12,
+    mini: 12,
   },
 };
+
+// Calcula el hitSlop necesario para que un control pequeño alcance el área
+// táctil mínima sin cambiar su tamaño visual.
+export function touchSlop(width: number, height: number = width) {
+  const horizontal = Math.max(0, Math.ceil((theme.sizes.touchTarget - width) / 2));
+  const vertical = Math.max(0, Math.ceil((theme.sizes.touchTarget - height) / 2));
+
+  return {
+    top: vertical,
+    bottom: vertical,
+    left: horizontal,
+    right: horizontal,
+  };
+}

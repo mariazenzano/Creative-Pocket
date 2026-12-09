@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Animated, Pressable, ScrollView, Text, View } from "react-native";
 
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 import type { ActivityStep } from "../../types/activity";
 import type { MapNode } from "../../types/map";
@@ -61,6 +62,7 @@ export function ActivityLessonView({
             accessibilityRole="button"
             accessibilityLabel="Volver"
             accessibilityHint="Regresa a la pantalla anterior"
+            hitSlop={touchSlop(44)}
           >
             <Ionicons
               name="arrow-back"

@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { touchSlop } from "../../constants/theme";
 import { useAppTheme } from "../../context/ThemeContext";
 import BackButton from "../common/BackButton";
 
@@ -51,6 +52,7 @@ export default function ProfileHeader({
         onPress={onCopyId}
         accessibilityRole="button"
         accessibilityLabel="Copiar ID de usuario"
+        hitSlop={touchSlop(48, 31)}
       >
         <Text style={styles.copyText}>Copiar</Text>
 
@@ -109,7 +111,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     userId: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
     },
 
     copyButton: {
@@ -127,7 +129,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     copyText: {
       color: colors.text,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "600",
     },
   });

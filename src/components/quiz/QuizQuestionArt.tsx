@@ -152,7 +152,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       fontWeight: "800",
     },
     sampleCaption: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "700",
       textAlign: "center",
     },
@@ -187,12 +187,12 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     },
     subheadingSample: {
       color: colors.text,
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: "700",
     },
     bodySample: {
       color: colors.textMuted,
-      fontSize: 10,
+      fontSize: 12,
     },
   });
 }

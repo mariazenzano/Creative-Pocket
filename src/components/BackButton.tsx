@@ -15,6 +15,8 @@ export default function BackButton({ onPress }: Props) {
     <View style={styles.contenedor}>
       <Pressable
         onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel="Regresar"
         style={({ pressed }) => [styles.flecha, pressed && styles.pressed]}
       >
         <LuCircleArrowLeft size={45} color={colors.primary} />

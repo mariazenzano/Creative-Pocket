@@ -1,6 +1,24 @@
 # Changelog
 
 Historial de cambios de Creative Pocket.
+
+## [1.5.1] - 2026-12-08
+
+### Accesibilidad
+
+- El área táctil mínima (`theme.sizes.touchTarget`) pasa de 44 a 48 dp.
+- Los controles pequeños (botones de regresar, cerrar, borrar, copiar, filtros y casillas) alcanzan 48 dp mediante `hitSlop`, sin cambiar su tamaño visual.
+- Ningún texto mide menos de 12: los tokens `text.caption` y `text.mini` pasan a 12, y se ajustan los textos de 9 a 11 px en `NotificationCard`, `MetricCard`, `LevelBanner`, `MapNode`, islas del mapa, perfil, ajustes e ilustraciones del quiz.
+- Todos los botones y controles tienen `accessibilityRole` y `accessibilityLabel` para lectores de pantalla como TalkBack; las pestañas, filtros, opciones y casillas anuncian además si están seleccionados o desactivados.
+
+### Versión
+
+PATCH: mejora la accesibilidad de lo que ya existía sin agregar funciones nuevas ni cambiar el uso de la app.
+
+### Issue
+
+- [#93 - Accesibilidad: áreas táctiles y tamaños de letra](https://github.com/mariazenzano/Creative-Pocket/issues/93)
+
 ## [1.4.0] - 2026-12-06
 
 ### Added
