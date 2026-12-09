@@ -69,9 +69,14 @@ PATCH: mejora la accesibilidad de lo que ya existía sin agregar funciones nueva
 
 MINOR: agrega una función nueva (el recorrido de bienvenida) sin romper ni cambiar el uso de las funciones existentes.
 
-### Issue
+### Fixed
+- Corrección de la distribución y estructura del contenido de la pantalla de onboarding.
+- Mejora del desplazamiento vertical para adaptar el contenido a diferentes tamaños de pantalla.
+- Reorganización de la posición del botón de retroceso y del pie de pantalla.
+- Ajuste del ancho del contenedor de tarjetas de actividades para mejorar su distribución.
 
-- [#92 - Conectar y completar el onboarding](https://github.com/mariazenzano/Creative-Pocket/issues/92)
+### Issue
+[#92 - Ajustes en la pantalla de onboarding](https://github.com/mariazenzano/Creative-Pocket/issues/92)
 
 ## [1.4.0] - 2026-12-06
 
