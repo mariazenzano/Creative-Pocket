@@ -16,6 +16,7 @@ export default function SocialButton({ label, onPress, icon }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,

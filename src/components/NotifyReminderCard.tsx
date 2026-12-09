@@ -93,6 +93,7 @@ export default function NotifyReminderCard() {
             value
             onValueChange={handleReminderToggle}
             disabled={busy}
+            accessibilityRole="switch"
             accessibilityLabel="Apagar recordatorio diario"
             trackColor={{
               false: colors.surfaceMuted,
@@ -130,6 +131,8 @@ export default function NotifyReminderCard() {
             onPress={handleRequestPermission}
             disabled={busy}
             accessibilityRole="button"
+            accessibilityLabel={busy ? "Solicitando permiso" : "Avísame"}
+            accessibilityState={{ disabled: busy }}
           >
             <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
               {busy ? "Solicitando permiso..." : "Avísame"}
@@ -205,6 +208,8 @@ export default function NotifyReminderCard() {
             onPress={handleSaveReminder}
             disabled={!isTimeValid || busy}
             accessibilityRole="button"
+            accessibilityLabel={busy ? "Guardando" : "Guardar recordatorio"}
+            accessibilityState={{ disabled: !isTimeValid || busy }}
           >
             <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
               {busy ? "Guardando..." : "Guardar recordatorio"}
@@ -227,6 +232,10 @@ export default function NotifyReminderCard() {
             onPress={handleTestNotification}
             disabled={busy || Boolean(testMessage)}
             accessibilityRole="button"
+            accessibilityLabel={
+              busy ? "Preparando prueba" : "Probar aviso en 10 segundos"
+            }
+            accessibilityState={{ disabled: busy || Boolean(testMessage) }}
           >
             <Text style={[styles.testButtonText, { color: colors.text }]}>
               {busy ? "Preparando prueba..." : "Probar aviso en 10 segundos"}

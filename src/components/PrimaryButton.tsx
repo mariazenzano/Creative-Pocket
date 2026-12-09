@@ -14,6 +14,7 @@ export default function PrimaryButton({ label, onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,

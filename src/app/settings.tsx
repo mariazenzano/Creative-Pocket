@@ -106,7 +106,9 @@ export default function SettingsScreen() {
                   ]}
                   onPress={() => handleThemeChange(option.value)}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: isSelected }}
+                  accessibilityLabel={`Apariencia: ${option.label}`}
+                  accessibilityHint={option.description}
+                  accessibilityState={{ checked: isSelected }}
                 >
                   <View style={styles.optionIcon}>
                     <Ionicons
@@ -141,6 +143,8 @@ export default function SettingsScreen() {
             style={styles.actionCard}
             onPress={() => setReminderVisible(true)}
             accessibilityRole="button"
+            accessibilityLabel="Recordatorios"
+            accessibilityHint="Configura tus avisos de aprendizaje"
           >
             <View style={styles.optionIcon}>
               <Ionicons
@@ -171,7 +175,9 @@ export default function SettingsScreen() {
           <Pressable
             style={styles.actionCard}
             onPress={() => openExternalPage(PRIVACY_URL)}
-            accessibilityRole="button"
+            accessibilityRole="link"
+            accessibilityLabel="Política de privacidad"
+            accessibilityHint="Se abre en el navegador"
           >
             <View style={styles.optionIcon}>
               <Ionicons
@@ -194,7 +200,9 @@ export default function SettingsScreen() {
           <Pressable
             style={styles.actionCard}
             onPress={() => openExternalPage(DELETE_ACCOUNT_URL)}
-            accessibilityRole="button"
+            accessibilityRole="link"
+            accessibilityLabel="Eliminar mi cuenta"
+            accessibilityHint="Se abre en el navegador la información para solicitar la eliminación"
           >
             <View style={styles.optionIcon}>
               <Ionicons
@@ -254,7 +262,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     },
     sectionTitle: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "700",
       letterSpacing: 1,
     },
@@ -306,7 +314,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     },
     optionDescription: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
     },
     deleteText: {
       color: colors.error,

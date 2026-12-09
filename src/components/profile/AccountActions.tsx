@@ -24,6 +24,7 @@ export default function AccountActions({
         style={styles.button}
         onPress={onSettings}
         accessibilityRole="button"
+        accessibilityLabel="Ajustes"
       >
         <Ionicons
           name="settings-outline"
@@ -37,6 +38,7 @@ export default function AccountActions({
         style={styles.button}
         onPress={onLogout}
         accessibilityRole="button"
+        accessibilityLabel="Cerrar sesión"
       >
         <Ionicons name="log-out-outline" size={20} color={colors.primarySoft} />
         <Text style={styles.buttonText}>Cerrar sesión</Text>
@@ -46,6 +48,7 @@ export default function AccountActions({
         style={styles.button}
         onPress={onChangeAccount}
         accessibilityRole="button"
+        accessibilityLabel="Cambiar de cuenta"
       >
         <Ionicons
           name="person-circle-outline"

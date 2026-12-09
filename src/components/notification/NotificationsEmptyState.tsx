@@ -42,7 +42,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     },
     speechText: {
       color: colors.text,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "600",
     },
   });

@@ -82,11 +82,21 @@ export default function PracticeResultView({
         </Text>
       </View>
 
-      <Pressable style={styles.primaryButton} onPress={onBack}>
+      <Pressable
+        style={styles.primaryButton}
+        onPress={onBack}
+        accessibilityRole="button"
+        accessibilityLabel="Volver a prácticas"
+      >
         <Text style={styles.primaryButtonText}>Volver a prácticas</Text>
       </Pressable>
 
-      <Pressable style={styles.secondaryButton} onPress={onRetry}>
+      <Pressable
+        style={styles.secondaryButton}
+        onPress={onRetry}
+        accessibilityRole="button"
+        accessibilityLabel="Repetir reto"
+      >
         <Text style={styles.secondaryButtonText}>Repetir reto</Text>
       </Pressable>
     </ScrollView>

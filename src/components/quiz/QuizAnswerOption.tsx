@@ -53,6 +53,9 @@ export default function QuizAnswerOption({
     >
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={`${label}${
+          isCorrect ? ", correcta" : isIncorrect ? ", incorrecta" : ""
+        }`}
         accessibilityState={{ disabled, selected: isCorrect || isIncorrect }}
         disabled={disabled}
         onPressIn={() => setIsPressed(true)}

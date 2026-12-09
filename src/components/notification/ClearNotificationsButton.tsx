@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text } from "react-native";
 
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 type Props = {
@@ -17,6 +18,7 @@ export default function ClearNotificationsButton({ onPress }: Props) {
       accessibilityLabel="Borrar todas las notificaciones"
       accessibilityHint="Elimina todas las notificaciones guardadas"
       accessible={true}
+      hitSlop={touchSlop(48, 36)}
       onPress={onPress}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >

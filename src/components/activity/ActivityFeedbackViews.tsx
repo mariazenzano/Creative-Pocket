@@ -85,6 +85,8 @@ export function ActivityCelebration({
           { backgroundColor: region.accentColor },
         ]}
         onPress={onContinue}
+        accessibilityRole="button"
+        accessibilityLabel="Continuar explorando"
       >
         <Text style={celebrationStyles.celebrationButtonText}>
           Continuar explorando
@@ -264,6 +266,9 @@ export function ActivityResults({
             style={styles.completeButton}
             onPress={onComplete}
             disabled={isSaving}
+            accessibilityRole="button"
+            accessibilityLabel={isSaving ? "Guardando" : "Continuar"}
+            accessibilityState={{ disabled: isSaving }}
           >
             <Text style={styles.completeButtonText}>
               {isSaving ? "Guardando..." : "Continuar"}
@@ -272,7 +277,12 @@ export function ActivityResults({
             <Ionicons name="arrow-forward" size={22} color="#FFFFFF" />
           </Pressable>
         ) : (
-          <Pressable style={styles.completeButton} onPress={onRetry}>
+          <Pressable
+            style={styles.completeButton}
+            onPress={onRetry}
+            accessibilityRole="button"
+            accessibilityLabel="Repetir actividad"
+          >
             <Ionicons name="refresh" size={22} color="#FFFFFF" />
 
             <Text style={styles.completeButtonText}>Repetir actividad</Text>
@@ -283,6 +293,9 @@ export function ActivityResults({
           style={styles.secondaryButton}
           onPress={onBack}
           disabled={isSaving}
+          accessibilityRole="button"
+          accessibilityLabel="Volver al mapa"
+          accessibilityState={{ disabled: isSaving }}
         >
           <Text style={styles.secondaryButtonText}>Volver al mapa</Text>
         </Pressable>

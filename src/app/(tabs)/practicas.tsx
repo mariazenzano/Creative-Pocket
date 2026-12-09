@@ -159,6 +159,8 @@ export default function Practicas() {
           <Pressable
             style={styles.challengeButton}
             onPress={handleChallengePress}
+            accessibilityRole="button"
+            accessibilityLabel="Comenzar reto: Composición en equilibrio"
           >
             <Text style={styles.challengeButtonText}>Comenzar reto</Text>
 
@@ -248,6 +250,9 @@ export default function Practicas() {
                 pressed && styles.areaCardPressed,
               ]}
               onPress={() => handleAreaPress(area.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`Explorar ${area.title}`}
+              accessibilityHint={area.description}
             >
               <View style={styles.areaIconContainer}>
                 <Ionicons name={area.icon} size={27} color={area.color} />

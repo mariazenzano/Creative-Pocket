@@ -10,7 +10,7 @@ import {
 } from "expo-router";
 
 import { useAppTheme } from "@/context/ThemeContext";
-import { theme } from "../../constants/theme";
+import { theme, touchSlop } from "../../constants/theme";
 import { mapConnections, mapNodes } from "../../data/mapNodes";
 import { regions } from "../../data/regions";
 
@@ -79,6 +79,9 @@ export default function RegionScreen() {
         <Pressable
           style={styles.backButton}
           onPress={() => router.replace("/mapa")}
+          accessibilityRole="button"
+          accessibilityLabel="Volver al mapa"
+          hitSlop={touchSlop(42)}
         >
           <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
@@ -125,7 +128,13 @@ export default function RegionScreen() {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
+        <Pressable
+          style={styles.backButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Regresar"
+          hitSlop={touchSlop(42)}
+        >
           <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 

@@ -61,6 +61,7 @@ export default function QuizResult({
       >
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel="Continuar"
           onPress={onContinue}
           style={({ pressed }) => [
             styles.continueButton,
@@ -72,6 +73,8 @@ export default function QuizResult({
 
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel="Repetir quiz"
+          hitSlop={{ top: 2, bottom: 2 }}
           onPress={onRetry}
           style={({ pressed }) => [
             styles.retryButton,

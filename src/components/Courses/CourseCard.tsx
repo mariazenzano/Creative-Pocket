@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "@/constants/theme";
+import { theme, touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 type CourseLevel = "easy" | "intermediate" | "advanced";
@@ -92,6 +92,8 @@ export default function CourseCard({
           ]}
           onPress={onContinue}
           accessibilityRole="button"
+          accessibilityLabel={`Continuar curso: ${title}`}
+          hitSlop={touchSlop(48, 32)}
         >
           <Text style={[styles.continueText, { color: colors.textOnPrimary }]}>
             Continuar

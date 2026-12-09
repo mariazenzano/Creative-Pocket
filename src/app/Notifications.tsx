@@ -17,7 +17,7 @@ import NotificationSettingsModal from "@/components/notification/NotificationSet
 import NotificationsHeader from "@/components/notification/NotificationsHeader";
 import NotificationsList from "@/components/notification/NotificationsList";
 import type { NotificationItem } from "@/components/notification/types";
-import { theme } from "@/constants/theme";
+import { theme, touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 import {
   loadNotifications,
@@ -117,7 +117,8 @@ export default function Notifications() {
       <View style={styles.actionsRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Abrir configuracion de avisos"
+          accessibilityLabel="Abrir configuración de avisos"
+          hitSlop={touchSlop(48, 36)}
           onPress={() => setSettingsVisible(true)}
           style={({ pressed }) => [
             styles.settingsButton,

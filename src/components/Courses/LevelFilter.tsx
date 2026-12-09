@@ -40,6 +40,10 @@ export default function LevelFilter({
               },
             ]}
             onPress={() => onLevelChange(level.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`Filtrar por nivel: ${level.label}`}
+            accessibilityState={{ selected: isActive }}
+            hitSlop={{ top: 8, bottom: 8 }}
           >
             <Text
               style={[

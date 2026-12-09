@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet } from "react-native";
 
+import { touchSlop } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 
 type BackButtonProps = {
@@ -17,6 +18,7 @@ export default function BackButton({ onPress }: BackButtonProps) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel="Regresar"
+      hitSlop={touchSlop(46)}
     >
       <Ionicons name="arrow-back" size={22} color={colors.text} />
     </Pressable>

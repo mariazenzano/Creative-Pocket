@@ -87,7 +87,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     title: {
       flex: 1,
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: "600",
     },
 
@@ -99,7 +99,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
 
     detail: {
       color: colors.textMuted,
-      fontSize: 10,
+      fontSize: 12,
     },
 
     progressBackground: {

@@ -19,6 +19,7 @@ export default function InlineLink({ text, linkLabel, onPress }: Props) {
 
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={linkLabel}
         hitSlop={12}
         onPress={onPress}
         style={styles.pressable}
