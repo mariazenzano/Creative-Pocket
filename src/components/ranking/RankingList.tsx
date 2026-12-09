@@ -28,7 +28,9 @@ export default function RankingList({ participants, currentUserId }: Props) {
     <View style={styles.container}>
       <Animated.View entering={FadeInDown.duration(280)} style={styles.heading}>
         <Text style={styles.title}>Clasificación</Text>
-        <Text style={styles.count}>{participants.length} participantes</Text>
+        <Text style={styles.count}>
+          Tú y {participants.filter((item) => item.isDemo).length} de ejemplo
+        </Text>
       </Animated.View>
 
       <View style={styles.rows}>
@@ -41,7 +43,7 @@ export default function RankingList({ participants, currentUserId }: Props) {
               key={participant.id}
               entering={FadeInDown.delay(index * 45).duration(280)}
               style={[styles.row, isCurrentUser && styles.currentRow]}
-              accessibilityLabel={`${position} lugar, ${participant.name}, ${participant.points} XP${isCurrentUser ? ", tu posición" : ""}`}
+              accessibilityLabel={`${position} lugar, ${participant.name}, ${participant.points} XP, ${isCurrentUser ? "tu posición" : "participante de ejemplo"}`}
             >
               <Text
                 style={[styles.position, isCurrentUser && styles.currentText]}
@@ -67,7 +69,7 @@ export default function RankingList({ participants, currentUserId }: Props) {
                     : participant.name}
                 </Text>
                 <Text style={styles.tag}>
-                  {isCurrentUser ? "Tu posición" : "Creador"}
+                  {isCurrentUser ? "Tu progreso real" : "Participante de ejemplo"}
                 </Text>
               </View>
 

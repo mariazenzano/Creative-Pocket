@@ -62,6 +62,10 @@
         color: var(--text-muted);
       }
 
+      a {
+        color: var(--primary);
+      }
+
       strong {
         color: var(--text);
       }
@@ -118,103 +122,179 @@
   <body>
     <h1>Política de Privacidad</h1>
     <p><strong>Creative Pocket</strong></p>
-    <p>Última actualización: noviembre de 2026</p>
+    <p>Última actualización: diciembre de 2026</p>
 
     <p>
-      Creative Pocket es una aplicación educativa diseñada para facilitar el
-      aprendizaje de diferentes disciplinas creativas mediante actividades,
-      ejercicios y desafíos interactivos. Esta política explica cómo se utiliza
-      y almacena la información de los usuarios.
+      Creative Pocket es una aplicación educativa para aprender disciplinas
+      creativas mediante actividades, ejercicios y retos. Esta política explica
+      qué datos usa la aplicación, dónde se guardan y con quién se comparten.
     </p>
 
     <section>
-      <h2>1. ¿Qué datos guarda la aplicación?</h2>
+      <h2>1. Formas de iniciar sesión</h2>
+
+      <p>Puedes entrar a Creative Pocket de dos maneras:</p>
+
+      <ul>
+        <li>
+          <strong>Con tu cuenta de Google.</strong> La aplicación usa Google
+          Sign-In y Firebase Authentication, un servicio de Google. Esta es la
+          única opción en la que tus datos salen del dispositivo (ver sección 2).
+        </li>
+        <li>
+          <strong>Con un usuario creado en la aplicación.</strong> El nombre de
+          usuario se guarda solo en tu dispositivo. La contraseña se usa
+          únicamente para validar el formulario: no se guarda ni se envía a
+          ningún servidor.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Inicio de sesión con Google y Firebase</h2>
 
       <p>
-        Creative Pocket utiliza información necesaria para conservar el perfil y
-        el progreso de aprendizaje del usuario, incluyendo:
+        Cuando eliges «Continuar con Google», Google te pide permiso para
+        compartir con Creative Pocket la información básica de tu cuenta: tu
+        nombre, tu correo electrónico y tu foto de perfil. La aplicación no
+        solicita acceso a tus contactos, archivos, correos ni a ningún otro
+        servicio de Google.
+      </p>
+
+      <p>
+        En resumen: <strong>guardamos tu correo electrónico</strong> en Firebase
+        Authentication para identificar tu cuenta, y
+        <strong>usamos únicamente tu nombre</strong>, para mostrarlo en tu
+        perfil. Si tu cuenta de Google no tiene nombre, se muestra tu correo en
+        su lugar.
+      </p>
+
+      <p>
+        Al crear la cuenta, Firebase también conserva de forma automática un
+        identificador interno, las fechas de creación y del último inicio de
+        sesión, y el nombre y la foto de perfil que entrega Google. Creative
+        Pocket no usa ninguno de esos datos, salvo el nombre.
+      </p>
+
+      <p>
+        Para proteger el inicio de sesión contra abusos, Firebase también
+        procesa tu dirección IP y los datos técnicos de tu navegador o
+        dispositivo, y conserva las direcciones IP durante unas semanas. La
+        información viaja cifrada mediante HTTPS.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Datos guardados solo en tu dispositivo</h2>
+
+      <p>
+        Todo tu progreso se guarda únicamente en tu teléfono mediante
+        AsyncStorage, el almacenamiento local de la aplicación. Estos datos
+        <strong>no</strong> se envían a Firebase ni a ningún otro servidor:
       </p>
 
       <ul>
-        <li>Nombre ingresado durante el registro.</li>
-        <li>Actividades y ejercicios completados.</li>
-        <li>Puntos de experiencia (XP) obtenidos.</li>
-        <li>Progreso dentro de los cursos y mapa de aprendizaje.</li>
-        <li>
-          Información relacionada con las recompensas y actividades realizadas.
-        </li>
+        <li>Tu nombre de usuario y un identificador generado por la aplicación.</li>
+        <li>Los puntos de experiencia (XP) que ganaste. Tu nivel se calcula a partir de ellos.</li>
+        <li>Las lecciones, actividades y prácticas completadas, y sus resultados.</li>
+        <li>Las fechas en que practicaste, usadas para calcular tu racha.</li>
+        <li>El tiempo dedicado al aprendizaje.</li>
+        <li>Si completaste o saltaste las pantallas de bienvenida (onboarding).</li>
+        <li>Tu preferencia de apariencia (claro, oscuro o automático).</li>
+        <li>La configuración de tus recordatorios y el historial de notificaciones.</li>
       </ul>
 
       <p>
-        La aplicación no solicita información personal sensible para utilizar
-        sus funciones educativas.
+        Los recordatorios son notificaciones locales que se programan en tu
+        propio teléfono y requieren tu permiso. No se usa ningún servidor para
+        enviarlas.
       </p>
     </section>
 
     <section>
-      <h2>2. ¿Dónde se almacenan los datos?</h2>
+      <h2>4. Lo que la aplicación no hace</h2>
+
+      <ul>
+        <li>No muestra publicidad ni usa tus datos con fines publicitarios.</li>
+        <li>No vende tus datos.</li>
+        <li>No usa herramientas de análisis ni de seguimiento.</li>
+        <li>
+          No accede a tu ubicación, contactos, fotos, cámara ni micrófono.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. ¿Con quién se comparten los datos?</h2>
 
       <p>
-        La información del usuario se almacena localmente en su dispositivo
-        mediante AsyncStorage, una tecnología de almacenamiento utilizada en
-        aplicaciones React Native.
+        Los únicos datos que salen de tu dispositivo son los del inicio de
+        sesión con Google descritos en la sección 2. Los procesa Google, que
+        presta los servicios de Google Sign-In y Firebase. No compartimos tu
+        información con ninguna otra empresa ni persona.
       </p>
 
       <p>
-        En la versión actual, estos datos no se envían a un servidor propio. La
-        información permanece en el dispositivo y puede perderse si el usuario
-        desinstala la aplicación o elimina sus datos desde la configuración del
-        dispositivo.
+        Puedes consultar cómo trata Google estos datos en su
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Política de Privacidad</a
+        >
+        y en la página de
+        <a
+          href="https://firebase.google.com/support/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          >privacidad de Firebase</a
+        >.
       </p>
     </section>
 
     <section>
-      <h2>3. ¿Con quién se comparten los datos?</h2>
+      <h2>6. Conservación y eliminación de datos</h2>
+
+      <ul>
+        <li>
+          <strong>Datos del dispositivo:</strong> se borran al eliminar los
+          datos de Creative Pocket desde la configuración de tu teléfono o al
+          desinstalar la aplicación. Esto borra también tu progreso.
+        </li>
+        <li>
+          <strong>Cuenta de Firebase:</strong> se conserva hasta que solicites
+          su eliminación. Puedes pedirla desde
+          <strong>Ajustes &gt; Eliminar mi cuenta</strong> en la aplicación o en
+          la página de
+          <a
+            href="https://mariazenzano.github.io/Creative-Pocket/eliminar-cuenta.html"
+            >eliminación de cuenta</a
+          >. Las solicitudes se procesan en un plazo máximo de 30 días.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Cambios en esta política</h2>
 
       <p>
-        Creative Pocket no vende ni comparte con terceros la información
-        almacenada localmente por la aplicación.
-      </p>
-
-      <p>
-        La aplicación no incorpora publicidad ni utiliza los datos del usuario
-        con fines publicitarios en su versión actual.
-      </p>
-
-      <p>
-        Si en futuras versiones se incorporan servicios externos, servidores o
-        herramientas de análisis, esta política será actualizada para informar
-        sobre dichos cambios.
+        Si Creative Pocket empieza a usar datos o servicios nuevos, esta
+        política se actualizará antes de que el cambio llegue a la aplicación,
+        y se indicará la fecha de la última actualización.
       </p>
     </section>
 
     <section>
-      <h2>4. Eliminación de datos</h2>
+      <h2>8. Contacto</h2>
 
       <p>
-        El usuario puede eliminar la información almacenada localmente borrando
-        los datos de Creative Pocket desde la configuración de su dispositivo o
-        desinstalando la aplicación.
-      </p>
-
-      <p>
-        Esta acción puede provocar la pérdida del progreso y de la información
-        guardada.
-      </p>
-    </section>
-
-    <section>
-      <h2>5. Contacto</h2>
-
-      <p>
-        Si tienes preguntas, comentarios o consultas relacionadas con esta
-        política de privacidad o con el tratamiento de información dentro de
-        Creative Pocket, puedes comunicarte con nuestro equipo mediante:
+        Si tienes preguntas sobre esta política o sobre tus datos en Creative
+        Pocket, escríbenos a:
       </p>
 
       <p>
         <strong>Correo electrónico:</strong>
-        marife.zenzano@gmail.com.bo
+        <a href="mailto:marifer.zenzano@gmail.com">marifer.zenzano@gmail.com</a>
       </p>
     </section>
 

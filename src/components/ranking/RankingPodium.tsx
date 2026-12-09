@@ -53,6 +53,8 @@ export default function RankingPodium({ participants }: Props) {
               .duration(480)
               .springify()}
             style={styles.column}
+            accessible
+            accessibilityLabel={`${place} lugar, ${participant.name}, ${participant.points} XP, ${participant.isCurrentUser ? "tu posición" : "participante de ejemplo"}`}
           >
             <View style={[styles.avatar, { borderColor: color }]}>
               <Text style={styles.initials}>{initials(participant.name)}</Text>
@@ -79,6 +81,10 @@ export default function RankingPodium({ participants }: Props) {
 
             <Text style={[styles.points, { color }]}>
               {participant.points.toLocaleString("es-BO")} XP
+            </Text>
+
+            <Text style={styles.kind} numberOfLines={1}>
+              {participant.isCurrentUser ? "Tu progreso" : "Ejemplo"}
             </Text>
 
             <View
@@ -151,6 +157,10 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     points: {
       fontSize: theme.text.caption,
       fontWeight: "800",
+    },
+    kind: {
+      color: colors.textMuted,
+      fontSize: theme.text.caption,
     },
     podiumBlock: {
       width: "100%",

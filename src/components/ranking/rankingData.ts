@@ -27,50 +27,33 @@ const periodPoints: Record<RankingPeriod, DemoPeriod> = {
   allTime: "allTime",
 };
 
-const userPositionByPeriod: Record<RankingPeriod, number> = {
-  week: 9,
-  month: 2,
-  allTime: 5,
-};
+// Cantidad de participantes ficticios, para mostrarlo en la interfaz
+export const DEMO_PARTICIPANT_COUNT = demoParticipants.length;
 
+// Los participantes de ejemplo conservan siempre sus puntos fijos y van
+// marcados con isDemo. El usuario entra con su XP real y su posición sale
+// de comparar ese XP con los puntos de ejemplo, sin ajustarlos.
 export function getRankingParticipants(
   period: RankingPeriod,
   userName: string,
   userPoints: number,
 ): RankingParticipant[] {
   const scoreKey = periodPoints[period];
-  const demoRanking = demoParticipants
-    .map((player) => ({
-      id: player.id,
-      name: player.name,
-      points: player[scoreKey],
-    }))
-    .sort((a, b) => b.points - a.points);
 
-  const userPosition = userPositionByPeriod[period];
-  const aboveUser = demoRanking.slice(0, userPosition - 1);
-  const belowUser = demoRanking.slice(userPosition - 1);
+  const demoRanking: RankingParticipant[] = demoParticipants.map((player) => ({
+    id: player.id,
+    name: player.name,
+    points: player[scoreKey],
+    isDemo: true,
+  }));
 
-  return [
-    ...aboveUser.map((participant, index) => ({
-      ...participant,
-      points: Math.max(
-        participant.points,
-        userPoints + (aboveUser.length - index) * 10,
-      ),
-    })),
-    {
-      id: "current-user",
-      name: userName || "Tú",
-      points: userPoints,
-      isCurrentUser: true,
-    },
-    ...belowUser.map((participant, index) => ({
-      ...participant,
-      points: Math.min(
-        participant.points,
-        Math.max(0, userPoints - (index + 1) * 10),
-      ),
-    })),
-  ];
+  const currentUser: RankingParticipant = {
+    id: "current-user",
+    name: userName || "Tú",
+    points: userPoints,
+    isCurrentUser: true,
+  };
+
+  // Con empate, el usuario queda por encima del participante de ejemplo
+  return [currentUser, ...demoRanking].sort((a, b) => b.points - a.points);
 }
