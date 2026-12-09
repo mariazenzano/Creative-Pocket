@@ -16,6 +16,7 @@ export default function ActivityCardList() {
 
 const styles = StyleSheet.create({
   contenedor: {
+    width: "100%",
     paddingHorizontal: 20,
     paddingVertical: 30,
     gap: 15,

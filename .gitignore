@@ -45,3 +45,7 @@ example
 
 # Firebase configuration
 google-services.json
+
+# Credenciales privadas de Android
+credentials.json
+*.jks

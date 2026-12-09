@@ -99,44 +99,50 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.container}>
-        <BackButton onPress={handleBack} />
+        <View style={styles.backButtonContainer}>
+          <BackButton onPress={handleBack} />
+        </View>
 
-        {isFirstStep ? (
-          <>
-            <OnboardingHero />
-            <ActivityCardList />
-          </>
-        ) : (
-          <ScrollView
-            style={styles.scroll}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-          >
+        <ScrollView
+          style={styles.contentScroll}
+          contentContainerStyle={
+            isFirstStep ? styles.firstStepContent : styles.scrollContent
+          }
+          showsVerticalScrollIndicator={false}
+        >
+          {isFirstStep ? (
+            <>
+              <OnboardingHero />
+              <ActivityCardList />
+            </>
+          ) : (
             <OnboardingInfoStep info={onboardingInfoSteps[step - 1]} />
-          </ScrollView>
-        )}
+          )}
+        </ScrollView>
 
-        <PaginationDots total={TOTAL_STEPS} current={step} />
+        <View style={styles.footer}>
+          <PaginationDots total={TOTAL_STEPS} current={step} />
 
-        <PrimaryButton
-          label={isLastStep ? "Comenzar" : "Siguiente"}
-          onPress={handleNext}
-        />
+          <PrimaryButton
+            label={isLastStep ? "Comenzar" : "Siguiente"}
+            onPress={handleNext}
+          />
 
-        {!isLastStep && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Saltar onboarding"
-            onPress={() => void finishOnboarding("skipped")}
-            disabled={isFinishing}
-            style={({ pressed }) => [
-              styles.skipButton,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text style={styles.skipText}>Saltar</Text>
-          </Pressable>
-        )}
+          {!isLastStep && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Saltar onboarding"
+              onPress={() => void finishOnboarding("skipped")}
+              disabled={isFinishing}
+              style={({ pressed }) => [
+                styles.skipButton,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={styles.skipText}>Saltar</Text>
+            </Pressable>
+          )}
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -149,18 +155,32 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       backgroundColor: colors.background,
     },
     container: {
-      flexGrow: 1,
+      flex: 1,
       alignItems: "center",
-      justifyContent: "center",
-      paddingBottom: theme.spacing.xl,
+      paddingBottom: theme.spacing.md,
     },
-    scroll: {
-      flexGrow: 0,
-      flexShrink: 1,
+    backButtonContainer: {
+      width: "100%",
+      alignItems: "flex-start",
+      paddingHorizontal: theme.spacing.lg,
+    },
+    contentScroll: {
+      flex: 1,
       width: "100%",
     },
+    firstStepContent: {
+      width: "100%",
+      paddingTop: theme.spacing.md,
+      paddingBottom: theme.spacing.md,
+    },
     scrollContent: {
+      width: "100%",
       paddingVertical: theme.spacing.md,
+    },
+    footer: {
+      width: "100%",
+      alignItems: "center",
+      gap: theme.spacing.sm,
     },
     skipButton: {
       minHeight: theme.sizes.touchTarget,
