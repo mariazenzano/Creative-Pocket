@@ -2,6 +2,24 @@
 
 Historial de cambios de Creative Pocket.
 
+## [1.5.3] - 2026-12-08
+
+### Política de privacidad
+
+- La política (`privacidad.html`) ya no afirma que los datos nunca salen del dispositivo: explica el inicio de sesión con Google Sign-In y Firebase Authentication, qué datos registra Firebase (identificador, correo, nombre y foto que entrega Google) y que la app solo usa el nombre.
+- Separa los datos guardados solo en el dispositivo (progreso, XP, racha, preferencias y recordatorios) de los gestionados por Firebase.
+- Indica que el usuario creado dentro de la app guarda solo el nombre en el dispositivo y que la contraseña no se guarda ni se envía.
+- Explica cómo eliminar los datos locales y cómo solicitar la eliminación de la cuenta de Firebase.
+- Corrige el correo de contacto, que terminaba en `@gmail.com.bo` (dominio no válido), por `marifer.zenzano@gmail.com`, el mismo de la página de eliminación de cuenta.
+
+### Versión
+
+PATCH: corrige la información de la política de privacidad para que coincida con el funcionamiento real de la app; no cambia funciones ni la forma de usarla.
+
+### Issue
+
+- [#94 - Política de privacidad que diga la verdad sobre el login](https://github.com/mariazenzano/Creative-Pocket/issues/94)
+
 ## [1.5.1] - 2026-12-08
 
 ### Accesibilidad
@@ -18,6 +36,24 @@ PATCH: mejora la accesibilidad de lo que ya existía sin agregar funciones nueva
 ### Issue
 
 - [#93 - Accesibilidad: áreas táctiles y tamaños de letra](https://github.com/mariazenzano/Creative-Pocket/issues/93)
+
+## [1.5.0] - 2026-12-08
+
+### Onboarding
+
+- El onboarding pasa a tener 4 pantallas: la de bienvenida que ya existía y tres nuevas que explican el XP, los retos, y las islas y el mapa de la app.
+- Botones «Siguiente», «Saltar» y «Comenzar» para avanzar, omitir o terminar el recorrido; el botón atrás de Android vuelve a la pantalla anterior.
+- Conexión con el login: un usuario nuevo pasa por Login → onboarding → Inicio, tanto con Google como con usuario y contraseña.
+- Se guarda con AsyncStorage si el usuario completó o saltó el onboarding, para que no vuelva a aparecer.
+- Las pantallas nuevas siguen el modo claro y oscuro de la app.
+
+### Versión
+
+MINOR: agrega una función nueva (el recorrido de bienvenida) sin romper ni cambiar el uso de las funciones existentes.
+
+### Issue
+
+- [#92 - Conectar y completar el onboarding](https://github.com/mariazenzano/Creative-Pocket/issues/92)
 
 ## [1.4.0] - 2026-12-06
 
