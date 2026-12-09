@@ -11,6 +11,7 @@ import LoginHeader from "../components/LoginHeader";
 import PrimaryButton from "../components/PrimaryButton";
 import SocialButton from "../components/SocialButton";
 import { theme } from "../constants/theme";
+import { hasFinishedOnboarding } from "../storage/onboarding";
 import { loadUser, saveUser } from "../storage/user";
 
 type FieldErrors = {
@@ -122,6 +123,19 @@ export default function Login() {
     }
   };
 
+  // Un usuario nuevo pasa por el onboarding; si ya lo completó o lo saltó, va a Inicio
+  const goToNextScreen = async (userName: string) => {
+    let finishedOnboarding = true;
+
+    try {
+      finishedOnboarding = await hasFinishedOnboarding(userName);
+    } catch (error) {
+      console.warn("No se pudo consultar el estado del onboarding:", error);
+    }
+
+    router.replace(finishedOnboarding ? "/(tabs)" : "/onboarding");
+  };
+
   const handleGoogleLogin = async () => {
     try {
       const userCredential = await signInWithGoogle();
@@ -130,14 +144,14 @@ export default function Login() {
         return;
       }
 
-      await saveUser({
-        name:
-          userCredential.user.displayName ||
-          userCredential.user.email ||
-          "Usuario",
-      });
+      const userName =
+        userCredential.user.displayName ||
+        userCredential.user.email ||
+        "Usuario";
 
-      router.replace("/(tabs)");
+      await saveUser({ name: userName });
+
+      await goToNextScreen(userName);
     } catch (error: any) {
       console.warn("Google login error:", error);
 
@@ -174,7 +188,7 @@ export default function Login() {
         return;
       }
 
-      router.replace("/(tabs)");
+      await goToNextScreen(user.name);
     } catch (error) {
       setErrors({ username: "No pudimos recuperar tus datos." });
       Alert.alert("Error", "No pudimos recuperar tus datos.");
