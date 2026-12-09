@@ -4,6 +4,24 @@ Historial de cambios de Creative Pocket.
 
 ## [1.5.3] - 2026-12-08
 
+### Ranking
+
+- Los 8 participantes del ranking quedan identificados como ficticios: aviso «Ranking de demostración» al inicio de la pantalla, etiqueta «Participante de ejemplo» en la clasificación, «Ejemplo» en el podio y lectura para TalkBack.
+- La posición del usuario ya no es fija por período (antes era siempre #9, #2 y #5): se calcula comparando su XP real guardado en el dispositivo con los puntos de ejemplo.
+- Los puntos de los participantes de ejemplo ya no se ajustan alrededor del XP del usuario; se muestran siempre con sus valores fijos.
+- El usuario se distingue con «Tú» y «Tu progreso real».
+- No cambia el sistema de XP ni se agrega un ranking en tiempo real.
+
+### Versión
+
+PATCH: corrige cómo se presentan los datos del ranking existente sin agregar funciones nuevas.
+
+### Issue
+
+- [#98 - Ranking con participantes de ejemplo](https://github.com/mariazenzano/Creative-Pocket/issues/98)
+
+## [1.5.2] - 2026-12-08
+
 ### Política de privacidad
 
 - La política (`privacidad.html`) ya no afirma que los datos nunca salen del dispositivo: explica el inicio de sesión con Google Sign-In y Firebase Authentication, qué datos registra Firebase (identificador, correo, nombre y foto que entrega Google) y que la app solo usa el nombre.

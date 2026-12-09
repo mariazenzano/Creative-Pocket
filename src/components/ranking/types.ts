@@ -5,4 +5,6 @@ export type RankingParticipant = {
   name: string;
   points: number;
   isCurrentUser?: boolean;
+  // Participante ficticio, solo para mostrar cómo funciona el ranking
+  isDemo?: boolean;
 };

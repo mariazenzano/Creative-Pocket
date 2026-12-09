@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -15,7 +16,10 @@ import { getPracticeProgress } from "@/storage/practiceProgress";
 import { loadUser } from "@/storage/user";
 import { getXPProgress } from "@/storage/xpProgress";
 
-import { getRankingParticipants } from "@/components/ranking/rankingData";
+import {
+  DEMO_PARTICIPANT_COUNT,
+  getRankingParticipants,
+} from "@/components/ranking/rankingData";
 import type { RankingPeriod } from "@/components/ranking/types";
 
 const periodCopy: Record<RankingPeriod, { title: string; caption: string }> = {
@@ -158,6 +162,29 @@ export default function Ranking() {
           <RankingPeriodTabs selected={period} onSelect={setPeriod} />
         </Animated.View>
 
+        <Animated.View entering={FadeInDown.delay(75).duration(320)}>
+          <View
+            style={styles.demoNotice}
+            accessible
+            accessibilityRole="text"
+            accessibilityLabel={`Ranking de demostración. Los otros ${DEMO_PARTICIPANT_COUNT} participantes son ficticios. Solo tu XP es real.`}
+          >
+            <Ionicons
+              name="information-circle-outline"
+              size={theme.sizes.iconSmall}
+              color={colors.primarySoft}
+            />
+
+            <Text style={styles.demoNoticeText}>
+              <Text style={styles.demoNoticeStrong}>
+                Ranking de demostración.
+              </Text>{" "}
+              Los otros {DEMO_PARTICIPANT_COUNT} participantes son ficticios y
+              no son usuarios reales. Solo tu XP es real.
+            </Text>
+          </View>
+        </Animated.View>
+
         <Animated.View entering={FadeInDown.delay(100).duration(340)}>
           <View style={styles.positionCard}>
             <View style={styles.positionIcon}>
@@ -194,7 +221,7 @@ export default function Ranking() {
                 <Text style={styles.podiumSubtitle}>{copy.title}</Text>
               </View>
 
-              <Text style={styles.demoLabel}>DEMO</Text>
+              <Text style={styles.demoLabel}>EJEMPLO</Text>
             </View>
 
             <RankingPodium participants={participants.slice(0, 3)} />
@@ -207,8 +234,9 @@ export default function Ranking() {
           entering={FadeIn.delay(180).duration(300)}
           style={styles.disclaimer}
         >
-          Las posiciones de otros participantes son datos de muestra. Tu
-          progreso se calcula con la información guardada en este dispositivo.
+          Los demás participantes son de ejemplo y sus puntos no cambian. Tu
+          posición se calcula comparando tu XP real, guardado en este
+          dispositivo, con esos puntos de ejemplo.
         </Animated.Text>
       </ScrollView>
     </SafeAreaView>
@@ -227,6 +255,26 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       paddingTop: theme.spacing.xs,
       paddingBottom: theme.spacing.lg,
       gap: theme.spacing.md,
+    },
+    demoNotice: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing.sm,
+      padding: theme.spacing.md,
+      borderRadius: theme.radius.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+    },
+    demoNoticeText: {
+      flex: 1,
+      color: colors.textMuted,
+      fontSize: theme.text.small,
+      lineHeight: theme.text.small + theme.spacing.sm,
+    },
+    demoNoticeStrong: {
+      color: colors.text,
+      fontWeight: "800",
     },
     positionCard: {
       flexDirection: "row",

@@ -15,7 +15,7 @@ export default function RankingHeader() {
         <Text style={styles.eyebrow}>CREATIVE POCKET</Text>
         <Text style={styles.title}>Ranking</Text>
         <Text style={styles.subtitle}>
-          Compite, crea y sube de posición.
+          Compara tu XP con participantes de ejemplo.
         </Text>
       </View>
 
