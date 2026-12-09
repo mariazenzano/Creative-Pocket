@@ -49,3 +49,6 @@ google-services.json
 # Credenciales privadas de Android
 credentials.json
 *.jks
+# Respaldos locales de configuración
+app.backup.json
+app.organization.backup.json
